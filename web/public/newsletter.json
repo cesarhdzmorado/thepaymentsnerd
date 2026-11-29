@@ -1,71 +1,85 @@
 {
   "news": [
     {
-      "title": "Sweden Agrees to Join the Eurosystem\u2019s T2 Settlement System",
-      "body": "The European Central Bank and Sveriges Riksbank have agreed that Sweden will join T2, the Eurosystem\u2019s real-time gross settlement system, Finextra reported on November 27. The agreement sets up a settlement-platform migration for participating banks, with testing, implementation milestones and changes to payment-processing procedures forming the practical work ahead.",
+      "title": "Binance Restarts Withdrawals After Cyberattack, Making Asset-Level Access the Next Test",
+      "body": "Finextra reports that Binance restored withdrawals on November 26 following an October cyberattack, with reported losses of $6.3 billion. Reopening withdrawals restores a route to customer funds, but the announcement alone does not establish availability across every asset. Payment firms using Binance should verify withdrawals for their specific assets and networks before restoring counterparty exposure limits.",
       "source": {
         "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48829/sweden-to-join-eurosystems-t2-rtgs-system"
+        "url": "https://www.finextra.com/newsarticle/48826/binance-withdrawals-back-online-after-63-bn-loss-in-cyberattack"
       }
     },
     {
-      "title": "MoonPay and Highnote Apply for National Trust Bank Charters",
-      "body": "MoonPay and Highnote have filed applications for national trust bank charters, according to Finextra\u2019s November 27 report. Applications do not confer banking authority: any approval and its conditions would determine the activities each company could undertake. The distinction matters for customers and partners assessing which services the companies could provide under a charter.",
-      "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48823/moonpay-and-highnote-file-for-national-bank-charters"
-      }
-    },
-    {
-      "title": "TrueLayer and Papa Johns Pilot AI-Initiated Pay-by-Bank Purchases",
-      "body": "A pilot involving TrueLayer and Papa Johns combines purchases initiated by AI shopping agents with pay-by-bank payments. PYMNTS\u2019 November 27 report describes mandate controls and authorization through the customer\u2019s banking app. These controls connect an agent\u2019s purchase request to customer permission; the pilot does not establish broad production availability across banks.",
+      "title": "Shopify Adds Agentic Order Evidence Without Changing Card Network Liability Rules",
+      "body": "Shopify added evidence merchants can use to contest chargebacks on agentic orders, alongside related dispute-management updates. Merchants gain more documentation for their cases, but the announcement does not establish any change to card-network liability rules. Dispute teams should track issuer acceptance and win rates before treating the additional records as protection against agent-initiated purchase disputes.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/payment-methods/2026/truelayer-and-papa-johns-pit-pay-by-bank-against-cards-in-agentic-commerce/"
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/shopify-gives-merchants-proof-to-fight-agentic-order-chargebacks/"
       }
     },
     {
-      "title": "Lloyds Restores App and Online Banking After Outage",
-      "body": "Lloyds restored its app and online banking services after an outage, according to Bloomberg reporting cited by PYMNTS on November 27. Restoring those channels reopens customers\u2019 digital access to their accounts. For the bank\u2019s service teams, the follow-through includes resolving customer complaints and establishing whether the interruption affected payment initiation as well as account access.",
+      "title": "Tether Investor Disclosure Adds Ownership Questions to Stablecoin Counterparty Due Diligence",
+      "body": "The Financial Times identified venture capitalist Vitaly Bezrodnykh as an early investor in Tether. The disclosure gives banks and payment firms another ownership relationship to assess, rather than establishing a regulatory finding against the investor or issuer. Institutional onboarding teams should seek clarity on beneficial ownership and voting control while assessing reserve and redemption arrangements separately.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/2026/hackers-hit-us-air-force-and-fifa-while-lloyds-and-uk-agency-report-outages/"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13"
       }
     },
     {
-      "title": "Intermex Sues to Enforce Western Union\u2019s $500 Million Merger Agreement",
-      "body": "Intermex sued Western Union to enforce their $500 million merger agreement after Western Union withdrew, Finextra reported on November 27. Intermex seeks enforcement of the transaction, not recognition of a completed combination. Banks and remittance partners therefore cannot base contracts or network arrangements on the two businesses having merged.",
+      "title": "Lloyds Payday App Outage Blocks Account Access, Not Necessarily Payment Rails",
+      "body": "Lloyds suffered an app outage on November 27 that left thousands of customers unable to access their accounts on payday. The disruption affected customers\u2019 ability to manage money through the app; it does not by itself establish a failure of underlying payment rails. Bank incident teams should distinguish channel availability from payment execution in customer updates and document complaints, compensation and the root cause.",
       "source": {
         "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48831/intermex-sues-western-union-over-merger-agreement-termination"
+        "url": "https://www.finextra.com/newsarticle/48828/lloyds-app-goes-down"
+      }
+    },
+    {
+      "title": "USD1 Briefly Loses Peg as WLFI Loan Defense Exposes Linked Risks",
+      "body": "The Block reported that WLFI fell to a record low and USD1 briefly lost its peg after the Trump-backed project defended a loan on a protocol co-founded by its CTO. For firms accepting USD1, the episode makes loan-related concentration and redemption performance relevant alongside the token\u2019s market price. Treasury teams should establish the deviation\u2019s magnitude and recovery, check redemption execution and review exposure limits before adding balances.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602"
       }
     }
   ],
-  "perspective": "TrueLayer\u2019s payment pilot and MoonPay\u2019s charter application show fintechs pursuing bank-authorized purchases and direct regulatory permissions through distinct routes.",
+  "perspective": "Binance\u2019s withdrawal restart and Shopify\u2019s chargeback evidence put customer access, transaction proof and counterparty checks at the center of today\u2019s brief.",
   "curiosity": {
-    "text": "The Luhn checksum used on many payment-card numbers detects every single-digit error, but not every adjacent-digit swap: it cannot distinguish 09 from 90. Passing the check does not establish that an account exists or that a payment is authorized. Source: Luhn algorithm \u2014 https://en.wikipedia.org/wiki/Luhn_algorithm"
+    "text": "In 1995, the U.S. Treasury began using electronic funds transfer for federal tax refunds, shifting payments from mailed checks to direct deposits. The change made refund delivery faster while also reducing the risks and handling costs associated with paper checks. Source: U.S. Treasury, \u201cElectronic Funds Transfer\u201d \u2014 https://fiscal.treasury.gov/eft/"
   },
   "whats_hot": [
+    {
+      "flag": "\ud83c\uddf8\ud83c\uddea",
+      "type": "fundraising",
+      "company": "Trustly",
+      "description": "Raised $60 million to develop AI-enabled payment and financial-data services.",
+      "source_url": "https://www.pymnts.com/news/investment-tracker/2026/trustly-raises-60-million-for-ai-driven-financial-intel/"
+    },
     {
       "flag": "\ud83c\udde8\ud83c\udde6",
       "type": "product",
       "company": "Shopify",
-      "description": "Automatically adds delegated-payment authorization evidence to agentic-order chargeback responses.",
+      "description": "Automatically adds agent authorization records to relevant chargeback responses.",
       "source_url": "https://changelog.shopify.com/posts/get-more-evidence-for-chargebacks-on-agentic-orders"
     },
     {
-      "flag": "\ud83c\uddf8\ud83c\uddea",
-      "type": "expansion",
-      "company": "Klarna",
-      "description": "Launches Canadian single-use virtual cards supporting installments beyond Klarna-integrated merchants.",
-      "source_url": "https://www.pymnts.com/bnpl/2026/klarna-expands-price-comparison-in-europe-and-launches-virtual-card-in-canada/"
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "type": "product",
+      "company": "TrueLayer",
+      "description": "Piloted agentic Pay by Bank checkout with Papa Johns and bank-controlled spending limits.",
+      "source_url": "https://www.pymnts.com/news/payment-methods/2026/truelayer-and-papa-johns-pit-pay-by-bank-against-cards-in-agentic-commerce/"
     },
     {
-      "flag": "",
-      "type": "product",
-      "company": "NBX",
-      "description": "Announces planned Visa Flex Card with Tieto and IDT Finance.",
-      "source_url": "https://www.finextra.com/pressarticle/111795/nbx-partners-visa-for-stablecoin-linked-card"
+      "flag": "\ud83c\udde9\ud83c\uddea",
+      "type": "M&A",
+      "company": "Deutsche B\u00f6rse",
+      "description": "Received unconditional EU clearance for its planned Allfunds acquisition; completion unconfirmed.",
+      "source_url": "https://www.finextra.com/pressarticle/111802/deutsche-brse-cleared-to-complete-allfunds-acquistion"
+    },
+    {
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "type": "expansion",
+      "company": "Paysafe",
+      "description": "Added card acceptance, Skrill and Neteller for funded-trading platform The5ers.",
+      "source_url": "https://www.finextra.com/pressarticle/111800/paysafe-partners-with-the5ers-to-expand-presence-in-prop-trading-space"
     }
   ]
 }
