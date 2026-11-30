@@ -1,85 +1,64 @@
 {
   "news": [
     {
-      "title": "Binance Restarts Withdrawals After Cyberattack, Making Asset-Level Access the Next Test",
-      "body": "Finextra reports that Binance restored withdrawals on November 26 following an October cyberattack, with reported losses of $6.3 billion. Reopening withdrawals restores a route to customer funds, but the announcement alone does not establish availability across every asset. Payment firms using Binance should verify withdrawals for their specific assets and networks before restoring counterparty exposure limits.",
+      "title": "CredAble Acquires 70% of Reql, Expanding Into Regulatory Technology",
+      "body": "CredAble announced a 70% stake in Reql, adding regulatory technology to its banking-technology portfolio. The controlling acquisition expands CredAble\u2019s offering beyond its existing products; the announcement does not establish integration timelines or quantify compliance-processing savings for bank customers.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48826/binance-withdrawals-back-online-after-63-bn-loss-in-cyberattack"
+        "name": "Finextra/company announcement",
+        "url": "https://www.finextra.com/pressarticle/111794/credable-acquires-70-stake-in-reql"
       }
     },
     {
-      "title": "Shopify Adds Agentic Order Evidence Without Changing Card Network Liability Rules",
-      "body": "Shopify added evidence merchants can use to contest chargebacks on agentic orders, alongside related dispute-management updates. Merchants gain more documentation for their cases, but the announcement does not establish any change to card-network liability rules. Dispute teams should track issuer acceptance and win rates before treating the additional records as protection against agent-initiated purchase disputes.",
-      "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/shopify-gives-merchants-proof-to-fight-agentic-order-chargebacks/"
-      }
-    },
-    {
-      "title": "Tether Investor Disclosure Adds Ownership Questions to Stablecoin Counterparty Due Diligence",
-      "body": "The Financial Times identified venture capitalist Vitaly Bezrodnykh as an early investor in Tether. The disclosure gives banks and payment firms another ownership relationship to assess, rather than establishing a regulatory finding against the investor or issuer. Institutional onboarding teams should seek clarity on beneficial ownership and voting control while assessing reserve and redemption arrangements separately.",
-      "source": {
-        "name": "Financial Times",
-        "url": "https://www.ft.com/content/260cdf2f-f878-4b00-9ea3-5253d7697d13"
-      }
-    },
-    {
-      "title": "Lloyds Payday App Outage Blocks Account Access, Not Necessarily Payment Rails",
-      "body": "Lloyds suffered an app outage on November 27 that left thousands of customers unable to access their accounts on payday. The disruption affected customers\u2019 ability to manage money through the app; it does not by itself establish a failure of underlying payment rails. Bank incident teams should distinguish channel availability from payment execution in customer updates and document complaints, compensation and the root cause.",
-      "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48828/lloyds-app-goes-down"
-      }
-    },
-    {
-      "title": "USD1 Briefly Loses Peg as WLFI Loan Defense Exposes Linked Risks",
-      "body": "The Block reported that WLFI fell to a record low and USD1 briefly lost its peg after the Trump-backed project defended a loan on a protocol co-founded by its CTO. For firms accepting USD1, the episode makes loan-related concentration and redemption performance relevant alongside the token\u2019s market price. Treasury teams should establish the deviation\u2019s magnitude and recovery, check redemption execution and review exposure limits before adding balances.",
+      "title": "FT Report Identifies Multibillion-Dollar Tether Shareholder",
+      "body": "The Block, citing the Financial Times, identified Russian venture capitalist Vitaly Bezrodnykh as a Tether shareholder with a reported multibillion-dollar stake. That reported value makes the disclosure material to ownership due diligence, but an economic stake does not by itself establish control or voting rights. Banks and payment firms assessing Tether exposure must distinguish those questions from nationality, which alone does not establish prohibited activity.",
       "source": {
         "name": "The Block",
-        "url": "https://www.theblock.co/news/defi/2026-11-28-wlfi-plunges-to-record-low-as-trump-backed-project-props-up-loan-on-protocol-co-founded-by-its-cto-447602"
+        "url": "https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607"
+      }
+    },
+    {
+      "title": "NBX and Visa Plan Stablecoin-Linked Card With Tieto and IDT Finance",
+      "body": "NBX named Visa, Tieto and IDT Finance as partners in a planned stablecoin-linked Visa Flex Card. The announcement describes a route from stablecoin holdings to card spending, rather than confirming a live service. Launch markets, conversion mechanics, custody arrangements and pricing will determine how customers can use the proposed product.",
+      "source": {
+        "name": "Finextra/company announcement",
+        "url": "https://www.finextra.com/pressarticle/111795/nbx-partners-visa-for-stablecoin-linked-card"
+      }
+    },
+    {
+      "title": "Bank of England Warning Covers Banks\u2019 Own Frontier-Model Deployments",
+      "body": "The Bank of England warned financial firms to invest to keep pace with AI threats, covering both cyber defenses and safe frontier-model deployment. The deployment takeaway extends beyond blocking AI-assisted attacks: banks introducing frontier models into financial workflows also need safeguards for their own use of the technology. The warning links defensive investment with deployment safety, rather than treating AI solely as an external threat.",
+      "source": {
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48822/bofe-says-firms-need-to-invest-to-keep-pace-with-ai-threat"
+      }
+    },
+    {
+      "title": "Briqs Raises \u20ac1.5 Million for Payment Firms\u2019 Own-Brand Financing",
+      "body": "Briqs, founded by former Adyen employees, raised \u20ac1.5 million in pre-seed funding to let payment companies offer financing under their own brands. The proposition gives PSPs a potential financing product to distribute alongside payment acceptance. Funding partners, credit-risk allocation and integration costs remain central to assessing the economics; the funding announcement alone does not establish customer adoption.",
+      "source": {
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48830/briqs-raises-15m-to-let-payment-companies-offer-financing-under-their-own-brand"
       }
     }
   ],
-  "perspective": "Binance\u2019s withdrawal restart and Shopify\u2019s chargeback evidence put customer access, transaction proof and counterparty checks at the center of today\u2019s brief.",
+  "perspective": "CredAble\u2019s controlling acquisition and Briqs\u2019 funding connect banking-technology expansion with payment firms\u2019 plans to distribute financing.",
   "curiosity": {
-    "text": "In 1995, the U.S. Treasury began using electronic funds transfer for federal tax refunds, shifting payments from mailed checks to direct deposits. The change made refund delivery faster while also reducing the risks and handling costs associated with paper checks. Source: U.S. Treasury, \u201cElectronic Funds Transfer\u201d \u2014 https://fiscal.treasury.gov/eft/"
+    "text": "The U.S. Fair Credit Billing Act of 1974 lets consumers withhold disputed credit-card amounts while an issuer investigates qualifying billing errors, subject to procedural requirements. That protection does not cover every disagreement with a merchant. Source: Federal Trade Commission, \u201cDisputing Credit Card Charges\u201d \u2014 https://consumer.ftc.gov/articles/disputing-credit-card-charges"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddf8\ud83c\uddea",
-      "type": "fundraising",
-      "company": "Trustly",
-      "description": "Raised $60 million to develop AI-enabled payment and financial-data services.",
-      "source_url": "https://www.pymnts.com/news/investment-tracker/2026/trustly-raises-60-million-for-ai-driven-financial-intel/"
-    },
-    {
-      "flag": "\ud83c\udde8\ud83c\udde6",
-      "type": "product",
-      "company": "Shopify",
-      "description": "Automatically adds agent authorization records to relevant chargeback responses.",
-      "source_url": "https://changelog.shopify.com/posts/get-more-evidence-for-chargebacks-on-agentic-orders"
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "First Citizens",
+      "description": "Assumes substantially all deposits and assets of failed United Fidelity Bank.",
+      "source_url": "https://www.pymnts.com/legal/bank-regulation/2026/first-citizens-acquires-collapsed-lender-united-fidelity-bank/"
     },
     {
       "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "product",
       "company": "TrueLayer",
-      "description": "Piloted agentic Pay by Bank checkout with Papa Johns and bank-controlled spending limits.",
+      "description": "Completes sandbox agentic Pay by Bank checkout with Papa Johns.",
       "source_url": "https://www.pymnts.com/news/payment-methods/2026/truelayer-and-papa-johns-pit-pay-by-bank-against-cards-in-agentic-commerce/"
-    },
-    {
-      "flag": "\ud83c\udde9\ud83c\uddea",
-      "type": "M&A",
-      "company": "Deutsche B\u00f6rse",
-      "description": "Received unconditional EU clearance for its planned Allfunds acquisition; completion unconfirmed.",
-      "source_url": "https://www.finextra.com/pressarticle/111802/deutsche-brse-cleared-to-complete-allfunds-acquistion"
-    },
-    {
-      "flag": "\ud83c\uddec\ud83c\udde7",
-      "type": "expansion",
-      "company": "Paysafe",
-      "description": "Added card acceptance, Skrill and Neteller for funded-trading platform The5ers.",
-      "source_url": "https://www.finextra.com/pressarticle/111800/paysafe-partners-with-the5ers-to-expand-presence-in-prop-trading-space"
     }
   ]
 }
