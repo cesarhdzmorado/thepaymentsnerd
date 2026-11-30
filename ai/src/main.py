@@ -901,7 +901,7 @@ Return ONLY valid JSON in this exact shape:
         ("system", """You are a data extraction assistant. Your job is to parse the Researcher's free-text output into structured JSON.
 
 The Researcher output contains TWO parts:
-1. PART 1 - TOP 10 STORIES: Main news stories
+1. PART 1 - TOP 15 STORIES: Main news stories
 2. PART 2 - WHAT'S HOT: Funding rounds, M&A deals, and product launches
 
 Extract BOTH parts and return a JSON object with "stories" and "whats_hot" arrays.
@@ -983,7 +983,8 @@ CRITICAL:
 - If a field is missing in the input, use an empty string "" (for score fields use 0)
 - If "WHATS_HOT: None found" or no What's Hot items present, return an empty array for "whats_hot"
 - Keep only stories with gate=PASS when clearly indicated; otherwise include and set gate="UNKNOWN"
-- Ensure exactly 10 stories are extracted in the "stories" array (or fewer if the Researcher provided fewer)"""),
+- Preserve all 15 stories in the "stories" array (or fewer if the Researcher provided fewer)
+  so freshness filtering and historical deduplication can evaluate the complete candidate pool"""),
         ("user", "{input}"),
     ])
     parser_chain = parser_prompt_template | parser_llm
