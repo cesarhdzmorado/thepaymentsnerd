@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.tools import (
     _filter_recent_entries,
     consolidate_story_sources,
+    filter_fresh_story_candidates,
     freshness_output_errors,
     is_priority_operational_incident,
     is_generic_source_url,
@@ -329,6 +330,28 @@ class TestSourceRanking(unittest.TestCase):
             freshness_output_errors(published, canonical, "2026-11-02"),
             [],
         )
+
+    def test_stale_candidates_are_removed_before_writer_selection(self):
+        fresh = {
+            "title": "Fresh payment launch",
+            "source_url": "https://example.com/fresh",
+            "event_date": "2026-11-29",
+            "source_published_at": "2026-11-29",
+        }
+        stale = {
+            "title": "Old payment launch",
+            "source_url": "https://example.com/stale",
+            "event_date": "2026-11-25",
+            "source_published_at": "2026-11-25",
+        }
+
+        kept, rejected = filter_fresh_story_candidates(
+            [stale, fresh], "2026-11-30", max_age_hours=96
+        )
+
+        self.assertEqual(kept, [fresh])
+        self.assertEqual(rejected[0]["story"], stale)
+        self.assertIn("Stale event", rejected[0]["errors"][0])
 
     def test_rss_filter_does_not_fall_back_to_stale_entries(self):
         stale = {"published_parsed": time.gmtime(time.time() - 72 * 60 * 60)}

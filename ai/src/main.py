@@ -35,6 +35,7 @@ from .tools import (
     consolidate_story_sources,
     deduplicate_stories,
     filter_against_history,
+    filter_fresh_story_candidates,
     freshness_output_errors,
     rank_stories_for_selection,
     required_selection_errors,
@@ -619,7 +620,11 @@ RESEARCH FRAMEWORK:
 
 3. **Deep Analysis** (Factual Extraction Only):
 
-   For the top 10 stories by score, extract factual intelligence only:
+   For the top 15 stories by score, extract factual intelligence only. Include
+   only stories whose event date is no more than {max_age_hours} hours before
+   today's edition; old background does not become fresh because a newer article
+   mentions it. Returning a deeper fresh pool is mandatory because recent-edition
+   deduplication happens after research.
 
    a) **WHAT HAPPENED** (2-3 sentences of facts):
       - Key details, dates, stakeholders
@@ -644,7 +649,7 @@ RESEARCH FRAMEWORK:
    Save interpretation/voice for the Writer agent.
 
 4. **Quality Standards**:
-   - Ensure diversity across the 10 stories (avoid multiple stories on the same company/topic)
+   - Ensure diversity across the 15 stories (avoid multiple stories on the same company/topic)
    - Prefer primary sources and data-rich stories
    - Skip generic announcements without strategic impact
    - Better 7 excellent stories than 10 mediocre ones
@@ -672,8 +677,8 @@ RESEARCH FRAMEWORK:
 
 6. **Output Format**:
 
-   PART 1 - TOP 10 STORIES:
-   For each of the top 10 stories, return:
+   PART 1 - TOP 15 STORIES:
+   For each of the top 15 stories, return:
 
    ---
    STORY [N] - [COMPELLING HEADLINE]
@@ -720,7 +725,7 @@ RESEARCH FRAMEWORK:
 
    If no significant funding/M&A/product news found, write: "WHATS_HOT: None found"
 
-Your final answer must include BOTH Part 1 (10 stories) and Part 2 (What's Hot items). This allows us to extract everything from a single research pass."""),
+Your final answer must include BOTH Part 1 (15 stories) and Part 2 (What's Hot items). This allows us to extract everything from a single research pass."""),
         ("user", "{input}"),
         MessagesPlaceholder(variable_name="agent_scratchpad"),
     ])
@@ -896,7 +901,7 @@ Return ONLY valid JSON in this exact shape:
         ("system", """You are a data extraction assistant. Your job is to parse the Researcher's free-text output into structured JSON.
 
 The Researcher output contains TWO parts:
-1. PART 1 - TOP 10 STORIES: Main news stories
+1. PART 1 - TOP 15 STORIES: Main news stories
 2. PART 2 - WHAT'S HOT: Funding rounds, M&A deals, and product launches
 
 Extract BOTH parts and return a JSON object with "stories" and "whats_hot" arrays.
@@ -978,7 +983,8 @@ CRITICAL:
 - If a field is missing in the input, use an empty string "" (for score fields use 0)
 - If "WHATS_HOT: None found" or no What's Hot items present, return an empty array for "whats_hot"
 - Keep only stories with gate=PASS when clearly indicated; otherwise include and set gate="UNKNOWN"
-- Ensure exactly 10 stories are extracted in the "stories" array (or fewer if the Researcher provided fewer)"""),
+- Preserve all 15 stories in the "stories" array (or fewer if the Researcher provided fewer)
+  so freshness filtering and historical deduplication can evaluate the complete candidate pool"""),
         ("user", "{input}"),
     ])
     parser_chain = parser_prompt_template | parser_llm
@@ -1171,7 +1177,6 @@ Revision rules:
                     "Release blocked by unresolved same-tier source conflicts:\n- "
                     + "\n- ".join(conflict_errors)
                 )
-            canonical_stories = list(parsed_stories)
             for decision in source_decisions:
                 selected = decision['selected']
                 print(
@@ -1198,6 +1203,24 @@ Revision rules:
             "Release blocked: no structured story candidates were available for source ranking"
         )
 
+    parsed_stories, stale_candidates = filter_fresh_story_candidates(
+        parsed_stories,
+        current_date,
+        max_age_hours=max_age_hours,
+        max_source_lag_hours=max_source_lag_hours,
+    )
+    for rejected in stale_candidates:
+        title = rejected["story"].get("title", "Untitled")
+        print(f"🟠 Excluded stale candidate before Writer: {title[:70]}")
+        for error in rejected["errors"]:
+            print(f"   {error}")
+    if len(parsed_stories) < 5:
+        raise RuntimeError(
+            "Release blocked: fewer than five fresh canonical story candidates "
+            f"remain after deterministic filtering ({len(parsed_stories)} available)"
+        )
+    canonical_stories = list(parsed_stories)
+
     # 6.6. Deduplicate against recent stories (BEFORE Writer sees them)
     # Uses hybrid detection: entity extraction + word similarity + semantic embeddings
     writer_candidates = list(parsed_stories)
@@ -1221,15 +1244,14 @@ Revision rules:
                 print(f"   - {item['story'].get('title', 'Untitled')[:60]}...")
                 print(f"     Reason: {item['reason']}")
 
-        # Handle edge case: all stories were duplicates
-        if not filtered_stories:
-            print("⚠️ All stories were duplicates! Falling back to raw Researcher output")
-            writer_input = research_result['output']
-            writer_candidates = []
-        else:
-            print(f"✅ {len(filtered_stories)} unique stories passed to Writer")
-            writer_input = json.dumps(filtered_stories, indent=2)
-            writer_candidates = filtered_stories
+        if len(filtered_stories) < 5:
+            raise RuntimeError(
+                "Release blocked: fewer than five fresh, non-duplicate story "
+                f"candidates remain ({len(filtered_stories)} available)"
+            )
+        print(f"✅ {len(filtered_stories)} unique stories passed to Writer")
+        writer_input = json.dumps(filtered_stories, indent=2)
+        writer_candidates = filtered_stories
     elif parsed_stories:
         print("ℹ️ No recent stories to deduplicate against")
         writer_input = json.dumps(parsed_stories, indent=2)

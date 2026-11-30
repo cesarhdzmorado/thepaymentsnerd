@@ -1042,6 +1042,30 @@ def freshness_output_errors(
     return errors
 
 
+def filter_fresh_story_candidates(
+    stories: list,
+    edition_date,
+    max_age_hours: int = 96,
+    max_source_lag_hours: int = 24,
+) -> Tuple[list, list]:
+    """Remove candidates that the final freshness gate would reject."""
+    fresh = []
+    rejected = []
+    for story in stories or []:
+        errors = freshness_output_errors(
+            [story],
+            [story],
+            edition_date,
+            max_age_hours=max_age_hours,
+            max_source_lag_hours=max_source_lag_hours,
+        )
+        if errors:
+            rejected.append({"story": story, "errors": errors})
+        else:
+            fresh.append(story)
+    return fresh, rejected
+
+
 def _story_text(story: dict) -> str:
     """Build canonical text used by deduplication from story title and body/summary."""
     return f"{story.get('title', '')} {story.get('body', story.get('summary', ''))}".strip()
