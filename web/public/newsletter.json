@@ -1,64 +1,71 @@
 {
   "news": [
     {
-      "title": "CredAble Acquires 70% of Reql, Expanding Into Regulatory Technology",
-      "body": "CredAble announced a 70% stake in Reql, adding regulatory technology to its banking-technology portfolio. The controlling acquisition expands CredAble\u2019s offering beyond its existing products; the announcement does not establish integration timelines or quantify compliance-processing savings for bank customers.",
+      "title": "Visa Helps Rally Expand Fleet Cards to the EU and UK",
+      "body": "Rally is working with Visa to bring fleet cards to the European Union and United Kingdom, PYMNTS reports. The offering combines Visa acceptance with configurable fleet-spending controls. Fleet managers evaluating the cards should distinguish network acceptance from country-level availability and check whether spending controls cover the fuel and non-fuel purchases their drivers make.",
       "source": {
-        "name": "Finextra/company announcement",
-        "url": "https://www.finextra.com/pressarticle/111794/credable-acquires-70-stake-in-reql"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/partnerships/2026/visa-helps-rally-bring-fleet-cards-european-union-united-kingdom/"
       }
     },
     {
-      "title": "FT Report Identifies Multibillion-Dollar Tether Shareholder",
-      "body": "The Block, citing the Financial Times, identified Russian venture capitalist Vitaly Bezrodnykh as a Tether shareholder with a reported multibillion-dollar stake. That reported value makes the disclosure material to ownership due diligence, but an economic stake does not by itself establish control or voting rights. Banks and payment firms assessing Tether exposure must distinguish those questions from nationality, which alone does not establish prohibited activity.",
+      "title": "Upgrade Selects Euronet for Revolving-Credit Processing",
+      "body": "Upgrade has selected Euronet to process revolving credit, according to PYMNTS. The agreement puts credit-processing infrastructure behind Upgrade\u2019s supported lending structures; it does not establish customer adoption or credit performance. As implementation proceeds, Upgrade\u2019s servicing teams will need to reconcile processed balances with customer statements and repayment records.",
       "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/business/2026-11-28-russian-venture-capitalist-revealed-as-multibillion-dollar-stakeholder-in-tether-ft-447607"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/partnerships/2026/upgrade-turns-to-euronet-to-process-revolving-credit/"
       }
     },
     {
-      "title": "NBX and Visa Plan Stablecoin-Linked Card With Tieto and IDT Finance",
-      "body": "NBX named Visa, Tieto and IDT Finance as partners in a planned stablecoin-linked Visa Flex Card. The announcement describes a route from stablecoin holdings to card spending, rather than confirming a live service. Launch markets, conversion mechanics, custody arrangements and pricing will determine how customers can use the proposed product.",
+      "title": "AWS Introduces AI Agents for Returns and Refund Workflows",
+      "body": "AWS has launched AI agents designed to predict returns and process refunds, PYMNTS reports. The announcement describes refund workflows and approval thresholds, bringing payment execution into automated customer support. Merchants assessing the tools should check supported payment integrations, duplicate-refund controls and audit records before authorizing agents to release funds.",
       "source": {
-        "name": "Finextra/company announcement",
-        "url": "https://www.finextra.com/pressarticle/111795/nbx-partners-visa-for-stablecoin-linked-card"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/aws-launches-ai-agents-that-predict-returns-and-process-refunds/"
       }
     },
     {
-      "title": "Bank of England Warning Covers Banks\u2019 Own Frontier-Model Deployments",
-      "body": "The Bank of England warned financial firms to invest to keep pace with AI threats, covering both cyber defenses and safe frontier-model deployment. The deployment takeaway extends beyond blocking AI-assisted attacks: banks introducing frontier models into financial workflows also need safeguards for their own use of the technology. The warning links defensive investment with deployment safety, rather than treating AI solely as an external threat.",
+      "title": "Adobe Forecasts Up to 10% Growth in Cyber Monday Online Spending",
+      "body": "Adobe Analytics expects Cyber Monday online spending to rise by as much as 10%, according to PYMNTS, which also reports revised buy now, pay later forecasts. These are forecasts rather than completed transaction results. Merchants comparing holiday performance should separate gross purchase value from revenue retained after cancellations, returns and fraud losses.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48822/bofe-says-firms-need-to-invest-to-keep-pace-with-ai-threat"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/commerce/ecommerce/2026/adobe-analytics-expects-as-much-as-10percent-leap-in-cyber-monday-online-spending/"
       }
     },
     {
-      "title": "Briqs Raises \u20ac1.5 Million for Payment Firms\u2019 Own-Brand Financing",
-      "body": "Briqs, founded by former Adyen employees, raised \u20ac1.5 million in pre-seed funding to let payment companies offer financing under their own brands. The proposition gives PSPs a potential financing product to distribute alongside payment acceptance. Funding partners, credit-risk allocation and integration costs remain central to assessing the economics; the funding announcement alone does not establish customer adoption.",
+      "title": "Banks in Europe and Asia Explore Domestic Data Infrastructure",
+      "body": "Banks in Europe and Asia are looking toward domestic infrastructure to protect customer data, according to Reuters reporting relayed by PYMNTS. The report includes vendor-supplied spending estimates, which do not themselves demonstrate completed bank migrations. For payment vendors serving these banks, procurement discussions need to distinguish data-storage location from where transaction workloads run and which subcontractors can access customer information.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48830/briqs-raises-15m-to-let-payment-companies-offer-financing-under-their-own-brand"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/news/banking/2026/eu-and-asia-banks-look-homeward-to-protect-customer-data/"
       }
     }
   ],
-  "perspective": "CredAble\u2019s controlling acquisition and Briqs\u2019 funding connect banking-technology expansion with payment firms\u2019 plans to distribute financing.",
+  "perspective": "AWS\u2019s refund agents and Visa\u2019s work with Rally connect payment execution with customer-service workflows and fleet-spending controls.",
   "curiosity": {
-    "text": "The U.S. Fair Credit Billing Act of 1974 lets consumers withhold disputed credit-card amounts while an issuer investigates qualifying billing errors, subject to procedural requirements. That protection does not cover every disagreement with a merchant. Source: Federal Trade Commission, \u201cDisputing Credit Card Charges\u201d \u2014 https://consumer.ftc.gov/articles/disputing-credit-card-charges"
+    "text": "TARGET began operating in January 1999, settling euro payments individually in central-bank money rather than netting them against other payments. TARGET2 launched in November 2007 and completed its replacement of the original TARGET system in May 2008. The current T2 system began operating in March 2023. Source: European Central Bank, \u201cTARGET services\u201d \u2014 https://www.ecb.europa.eu/paym/target/html/index.en.html"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "M&A",
       "company": "First Citizens",
-      "description": "Assumes substantially all deposits and assets of failed United Fidelity Bank.",
-      "source_url": "https://www.pymnts.com/legal/bank-regulation/2026/first-citizens-acquires-collapsed-lender-united-fidelity-bank/"
+      "description": "Assumes substantially all United Fidelity deposits and assets following FDIC receivership.",
+      "source_url": "https://www.fdic.gov/news/press-releases/2026/first-citizens-bank-trust-company-raleigh-north-carolina-assumes"
     },
     {
       "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "product",
       "company": "TrueLayer",
-      "description": "Completes sandbox agentic Pay by Bank checkout with Papa Johns.",
+      "description": "Papa Johns sandbox pilot demonstrates agent-initiated bank payments with customer spending limits.",
       "source_url": "https://www.pymnts.com/news/payment-methods/2026/truelayer-and-papa-johns-pit-pay-by-bank-against-cards-in-agentic-commerce/"
+    },
+    {
+      "flag": "\ud83c\uddf0\ud83c\uddf7",
+      "type": "product",
+      "company": "Netmarble / Kakao",
+      "description": "Announce exploration of gaming stablecoin payments and wallet-to-bank infrastructure.",
+      "source_url": "https://www.theblock.co/news/business/2026-12-01-netmarble-kakao-stablecoin-448201"
     }
   ]
 }
