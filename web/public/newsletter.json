@@ -1,71 +1,64 @@
 {
   "news": [
     {
-      "title": "Visa Helps Rally Expand Fleet Cards to the EU and UK",
-      "body": "Rally is working with Visa to bring fleet cards to the European Union and United Kingdom, PYMNTS reports. The offering combines Visa acceptance with configurable fleet-spending controls. Fleet managers evaluating the cards should distinguish network acceptance from country-level availability and check whether spending controls cover the fuel and non-fuel purchases their drivers make.",
+      "title": "Visa Completes BioCatch Acquisition, PYMNTS Reports",
+      "body": "Visa completed its acquisition of BioCatch, according to PYMNTS, citing Visa\u2019s announcement. The deal adds BioCatch\u2019s fraud-detection capabilities to Visa\u2019s portfolio. For banks buying those services, integration, commercial bundling and continued standalone availability remain separate questions from the transaction\u2019s completion.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/partnerships/2026/visa-helps-rally-bring-fleet-cards-european-union-united-kingdom/"
+        "url": "https://www.pymnts.com/news/acquiring/2026/visa-acquires-biocatch-to-enhance-fraud-detection/"
       }
     },
     {
-      "title": "Upgrade Selects Euronet for Revolving-Credit Processing",
-      "body": "Upgrade has selected Euronet to process revolving credit, according to PYMNTS. The agreement puts credit-processing infrastructure behind Upgrade\u2019s supported lending structures; it does not establish customer adoption or credit performance. As implementation proceeds, Upgrade\u2019s servicing teams will need to reconcile processed balances with customer statements and repayment records.",
+      "title": "AWS Connects AI-Agent Checkout to Stripe and PayPal",
+      "body": "AWS announced ecommerce capabilities on November 29 connecting AI-agent checkout with Stripe and PayPal. The announcement describes approval, credential and merchant controls for agent purchases. Those controls govern purchase authorization; live merchant deployments and acceptance of approval records in disputes remain distinct implementation milestones.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/partnerships/2026/upgrade-turns-to-euronet-to-process-revolving-credit/"
+        "url": "https://www.pymnts.com/commerce/ecommerce/2026/aws-connects-merchants-to-stripe-and-paypal-for-ai-agent-checkouts/"
       }
     },
     {
-      "title": "AWS Introduces AI Agents for Returns and Refund Workflows",
-      "body": "AWS has launched AI agents designed to predict returns and process refunds, PYMNTS reports. The announcement describes refund workflows and approval thresholds, bringing payment execution into automated customer support. Merchants assessing the tools should check supported payment integrations, duplicate-refund controls and audit records before authorizing agents to release funds.",
+      "title": "Uphold Acquires DLT Finance to Expand Its EU Business",
+      "body": "Uphold announced its acquisition of DLT Finance as part of its European expansion, PYMNTS reports. The transaction brings licensing and service scope into focus for institutional customers: the permissions supporting each product determine what Uphold can offer in each market. The acquisition announcement does not itself establish recurring client use of tokenized products.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/aws-launches-ai-agents-that-predict-returns-and-process-refunds/"
+        "url": "https://www.pymnts.com/news/acquiring/2026/uphold-expands-eu-business-with-dlt-finance-acquisition/"
       }
     },
     {
-      "title": "Adobe Forecasts Up to 10% Growth in Cyber Monday Online Spending",
-      "body": "Adobe Analytics expects Cyber Monday online spending to rise by as much as 10%, according to PYMNTS, which also reports revised buy now, pay later forecasts. These are forecasts rather than completed transaction results. Merchants comparing holiday performance should separate gross purchase value from revenue retained after cancellations, returns and fraud losses.",
+      "title": "EBANX Reports Black Friday Pix Volume at Twice Its Recent Daily Average",
+      "body": "Pix payment volume through EBANX doubled on Black Friday compared with the preceding four-week daily average, according to processor data reported by PYMNTS. The comparison measures a holiday spike against ordinary daily activity\u2014not year-over-year growth or the entire Pix network. It gives merchants evidence of peak-period usage within EBANX\u2019s processing footprint, rather than a measure of sustained adoption.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/commerce/ecommerce/2026/adobe-analytics-expects-as-much-as-10percent-leap-in-cyber-monday-online-spending/"
+        "url": "https://www.pymnts.com/digital-payments/2026/pix-payment-volume-doubled-on-black-friday-ebanx-data-shows/"
       }
     },
     {
-      "title": "Banks in Europe and Asia Explore Domestic Data Infrastructure",
-      "body": "Banks in Europe and Asia are looking toward domestic infrastructure to protect customer data, according to Reuters reporting relayed by PYMNTS. The report includes vendor-supplied spending estimates, which do not themselves demonstrate completed bank migrations. For payment vendors serving these banks, procurement discussions need to distinguish data-storage location from where transaction workloads run and which subcontractors can access customer information.",
+      "title": "Allstate Says It Restored \u201cVirtually All\u201d Services After Outage",
+      "body": "Allstate told PYMNTS that it had restored \u201cvirtually all\u201d services following a days-long outage. The statement confirms substantial restoration, not complete recovery. It leaves unresolved whether Allstate has cleared delayed payments and service requests or completed downstream reconciliation.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/banking/2026/eu-and-asia-banks-look-homeward-to-protect-customer-data/"
+        "url": "https://www.pymnts.com/technology/2026/allstate-workers-frustrated-outage-enters-second-week/"
       }
     }
   ],
-  "perspective": "AWS\u2019s refund agents and Visa\u2019s work with Rally connect payment execution with customer-service workflows and fleet-spending controls.",
+  "perspective": "Visa\u2019s BioCatch acquisition and AWS\u2019s agent-checkout connections lead a day spanning fraud detection, commerce, digital assets, payment volumes and service recovery.",
   "curiosity": {
-    "text": "TARGET began operating in January 1999, settling euro payments individually in central-bank money rather than netting them against other payments. TARGET2 launched in November 2007 and completed its replacement of the original TARGET system in May 2008. The current T2 system began operating in March 2023. Source: European Central Bank, \u201cTARGET services\u201d \u2014 https://www.ecb.europa.eu/paym/target/html/index.en.html"
+    "text": "Electronic Benefits Transfer (EBT) began with a pilot in Reading, Pennsylvania, in 1984\u2014not a Treasury launch in 1994. USDA administers the Supplemental Nutrition Assistance Program (SNAP). Source: USDA Food and Nutrition Service, \u201cA Short History of SNAP\u201d \u2014 https://www.fns.usda.gov/snap/short-history-snap"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "First Citizens",
-      "description": "Assumes substantially all United Fidelity deposits and assets following FDIC receivership.",
-      "source_url": "https://www.fdic.gov/news/press-releases/2026/first-citizens-bank-trust-company-raleigh-north-carolina-assumes"
+      "type": "fundraising",
+      "company": "Kernel",
+      "description": "Raises $60 million Series B at $600 million valuation for agent browser infrastructure.",
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/kernel-raises-60-million-to-help-ai-agents-make-payments/"
     },
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
+      "flag": "\ud83c\uddea\ud83c\uddea",
       "type": "product",
-      "company": "TrueLayer",
-      "description": "Papa Johns sandbox pilot demonstrates agent-initiated bank payments with customer spending limits.",
-      "source_url": "https://www.pymnts.com/news/payment-methods/2026/truelayer-and-papa-johns-pit-pay-by-bank-against-cards-in-agentic-commerce/"
-    },
-    {
-      "flag": "\ud83c\uddf0\ud83c\uddf7",
-      "type": "product",
-      "company": "Netmarble / Kakao",
-      "description": "Announce exploration of gaming stablecoin payments and wallet-to-bank infrastructure.",
-      "source_url": "https://www.theblock.co/news/business/2026-12-01-netmarble-kakao-stablecoin-448201"
+      "company": "Creditstar Group / Monefit",
+      "description": "Introduces its first Mastercard in Estonia, using Thredd processing and installment-conversion functionality.",
+      "source_url": "https://www.pymnts.com/credit-cards/2026/thredd-helps-creditstar-launch-first-mastercard-in-estonia/"
     }
   ]
 }
