@@ -1,64 +1,85 @@
 {
   "news": [
     {
-      "title": "Visa Completes BioCatch Acquisition, PYMNTS Reports",
-      "body": "Visa completed its acquisition of BioCatch, according to PYMNTS, citing Visa\u2019s announcement. The deal adds BioCatch\u2019s fraud-detection capabilities to Visa\u2019s portfolio. For banks buying those services, integration, commercial bundling and continued standalone availability remain separate questions from the transaction\u2019s completion.",
+      "title": "Stripe Offers Businesses Branded Stablecoin Cards Through a Managed Program",
+      "body": "Stripe is powering branded stablecoin cards for businesses through a managed program that includes an interchange arrangement, PYMNTS reports. The arrangement gives businesses a route to offering cards, but the report does not establish profitability after conversion charges and program fees. Geographic availability and total program costs remain necessary inputs for businesses assessing the offering.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/acquiring/2026/visa-acquires-biocatch-to-enhance-fraud-detection/"
+        "url": "https://www.pymnts.com/cryptocurrency/2026/stripe-powers-branded-stablecoin-cards-for-businesses/"
       }
     },
     {
-      "title": "AWS Connects AI-Agent Checkout to Stripe and PayPal",
-      "body": "AWS announced ecommerce capabilities on November 29 connecting AI-agent checkout with Stripe and PayPal. The announcement describes approval, credential and merchant controls for agent purchases. Those controls govern purchase authorization; live merchant deployments and acceptance of approval records in disputes remain distinct implementation milestones.",
+      "title": "FIS and Adyen Bring Agent Authorization and Payment Liability to Congress",
+      "body": "Who authorizes an AI agent to pay, and who bears responsibility when a transaction goes wrong? House testimony from FIS and Adyen addressed agent authorization, payment liability and cross-platform fraud intelligence, according to PYMNTS. The hearing enacted neither new liability rules nor a fraud-data-sharing exemption, leaving banks and PSPs without new statutory permissions from the proceedings.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/commerce/ecommerce/2026/aws-connects-merchants-to-stripe-and-paypal-for-ai-agent-checkouts/"
+        "url": "https://www.pymnts.com/legal/2026/fis-and-adyen-press-congress-on-ai-liability-and-scam-warnings/"
       }
     },
     {
-      "title": "Uphold Acquires DLT Finance to Expand Its EU Business",
-      "body": "Uphold announced its acquisition of DLT Finance as part of its European expansion, PYMNTS reports. The transaction brings licensing and service scope into focus for institutional customers: the permissions supporting each product determine what Uphold can offer in each market. The acquisition announcement does not itself establish recurring client use of tokenized products.",
+      "title": "Banco do Brasil Partners With Wise on Multicurrency Accounts",
+      "body": "Banco do Brasil has partnered with Wise Platform on a global multicurrency account and international payments, initially targeting high-income customers, Finextra reports. The initial customer segment limits the announcement's scope: it does not establish broad retail availability. Eligible customers, supported payment corridors and FX pricing will determine how the offering compares with the bank's existing international payment services.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/acquiring/2026/uphold-expands-eu-business-with-dlt-finance-acquisition/"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48844/banco-do-brasil-partners-wise-platform-on-multi-currency-accounts-and-international-payments"
       }
     },
     {
-      "title": "EBANX Reports Black Friday Pix Volume at Twice Its Recent Daily Average",
-      "body": "Pix payment volume through EBANX doubled on Black Friday compared with the preceding four-week daily average, according to processor data reported by PYMNTS. The comparison measures a holiday spike against ordinary daily activity\u2014not year-over-year growth or the entire Pix network. It gives merchants evidence of peak-period usage within EBANX\u2019s processing footprint, rather than a measure of sustained adoption.",
+      "title": "UK Regulator Requires Financial Reports From Visa and Mastercard",
+      "body": "Visa and Mastercard must provide detailed financial reports following the UK payments regulator's processing-fee review, Finextra reports. The requirement concerns financial disclosure, not an announced fee reduction for acquirers or merchants. The supplied reporting establishes no implementation dates or reporting perimeter, so it does not support a timetable for changes to merchant payment costs.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/digital-payments/2026/pix-payment-volume-doubled-on-black-friday-ebanx-data-shows/"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48840/uk-regulator-tells-visa-and-mastercard-to-provide-detailed-financial-reports"
       }
     },
     {
-      "title": "Allstate Says It Restored \u201cVirtually All\u201d Services After Outage",
-      "body": "Allstate told PYMNTS that it had restored \u201cvirtually all\u201d services following a days-long outage. The statement confirms substantial restoration, not complete recovery. It leaves unresolved whether Allstate has cleared delayed payments and service requests or completed downstream reconciliation.",
+      "title": "California Attorney General Sues to Halt Kalshi's Operations in the State",
+      "body": "California's attorney general brought the lawsuit seeking to halt Kalshi's operations in the state; Kalshi responded to the action, according to the supplied coverage. The filing does not itself establish that access has stopped. Injunction and jurisdictional decisions will determine whether Kalshi must restrict California customers, with consequences for payment partners handling deposits, withdrawals and customer balances.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/technology/2026/allstate-workers-frustrated-outage-enters-second-week/"
+        "url": "https://www.pymnts.com/economy/markets/2026/california-moves-to-halt-kalshi-operations-in-state/"
       }
     }
   ],
-  "perspective": "Visa\u2019s BioCatch acquisition and AWS\u2019s agent-checkout connections lead a day spanning fraud detection, commerce, digital assets, payment volumes and service recovery.",
+  "perspective": "Stripe\u2019s stablecoin cards and Banco do Brasil\u2019s Wise partnership expand payment offerings alongside congressional scrutiny of agent payments and UK network reporting requirements.",
   "curiosity": {
-    "text": "Electronic Benefits Transfer (EBT) began with a pilot in Reading, Pennsylvania, in 1984\u2014not a Treasury launch in 1994. USDA administers the Supplemental Nutrition Assistance Program (SNAP). Source: USDA Food and Nutrition Service, \u201cA Short History of SNAP\u201d \u2014 https://www.fns.usda.gov/snap/short-history-snap"
+    "text": "In 1999, the U.S. Treasury introduced the Electronic Transfer Account, a low-cost account for people receiving federal payments. Earlier electronic-payment rulemaking preceded the account's introduction; it did not mark the account's launch. The ETA paired electronic delivery of federal payments with access to a basic bank account. Source: U.S. Treasury, \u201cElectronic Transfer Account\u201d \u2014 https://www.fiscal.treasury.gov/eft/eta.html"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "fundraising",
-      "company": "Kernel",
-      "description": "Raises $60 million Series B at $600 million valuation for agent browser infrastructure.",
-      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/kernel-raises-60-million-to-help-ai-agents-make-payments/"
+      "company": "Narrative",
+      "description": "Emerges from stealth with $30 million for regulated-business compliance AI.",
+      "source_url": "https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement"
     },
     {
-      "flag": "\ud83c\uddea\ud83c\uddea",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Visa",
+      "description": "Completes acquisition of behavioral fraud-intelligence provider BioCatch.",
+      "source_url": "https://www.finextra.com/pressarticle/111823/visa-closes-biocatch-acquisition"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Flex",
+      "description": "Acquires Selfbook and launches premium travel service Flex Beyond.",
+      "source_url": "https://www.bankingdive.com/news/flex-steps-into-travel-with-selfbook-deal/876184/"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Uphold",
+      "description": "Acquires Germany\u2019s DLT Finance to expand its European business.",
+      "source_url": "https://www.finextra.com/newsarticle/48839/uphold-buys-dlt-finance-for-european-expansion"
+    },
+    {
+      "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "product",
-      "company": "Creditstar Group / Monefit",
-      "description": "Introduces its first Mastercard in Estonia, using Thredd processing and installment-conversion functionality.",
-      "source_url": "https://www.pymnts.com/credit-cards/2026/thredd-helps-creditstar-launch-first-mastercard-in-estonia/"
+      "company": "Monzo",
+      "description": "Expands personal and business multicurrency accounts to eight foreign currencies.",
+      "source_url": "https://www.finextra.com/newsarticle/48837/monzo-expands-multi-currency-account-offering"
     }
   ]
 }
