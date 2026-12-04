@@ -1,85 +1,71 @@
 {
   "news": [
     {
-      "title": "Stripe Offers Businesses Branded Stablecoin Cards Through a Managed Program",
-      "body": "Stripe is powering branded stablecoin cards for businesses through a managed program that includes an interchange arrangement, PYMNTS reports. The arrangement gives businesses a route to offering cards, but the report does not establish profitability after conversion charges and program fees. Geographic availability and total program costs remain necessary inputs for businesses assessing the offering.",
+      "title": "NYDFS Asks Banks to Assess Quantum Risk Across Technology Providers",
+      "body": "A NYDFS advisory asks regulated firms to assess their cryptographic exposure and their providers\u2019 mitigation plans. For banks, the review extends beyond internal systems to payment partners and other technology suppliers. Cryptographic inventories, software and hardware replacement dependencies, and upgrade testing give banks concrete subjects for those vendor assessments.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cryptocurrency/2026/stripe-powers-branded-stablecoin-cards-for-businesses/"
+        "url": "https://www.pymnts.com/cybersecurity/2026/quantum-risk-puts-banks-payment-partners-under-scrutiny/"
       }
     },
     {
-      "title": "FIS and Adyen Bring Agent Authorization and Payment Liability to Congress",
-      "body": "Who authorizes an AI agent to pay, and who bears responsibility when a transaction goes wrong? House testimony from FIS and Adyen addressed agent authorization, payment liability and cross-platform fraud intelligence, according to PYMNTS. The hearing enacted neither new liability rules nor a fraud-data-sharing exemption, leaving banks and PSPs without new statutory permissions from the proceedings.",
-      "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/fis-and-adyen-press-congress-on-ai-liability-and-scam-warnings/"
-      }
-    },
-    {
-      "title": "Banco do Brasil Partners With Wise on Multicurrency Accounts",
-      "body": "Banco do Brasil has partnered with Wise Platform on a global multicurrency account and international payments, initially targeting high-income customers, Finextra reports. The initial customer segment limits the announcement's scope: it does not establish broad retail availability. Eligible customers, supported payment corridors and FX pricing will determine how the offering compares with the bank's existing international payment services.",
+      "title": "Stripe Launches Managed Stablecoin Card Programme",
+      "body": "Stripe launched a managed programme for businesses offering branded virtual cards linked to customer balances. The programme connects stablecoin-linked balances with card spending; the announcement does not establish that merchants receive stablecoin settlement. Conversion spreads, supported assets, cardholder eligibility and dispute handling determine the service businesses can offer customers.",
       "source": {
         "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48844/banco-do-brasil-partners-wise-platform-on-multi-currency-accounts-and-international-payments"
+        "url": "https://www.finextra.com/newsarticle/48851/stripe-launches-managed-stablecoin-card-programme"
       }
     },
     {
-      "title": "UK Regulator Requires Financial Reports From Visa and Mastercard",
-      "body": "Visa and Mastercard must provide detailed financial reports following the UK payments regulator's processing-fee review, Finextra reports. The requirement concerns financial disclosure, not an announced fee reduction for acquirers or merchants. The supplied reporting establishes no implementation dates or reporting perimeter, so it does not support a timetable for changes to merchant payment costs.",
+      "title": "UK Government Backs Ofcom Plan to Tackle Scam Adverts",
+      "body": "Technology platforms carrying scam adverts are the focus of an Ofcom plan backed by the UK government. The proposed rules would require technology companies to improve financial-scam detection and prevention, addressing fraud before victims initiate payments. Advertiser-verification requirements, takedown standards and information-sharing arrangements remain implementation details rather than established outcomes.",
       "source": {
         "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48840/uk-regulator-tells-visa-and-mastercard-to-provide-detailed-financial-reports"
+        "url": "https://www.finextra.com/newsarticle/48847/uk-government-backs-ofcom-plan-to-hold-big-tech-accountable-for-scam-adverts"
       }
     },
     {
-      "title": "California Attorney General Sues to Halt Kalshi's Operations in the State",
-      "body": "California's attorney general brought the lawsuit seeking to halt Kalshi's operations in the state; Kalshi responded to the action, according to the supplied coverage. The filing does not itself establish that access has stopped. Injunction and jurisdictional decisions will determine whether Kalshi must restrict California customers, with consequences for payment partners handling deposits, withdrawals and customer balances.",
+      "title": "Flex Acquires Selfbook as It Expands Into Travel",
+      "body": "Flex acquired Selfbook and outlined its accompanying Flex Beyond service in an interview with Banking Dive. Selfbook\u2019s existing hotel relationships provide a base for the travel expansion, while integration and customer adoption will determine its commercial reach. Flex said it plans to broaden Beyond beyond travel over the next one to two years.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/economy/markets/2026/california-moves-to-halt-kalshi-operations-in-state/"
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/flex-steps-into-travel-with-selfbook-deal/876184/"
+      }
+    },
+    {
+      "title": "BCB Bancorp Plans Cannabis Banking Exit",
+      "body": "BCB Bancorp announced a transaction involving approximately $70 million in cannabis-related loans and the transfer of approximately $77 million in deposits. For affected cannabis businesses, the transfer makes continuity of accounts and cash-management services a concrete transition issue. The announcement does not establish immediate account closures; closing conditions and customer notices will determine the handover.",
+      "source": {
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/bcb-bancorp-exit-cannabis-business/876248/"
       }
     }
   ],
-  "perspective": "Stripe\u2019s stablecoin cards and Banco do Brasil\u2019s Wise partnership expand payment offerings alongside congressional scrutiny of agent payments and UK network reporting requirements.",
+  "perspective": "Stripe\u2019s card programme and Flex\u2019s Selfbook acquisition expand payment-linked services into customer spending and travel.",
   "curiosity": {
-    "text": "In 1999, the U.S. Treasury introduced the Electronic Transfer Account, a low-cost account for people receiving federal payments. Earlier electronic-payment rulemaking preceded the account's introduction; it did not mark the account's launch. The ETA paired electronic delivery of federal payments with access to a basic bank account. Source: U.S. Treasury, \u201cElectronic Transfer Account\u201d \u2014 https://www.fiscal.treasury.gov/eft/eta.html"
+    "text": "Magnetic ink character recognition (MICR) development and adoption began in the 1950s, well before 1970. The MICR line along the bottom of a check encodes routing, account and check-number information for automated processing. Magnetic ink helps machines distinguish those characters from ordinary printed marks and stamps. Source: Federal Reserve History, \u201cThe Fed\u2019s Role in the Payment System\u201d \u2014 https://www.federalreservehistory.org/essays/feds-role-in-the-payment-system"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Rain",
+      "description": "Acquires Dipocket, adding e-money permissions for European and UK expansion.",
+      "source_url": "https://www.finextra.com/newsarticle/48854/rain-expands-to-europe-via-dipocket-acquisition"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "fundraising",
       "company": "Narrative",
-      "description": "Emerges from stealth with $30 million for regulated-business compliance AI.",
+      "description": "Raises $30 million for AI-based compliance and risk decision support.",
       "source_url": "https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement"
     },
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Visa",
-      "description": "Completes acquisition of behavioral fraud-intelligence provider BioCatch.",
-      "source_url": "https://www.finextra.com/pressarticle/111823/visa-closes-biocatch-acquisition"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Flex",
-      "description": "Acquires Selfbook and launches premium travel service Flex Beyond.",
-      "source_url": "https://www.bankingdive.com/news/flex-steps-into-travel-with-selfbook-deal/876184/"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Uphold",
-      "description": "Acquires Germany\u2019s DLT Finance to expand its European business.",
-      "source_url": "https://www.finextra.com/newsarticle/48839/uphold-buys-dlt-finance-for-european-expansion"
-    },
-    {
-      "flag": "\ud83c\uddec\ud83c\udde7",
+      "flag": "\ud83c\udde7\ud83c\uddf7",
       "type": "product",
-      "company": "Monzo",
-      "description": "Expands personal and business multicurrency accounts to eight foreign currencies.",
-      "source_url": "https://www.finextra.com/newsarticle/48837/monzo-expands-multi-currency-account-offering"
+      "company": "Banco do Brasil",
+      "description": "Selects Wise Platform for multicurrency accounts initially targeting affluent customers.",
+      "source_url": "https://www.finextra.com/newsarticle/48844/banco-do-brasil-partners-wise-platform-on-multi-currency-accounts-and-international-payments"
     }
   ]
 }
