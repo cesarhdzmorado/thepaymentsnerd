@@ -1,71 +1,64 @@
 {
   "news": [
     {
-      "title": "NYDFS Asks Banks to Assess Quantum Risk Across Technology Providers",
-      "body": "A NYDFS advisory asks regulated firms to assess their cryptographic exposure and their providers\u2019 mitigation plans. For banks, the review extends beyond internal systems to payment partners and other technology suppliers. Cryptographic inventories, software and hardware replacement dependencies, and upgrade testing give banks concrete subjects for those vendor assessments.",
+      "title": "FedNow Sets January Cross-Border Launch, With Delivery Economics Dependent on Intermediaries",
+      "body": "FedNow\u2019s cross-border payment capabilities are scheduled to launch January 4, 2027, using permitted intermediary arrangements. Banks gain another route for cross-border payments, but instant domestic settlement alone does not establish the speed or cost of the foreign leg. Banks evaluating the service should compare supported corridors, FX pricing, liquidity requirements and foreign-side operating hours before promising customers end-to-end instant delivery.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/2026/quantum-risk-puts-banks-payment-partners-under-scrutiny/"
+        "url": "https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4/"
       }
     },
     {
-      "title": "Stripe Launches Managed Stablecoin Card Programme",
-      "body": "Stripe launched a managed programme for businesses offering branded virtual cards linked to customer balances. The programme connects stablecoin-linked balances with card spending; the announcement does not establish that merchants receive stablecoin settlement. Conversion spreads, supported assets, cardholder eligibility and dispute handling determine the service businesses can offer customers.",
+      "title": "Visa and Mastercard Face UK Accounting Deadlines Before Any Pricing Intervention",
+      "body": "The UK Payment Systems Regulator is requiring greater financial transparency from Visa and Mastercard, with draft methodologies and models using 2025 data due April 1, 2027. The reporting requirements give the regulator more evidence to assess network fees; they do not themselves cut merchants\u2019 acceptance costs. Acquirers and merchant finance teams should track how the networks allocate revenue and account for tokenization and fraud services, because those distinctions matter to any subsequent pricing intervention.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48851/stripe-launches-managed-stablecoin-card-programme"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/legal/2026/uk-orders-visa-and-mastercard-to-open-their-books-amid-card-fee-probe/"
       }
     },
     {
-      "title": "UK Government Backs Ofcom Plan to Tackle Scam Adverts",
-      "body": "Technology platforms carrying scam adverts are the focus of an Ofcom plan backed by the UK government. The proposed rules would require technology companies to improve financial-scam detection and prevention, addressing fraud before victims initiate payments. Advertiser-verification requirements, takedown standards and information-sharing arrangements remain implementation details rather than established outcomes.",
+      "title": "EU Targets Meta\u2019s Scam Protections Before Fraud Reaches the Payment Stage",
+      "body": "The European Commission issued preliminary findings concerning Meta\u2019s anti-scam protections, and Meta responded to the findings. The case puts platform safeguards alongside bank-side payment controls in the effort to prevent scam losses, but it is not a final infringement decision or an announced fine. Banks and payment providers should watch Meta\u2019s formal response for changes to advertiser verification and opportunities to share scam signals before customers send money.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48847/uk-government-backs-ofcom-plan-to-hold-big-tech-accountable-for-scam-adverts"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/legal/2026/eu-wants-meta-to-beef-up-anti-scam-protections/"
       }
     },
     {
-      "title": "Flex Acquires Selfbook as It Expands Into Travel",
-      "body": "Flex acquired Selfbook and outlined its accompanying Flex Beyond service in an interview with Banking Dive. Selfbook\u2019s existing hotel relationships provide a base for the travel expansion, while integration and customer adoption will determine its commercial reach. Flex said it plans to broaden Beyond beyond travel over the next one to two years.",
+      "title": "Rain\u2019s Dipocket Acquisition Expands Card Reach, Leaving Local Functionality to Prove",
+      "body": "Rain announced its acquisition of Dipocket, saying the deal extends its card reach to more than 100 countries. That gives prospective card-program customers a broader coverage proposition, but the country count does not establish identical functionality in every market. Fintechs assessing Rain should check country eligibility, legal-entity arrangements, supported local payment rails and program-migration plans before committing issuance volumes.",
       "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/flex-steps-into-travel-with-selfbook-deal/876184/"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/news/acquiring/2026/rain-brings-cards-to-100-plus-countries-with-dipocket-deal/"
       }
     },
     {
-      "title": "BCB Bancorp Plans Cannabis Banking Exit",
-      "body": "BCB Bancorp announced a transaction involving approximately $70 million in cannabis-related loans and the transfer of approximately $77 million in deposits. For affected cannabis businesses, the transfer makes continuity of accounts and cash-management services a concrete transition issue. The announcement does not establish immediate account closures; closing conditions and customer notices will determine the handover.",
+      "title": "KEB Hana\u2019s Payee-Check Failures Turn Implementation Gaps Into a Regulatory Fine",
+      "body": "The UK Payment Systems Regulator fined KEB Hana Bank almost \u00a3200,000 over Confirmation of Payee failures. The penalty includes a 30% early-settlement discount, making missed implementation requirements a direct financial cost rather than merely a delayed technology project. Banks implementing payee checks should assign accountable owners, retain evidence of compliance and escalate missed milestones before they become enforcement matters.",
       "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/bcb-bancorp-exit-cannabis-business/876248/"
+        "name": "PSR",
+        "url": "https://www.psr.org.uk/news-and-updates/latest-news/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures/"
       }
     }
   ],
-  "perspective": "Stripe\u2019s card programme and Flex\u2019s Selfbook acquisition expand payment-linked services into customer spending and travel.",
+  "perspective": "FedNow\u2019s cross-border launch and UK card-network reporting requirements put payment reach, delivery economics and accountability on today\u2019s agenda.",
   "curiosity": {
-    "text": "Magnetic ink character recognition (MICR) development and adoption began in the 1950s, well before 1970. The MICR line along the bottom of a check encodes routing, account and check-number information for automated processing. Magnetic ink helps machines distinguish those characters from ordinary printed marks and stamps. Source: Federal Reserve History, \u201cThe Fed\u2019s Role in the Payment System\u201d \u2014 https://www.federalreservehistory.org/essays/feds-role-in-the-payment-system"
+    "text": "In 1997, Singapore introduced the Stored Value Facility system for regulating e-money, requiring issuers holding more than S$1 million in outstanding stored value to obtain a licence. The threshold helped distinguish small closed-loop schemes from larger payment products with broader consumer and financial-system risks. Source: Monetary Authority of Singapore, \u201cPayment Services Act\u201d \u2014 https://www.mas.gov.sg/regulation/acts/payment-services-act"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Rain",
-      "description": "Acquires Dipocket, adding e-money permissions for European and UK expansion.",
-      "source_url": "https://www.finextra.com/newsarticle/48854/rain-expands-to-europe-via-dipocket-acquisition"
+      "type": "product",
+      "company": "Stripe",
+      "description": "Launches managed stablecoin-backed virtual cards for customers in more than 30 markets.",
+      "source_url": "https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "fundraising",
-      "company": "Narrative",
-      "description": "Raises $30 million for AI-based compliance and risk decision support.",
-      "source_url": "https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement"
-    },
-    {
-      "flag": "\ud83c\udde7\ud83c\uddf7",
       "type": "product",
-      "company": "Banco do Brasil",
-      "description": "Selects Wise Platform for multicurrency accounts initially targeting affluent customers.",
-      "source_url": "https://www.finextra.com/newsarticle/48844/banco-do-brasil-partners-wise-platform-on-multi-currency-accounts-and-international-payments"
+      "company": "Visa",
+      "description": "Arvest becomes first bank selecting DPS Credit, built with Pismo technology.",
+      "source_url": "https://www.pymnts.com/credit-cards/2026/visa-dps-lets-banks-use-debit-insight-to-shape-credit/"
     }
   ]
 }
