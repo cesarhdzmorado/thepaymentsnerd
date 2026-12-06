@@ -1,6 +1,14 @@
 name: Editorial selection eval
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/business-context/editorial-taste.md"
+      - "ai/evals/editorial_selection/**"
+      - "ai/scripts/editorial_selection_eval.py"
+      - "ai/tests/test_editorial_selection_eval.py"
+      - ".github/workflows/editorial_selection_eval.yml"
   workflow_dispatch:
 
 permissions:
@@ -8,7 +16,9 @@ permissions:
 
 jobs:
   evaluate:
-    runs-on: ubuntu-latest
+    # Match the production newsletter runner. ubuntu-latest moved to 26.04
+    # and cannot build pyreqwest-impersonate's BoringSSL dependency.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
