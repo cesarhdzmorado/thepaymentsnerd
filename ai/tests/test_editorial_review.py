@@ -1,7 +1,11 @@
 import json
 import unittest
 
-from ai.src.editorial_review import blocking_issue_lines, parse_editor_review
+from ai.src.editorial_review import (
+    blocking_issue_lines,
+    merge_editor_reviews,
+    parse_editor_review,
+)
 
 
 class TestEditorialReview(unittest.TestCase):
@@ -75,6 +79,31 @@ class TestEditorialReview(unittest.TestCase):
             '```json\n{"verdict":"PASS","blocking_issues":[],"style_issues":[]}\n```'
         )
         self.assertEqual(review["verdict"], "PASS")
+
+    def test_independent_reviews_merge_all_distinct_blockers(self):
+        first = parse_editor_review(json.dumps({
+            "verdict": "NEEDS_REVISION",
+            "blocking_issues": [{
+                "category": "factual_accuracy",
+                "story_title": "Story A",
+                "instruction": "Qualify the unresolved decision.",
+            }],
+            "style_issues": [],
+        }))
+        second = parse_editor_review(json.dumps({
+            "verdict": "NEEDS_REVISION",
+            "blocking_issues": [{
+                "category": "factual_accuracy",
+                "story_title": "Story B",
+                "instruction": "Remove the unsupported mechanism.",
+            }],
+            "style_issues": [],
+        }))
+
+        merged = merge_editor_reviews(first, second)
+
+        self.assertEqual(merged["verdict"], "NEEDS_REVISION")
+        self.assertEqual(len(merged["blocking_issues"]), 2)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,11 @@ from supabase import create_client
 
 from .model_runtime import ModelRuntime
 from .editorial_taste import load_editorial_taste
-from .editorial_review import blocking_issue_lines, parse_editor_review
+from .editorial_review import (
+    blocking_issue_lines,
+    merge_editor_reviews,
+    parse_editor_review,
+)
 from .evidence_collector import clear_observations, get_observations
 from .theme_intelligence import (
     build_evidence_records,
@@ -1002,6 +1006,8 @@ IMPORTANT CONTEXT:
 - The user message contains the draft, its verified candidate evidence, and recent editorial context.
 - Treat the supplied candidate evidence as the factual record. Do not require access
   to linked pages or complain that full article text was not supplied.
+- When `review_mode` is `adversarial`, independently rescan every story for
+  material defects another reviewer could have missed. Do not merely echo likely feedback.
 
 EDITORIAL TASTE (controls judgement):
 {editorial_taste}
@@ -1021,8 +1027,10 @@ Use only these categories in `blocking_issues`:
 - `output_contract`: the draft is not exactly five stories, required fields are
   missing, the perspective is not exactly one sentence or exceeds 25 words, or
   another machine-readable publication contract is broken.
-- `curiosity_validity`: the curiosity is a future projection, repeats today's
-  news, or is not a factual payments/fintech curiosity.
+- `curiosity_validity`: the curiosity is an obvious future projection, repeats
+  today's news, or is unrelated to payments/fintech. The curiosity has no source
+  evidence packet in this pipeline, so do not block merely because its historical
+  claim is absent from the story candidates.
 
 NONBLOCKING STYLE CATEGORIES
 Put clarity, readability, insight quality, theme diversity, brand voice,
@@ -1037,6 +1045,8 @@ REVIEW RULES
   the editorial threshold and concerns a distinct structural theme.
 - Do not block merely because you would rank the five stories differently; the
   selection gates and editorial eval own ranking.
+- Review all five stories before returning. Enumerate every blocking issue you
+  can find rather than stopping after the first defect.
 - Give a precise correction instruction for every blocking issue.
 - `PASS` means there are zero blocking issues. It may still include style issues.
 - `NEEDS_REVISION` requires at least one blocking issue.
@@ -1089,6 +1099,8 @@ Task:
 
 Revision rules:
 - Resolve each editor issue explicitly.
+- Preserve every field not named by a blocking issue exactly as supplied. Do not
+  rewrite unaffected stories, the perspective or curiosity for stylistic reasons.
 - Keep exactly 5 news stories.
 - The "perspective" field must be exactly 1 sentence (max 25 words). It is a theme line, not an editorial.
 - Name the day's thread with 1-2 specific companies or events from the stories.
@@ -1340,9 +1352,10 @@ Revision rules:
 
     # 8. Run the Editor Agent for quality control
     print("\n--- Starting Editor Review ---")
-    def review_payload(draft):
+    def review_payload(draft, review_mode):
         return json.dumps(
             {
+                "review_mode": review_mode,
                 "draft": draft,
                 "verified_candidates": writer_candidates,
                 "recent_editorial_context": narrative_context,
@@ -1350,13 +1363,19 @@ Revision rules:
             indent=2,
         )
 
-    editor_result = editor_chain.invoke({"input": review_payload(output_json)})
-    try:
-        editor_review = parse_editor_review(editor_result.content)
-    except ValueError as exc:
-        raise RuntimeError(
-            f"Release blocked: Editor returned an invalid review contract: {exc}"
-        ) from exc
+    editor_reviews = []
+    for review_mode in ("primary", "adversarial"):
+        editor_result = editor_chain.invoke({
+            "input": review_payload(output_json, review_mode)
+        })
+        try:
+            editor_reviews.append(parse_editor_review(editor_result.content))
+        except ValueError as exc:
+            raise RuntimeError(
+                f"Release blocked: {review_mode} Editor returned an invalid "
+                f"review contract: {exc}"
+            ) from exc
+    editor_review = merge_editor_reviews(*editor_reviews)
     print(f"Editor verdict: {editor_review['verdict']}")
     for issue in editor_review["style_issues"]:
         print(f"ℹ️ Nonblocking Editor suggestion: {issue['instruction']}")
@@ -1405,7 +1424,7 @@ Revision rules:
 
         print("\n--- Starting Post-Revision Editor Review ---")
         post_revision_result = editor_chain.invoke({
-            "input": review_payload(revised_json)
+            "input": review_payload(revised_json, "post_revision")
         })
         try:
             post_revision_review = parse_editor_review(post_revision_result.content)

@@ -57,6 +57,11 @@ stays provisional until it appears across several independent comparisons.
     may appear when each independently clears the materiality threshold and they
     concern distinct structural themes. Do not keep a weaker story merely to
     avoid repeating a company name.
+15. **Do not mistake standards reuse for material system change.** Reusing an
+    existing QR-code, verification or messaging standard is an implementation
+    detail unless it creates a new obligation, launches a live capability or has
+    measured operational effects. A merely potential reduction in implementation
+    work does not outrank concrete institutional or supervisory action.
 
 ## How to use this file
 

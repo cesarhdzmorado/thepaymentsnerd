@@ -95,3 +95,24 @@ def blocking_issue_lines(review: Dict[str, Any]) -> List[str]:
         scope = f" [{issue['story_title']}]" if issue.get("story_title") else ""
         lines.append(f"{issue['category']}{scope}: {issue['instruction']}")
     return lines
+
+
+def merge_editor_reviews(*reviews: Dict[str, Any]) -> Dict[str, Any]:
+    """Merge independent reviews without losing distinct blocking findings."""
+    merged = {"verdict": "PASS", "blocking_issues": [], "style_issues": []}
+    for field in ("blocking_issues", "style_issues"):
+        seen = set()
+        for review in reviews:
+            for issue in review.get(field, []):
+                key = (
+                    issue.get("category", ""),
+                    issue.get("story_title", ""),
+                    issue.get("instruction", ""),
+                )
+                if key in seen:
+                    continue
+                seen.add(key)
+                merged[field].append(dict(issue))
+    if merged["blocking_issues"]:
+        merged["verdict"] = "NEEDS_REVISION"
+    return merged
