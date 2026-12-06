@@ -72,6 +72,11 @@ class TestEditorialSelectionEval(unittest.TestCase):
         self.assertFalse(grade["gate"]["pass"])
         self.assertIn("unknown ids", grade["gate"]["errors"][0])
 
+    def test_selector_execution_error_is_a_gate_failure(self):
+        grade = grade_case(sample_case(), prediction(error="model unavailable"))
+        self.assertFalse(grade["gate"]["pass"])
+        self.assertIn("selector error", grade["gate"]["errors"][0])
+
     def test_reason_judgment_is_applied_separately(self):
         grade = grade_case(sample_case(), prediction())
         apply_reason_judgments(

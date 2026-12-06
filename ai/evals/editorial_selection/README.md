@@ -28,7 +28,7 @@ The judge uses the configured editor model. Override them independently:
 ```sh
 TPN_WRITER_MODEL=gpt-6.1-sol \
 TPN_WRITER_REASONING_EFFORT=medium \
-TPN_EDITOR_MODEL=gpt-6.1-luna \
+TPN_EDITOR_MODEL=gpt-6-luna \
 TPN_EDITOR_REASONING_EFFORT=none \
 python ai/scripts/editorial_selection_eval.py --strict
 ```
