@@ -78,6 +78,35 @@ export function makeIdempotencyKey(
   return `tpn-${digest}`;
 }
 
+export function makeCampaignContentHash(content: unknown): string {
+  const serialized = typeof content === "string" ? content : JSON.stringify(content);
+  return createHash("sha256").update(serialized).digest("hex");
+}
+
+export async function registerCampaign(
+  campaignKey: string,
+  contentHash: string,
+  proposedSubject: string
+): Promise<string> {
+  const { data, error } = await supabaseAdmin.rpc("register_email_campaign", {
+    p_campaign_key: campaignKey,
+    p_content_hash: contentHash,
+    p_subject: proposedSubject,
+  });
+  if (error) throw new Error(`Campaign registration failed: ${error.message}`);
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row?.content_matches) {
+    throw new Error(
+      `Campaign ${campaignKey} already exists with different content`
+    );
+  }
+  if (typeof row.subject !== "string" || !row.subject) {
+    throw new Error("Campaign registration returned no subject");
+  }
+  return row.subject;
+}
+
 async function claimDelivery(
   campaignKey: string,
   subscriberId: string

@@ -8,7 +8,42 @@ DO $$
 DECLARE
   result_outcome text;
   result_attempt integer;
+  registered_subject text;
+  registered_matches boolean;
 BEGIN
+  SELECT campaign.subject, campaign.content_matches
+  INTO registered_subject, registered_matches
+  FROM public.register_email_campaign(
+    'daily:2026-12-06',
+    repeat('a', 64),
+    'First subject'
+  ) AS campaign;
+  IF registered_subject <> 'First subject' OR NOT registered_matches THEN
+    RAISE EXCEPTION 'initial campaign registration mismatch';
+  END IF;
+
+  SELECT campaign.subject, campaign.content_matches
+  INTO registered_subject, registered_matches
+  FROM public.register_email_campaign(
+    'daily:2026-12-06',
+    repeat('a', 64),
+    'Different generated subject'
+  ) AS campaign;
+  IF registered_subject <> 'First subject' OR NOT registered_matches THEN
+    RAISE EXCEPTION 'campaign subject was not stable';
+  END IF;
+
+  SELECT campaign.subject, campaign.content_matches
+  INTO registered_subject, registered_matches
+  FROM public.register_email_campaign(
+    'daily:2026-12-06',
+    repeat('b', 64),
+    'First subject'
+  ) AS campaign;
+  IF registered_matches THEN
+    RAISE EXCEPTION 'campaign mutation was not detected';
+  END IF;
+
   SELECT outcome, attempt_count INTO result_outcome, result_attempt
   FROM public.claim_email_delivery(
     'daily:2026-12-06',
@@ -78,6 +113,10 @@ BEGIN
   IF has_function_privilege('anon', 'public.claim_email_delivery(text,uuid)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.claim_email_delivery(text,uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'browser roles can execute delivery claims';
+  END IF;
+
+  IF has_function_privilege('anon', 'public.register_email_campaign(text,text,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'browser roles can register campaigns';
   END IF;
 
   IF NOT has_function_privilege('service_role', 'public.claim_email_delivery(text,uuid)', 'EXECUTE') THEN

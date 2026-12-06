@@ -3,7 +3,11 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { isCronAuthorized } from "@/lib/cronAuth";
-import { deliverCampaign } from "@/lib/emailDelivery";
+import {
+  deliverCampaign,
+  makeCampaignContentHash,
+  registerCampaign,
+} from "@/lib/emailDelivery";
 import { makeToken } from "@/lib/emailTokens";
 import { generateDailyNewsletterEmail, generateEmailSubject } from "@/lib/emailTemplate";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
@@ -44,8 +48,17 @@ export async function GET(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const emailSubject = await generateEmailSubject(newsletter.content.news);
     const campaignKey = `daily:${newsletter.publication_date}`;
+    const proposedSubject = await generateEmailSubject(newsletter.content.news);
+    const emailSubject = await registerCampaign(
+      campaignKey,
+      makeCampaignContentHash(newsletter.content),
+      proposedSubject
+    );
+    const campaignTimestamp = Date.parse(`${newsletter.publication_date}T12:00:00Z`);
+    if (!Number.isFinite(campaignTimestamp)) {
+      throw new Error("Newsletter publication date is invalid");
+    }
 
     console.log(
       `Starting ${campaignKey} for ${subscribers?.length || 0} active subscribers`
@@ -60,7 +73,13 @@ export async function GET(req: Request) {
       })),
       resend,
       buildEmail: async (subscriber) => {
-        const token = makeToken(subscriber.email, "unsubscribe", secret, 365 * 24);
+        const token = makeToken(
+          subscriber.email,
+          "unsubscribe",
+          secret,
+          365 * 24,
+          campaignTimestamp
+        );
         const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(token)}`;
         const html = await generateDailyNewsletterEmail({
           publicationDate: newsletter.publication_date,

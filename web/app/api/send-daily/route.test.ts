@@ -19,6 +19,8 @@ vi.mock("@/lib/cronAuth", () => ({
 }));
 vi.mock("@/lib/emailDelivery", () => ({
   deliverCampaign: (...args: unknown[]) => mockDeliverCampaign(...args),
+  makeCampaignContentHash: () => "a".repeat(64),
+  registerCampaign: async (_key: string, _hash: string, subject: string) => subject,
 }));
 vi.mock("@/lib/emailTemplate", () => ({
   generateEmailSubject: vi.fn().mockResolvedValue("Subject"),

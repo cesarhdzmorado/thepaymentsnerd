@@ -31,6 +31,13 @@ describe("email tokens", () => {
     expect(() => verifyToken(token, secret)).toThrowError("Token expired");
   });
 
+  it("creates byte-stable tokens when the issuance time is fixed", () => {
+    const issuedAt = Date.parse("2026-12-06T12:00:00Z");
+    expect(makeToken("user@example.com", "unsubscribe", secret, 24, issuedAt)).toBe(
+      makeToken("user@example.com", "unsubscribe", secret, 24, issuedAt)
+    );
+  });
+
   it("throws on malformed token structure", () => {
     expect(() => verifyToken("just-one-part", secret)).toThrowError(
       "Malformed token"

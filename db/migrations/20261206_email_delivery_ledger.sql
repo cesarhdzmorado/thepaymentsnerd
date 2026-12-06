@@ -4,6 +4,13 @@
 
 BEGIN;
 
+CREATE TABLE IF NOT EXISTS public.email_campaigns (
+  campaign_key text PRIMARY KEY,
+  content_hash text NOT NULL CHECK (content_hash ~ '^[0-9a-f]{64}$'),
+  subject text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS public.email_deliveries (
   campaign_key text NOT NULL,
   subscriber_id uuid NOT NULL REFERENCES public.subscribers(id) ON DELETE CASCADE,
@@ -23,10 +30,39 @@ CREATE INDEX IF NOT EXISTS idx_email_deliveries_status_updated
 
 COMMENT ON TABLE public.email_deliveries IS
   'Private ledger preventing duplicate campaign sends. It stores subscriber UUIDs, not email addresses.';
+COMMENT ON TABLE public.email_campaigns IS
+  'Immutable campaign payload fingerprint and first-generated subject used for byte-stable retries.';
 
+ALTER TABLE public.email_campaigns ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.email_deliveries ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.email_campaigns FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL PRIVILEGES ON TABLE public.email_deliveries FROM PUBLIC, anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.email_campaigns TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.email_deliveries TO service_role;
+
+CREATE OR REPLACE FUNCTION public.register_email_campaign(
+  p_campaign_key text,
+  p_content_hash text,
+  p_subject text
+)
+RETURNS TABLE(subject text, content_matches boolean)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  INSERT INTO public.email_campaigns (campaign_key, content_hash, subject)
+  VALUES (p_campaign_key, p_content_hash, p_subject)
+  ON CONFLICT (campaign_key) DO NOTHING;
+
+  SELECT campaign.subject, campaign.content_hash = p_content_hash
+  INTO subject, content_matches
+  FROM public.email_campaigns AS campaign
+  WHERE campaign.campaign_key = p_campaign_key;
+
+  RETURN NEXT;
+END;
+$$;
 
 CREATE OR REPLACE FUNCTION public.claim_email_delivery(
   p_campaign_key text,
@@ -146,9 +182,11 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION public.register_email_campaign(text, text, text) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.claim_email_delivery(text, uuid) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.accept_email_delivery(text, uuid, text) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.fail_email_delivery(text, uuid, text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.register_email_campaign(text, text, text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.claim_email_delivery(text, uuid) TO service_role;
 GRANT EXECUTE ON FUNCTION public.accept_email_delivery(text, uuid, text) TO service_role;
 GRANT EXECUTE ON FUNCTION public.fail_email_delivery(text, uuid, text) TO service_role;

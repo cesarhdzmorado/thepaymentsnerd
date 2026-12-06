@@ -8,7 +8,9 @@ vi.mock("@/lib/supabaseAdmin", () => ({
 
 import {
   deliverCampaign,
+  makeCampaignContentHash,
   makeIdempotencyKey,
+  registerCampaign,
 } from "./emailDelivery";
 
 const recipients = [
@@ -40,6 +42,10 @@ function successfulLedger() {
 }
 
 describe("email delivery identity", () => {
+  beforeEach(() => {
+    mockRpc.mockReset();
+  });
+
   it("makes a stable provider idempotency key", () => {
     const recipient = recipients[0].id;
     expect(makeIdempotencyKey("daily:2026-12-06", recipient)).toBe(
@@ -48,6 +54,37 @@ describe("email delivery identity", () => {
     expect(makeIdempotencyKey("daily:2026-12-06", recipient)).not.toBe(
       makeIdempotencyKey("daily:2026-12-07", recipient)
     );
+  });
+
+  it("hashes campaign content deterministically", () => {
+    expect(makeCampaignContentHash({ title: "One" })).toBe(
+      makeCampaignContentHash({ title: "One" })
+    );
+    expect(makeCampaignContentHash({ title: "One" })).not.toBe(
+      makeCampaignContentHash({ title: "Two" })
+    );
+  });
+
+  it("reuses the first registered subject for identical campaign content", async () => {
+    mockRpc.mockResolvedValue({
+      data: [{ subject: "First subject", content_matches: true }],
+      error: null,
+    });
+
+    await expect(
+      registerCampaign("daily:2026-12-06", "a".repeat(64), "New proposal")
+    ).resolves.toBe("First subject");
+  });
+
+  it("rejects changed content under an existing campaign key", async () => {
+    mockRpc.mockResolvedValue({
+      data: [{ subject: "First subject", content_matches: false }],
+      error: null,
+    });
+
+    await expect(
+      registerCampaign("daily:2026-12-06", "b".repeat(64), "First subject")
+    ).rejects.toThrow("already exists with different content");
   });
 });
 

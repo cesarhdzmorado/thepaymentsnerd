@@ -6,7 +6,11 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { parseAnalysisMarkdown, generateAnalysisEmail } from "@/lib/analysisTemplate";
 import { isCronAuthorized } from "@/lib/cronAuth";
-import { deliverCampaign } from "@/lib/emailDelivery";
+import {
+  deliverCampaign,
+  makeCampaignContentHash,
+  registerCampaign,
+} from "@/lib/emailDelivery";
 import { makeToken } from "@/lib/emailTokens";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
@@ -63,6 +67,15 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const campaignKey = `analysis:${sanitized}`;
+    const emailSubject = await registerCampaign(
+      campaignKey,
+      makeCampaignContentHash(raw),
+      frontmatter.subject
+    );
+    const campaignTimestamp = Date.parse(`${frontmatter.date}T12:00:00Z`);
+    if (!Number.isFinite(campaignTimestamp)) {
+      throw new Error("Analysis publication date is invalid");
+    }
     console.log(
       `Starting ${campaignKey} for ${subscribers?.length || 0} active subscribers`
     );
@@ -76,7 +89,13 @@ export async function POST(req: Request) {
       })),
       resend,
       buildEmail: async (subscriber) => {
-        const token = makeToken(subscriber.email, "unsubscribe", secret, 365 * 24);
+        const token = makeToken(
+          subscriber.email,
+          "unsubscribe",
+          secret,
+          365 * 24,
+          campaignTimestamp
+        );
         const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(token)}`;
         const html = await generateAnalysisEmail({
           frontmatter,
@@ -88,7 +107,7 @@ export async function POST(req: Request) {
         return {
           from: `The Payments Nerd <${from}>`,
           to: subscriber.email,
-          subject: frontmatter.subject,
+          subject: emailSubject,
           html,
           headers: {
             "X-Entity-Ref-ID": `analysis-${frontmatter.date}`,

@@ -51,9 +51,10 @@ export function makeToken(
   email: string,
   purpose: Purpose,
   secret: string,
-  expiresInHours: number
+  expiresInHours: number,
+  issuedAtMs: number = Date.now()
 ) {
-  const exp = Date.now() + expiresInHours * 60 * 60 * 1000;
+  const exp = issuedAtMs + expiresInHours * 60 * 60 * 1000;
   return signToken(
     { email: email.toLowerCase().trim(), purpose, exp },
     secret
