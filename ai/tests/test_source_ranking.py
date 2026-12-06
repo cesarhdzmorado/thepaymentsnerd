@@ -104,6 +104,31 @@ class TestSourceRanking(unittest.TestCase):
             "source": {"name": "Financial Times", "url": candidate[0]["source_url"]},
         }], candidate), [])
 
+    def test_release_gate_rejects_omitted_top_ranked_candidate(self):
+        candidates = rank_stories_for_selection([
+            {
+                "title": "FedNow expands cross-border capabilities",
+                "source_name": "PYMNTS",
+                "source_url": "https://www.pymnts.com/fednow-cross-border",
+                "final_score": 27,
+            },
+            {
+                "title": "Routine product update",
+                "source_name": "Finextra",
+                "source_url": "https://www.finextra.com/routine-product",
+                "final_score": 22,
+            },
+        ])
+        published = [{
+            "title": "Routine product update",
+            "source": {"name": "Finextra", "url": candidates[1]["source_url"]},
+        }]
+
+        errors = required_selection_errors(published, candidates)
+
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Top-ranked candidate omitted", errors[0])
+
     def test_release_gate_rejects_unverified_editorial_caveat(self):
         stories = [{
             "title": "Bank fine remains unverified",
@@ -131,6 +156,33 @@ class TestSourceRanking(unittest.TestCase):
         }
         self.assertTrue(is_generic_source_url(treasury_index))
         self.assertGreater(source_authority_tier(treasury_index), source_authority_tier(self.ft))
+
+    def test_specific_article_outranks_date_aligned_generic_index(self):
+        story = {
+            "title": "FedNow enables cross-border transaction capabilities",
+            "body": "FedNow will support intermediary-led cross-border transactions.",
+            "event_date": "2026-12-04",
+            "final_score": 27,
+            "source_candidates": [
+                {
+                    "name": "Federal Reserve Financial Services",
+                    "url": "https://www.frbservices.org/news/press-releases",
+                    "title": "FedNow enables cross-border transaction capabilities",
+                    "publication_date": "2026-12-04",
+                },
+                {
+                    "name": "PYMNTS",
+                    "url": "https://www.pymnts.com/news/cross-border-payments/fednow-launch/",
+                    "title": "FedNow cross-border capabilities launch January 4",
+                    "summary": "A specific article explains the launch and intermediary model.",
+                },
+            ],
+        }
+
+        stories, decisions = consolidate_story_sources([story])
+
+        self.assertEqual(stories[0]["source_name"], "PYMNTS")
+        self.assertEqual(decisions[0]["selected"]["name"], "PYMNTS")
 
     def test_release_gate_rejects_generic_source_page(self):
         stories = [{

@@ -95,3 +95,24 @@ These comparisons preserve César's choices and reasons. Current rules live in
   enforce its Western Union merger agreement.
 - **Reason:** Joining T2 was the most consequential event for the ecosystem and
   created concrete migration work across participating banks.
+
+## 2026-12-06 · Full-edition reconstruction
+
+- **Gold Top 5, in order:** FedNow's intermediary-led cross-border capability;
+  NYDFS quantum-risk advisory; Stripe's dated post-quantum rollout; Kraken
+  parent Payward's conditional OCC approval; Stripe's managed stablecoin cards.
+- **Slot 3 decision:** Stripe's post-quantum rollout beat managed stablecoin
+  cards, a false-dispute case and Bank of America's CashPro expansion because
+  fresh frontier-model announcements made traditional-encryption risk urgent.
+- **Ordering tie-breaker:** NYDFS remains above Stripe because its preparation
+  signal applies across regulated firms and their suppliers. Stripe's concrete
+  date makes it the strongest company implementation, not the broader story.
+- **Slot 4 decision:** Payward's conditional OCC approval beat a product launch,
+  the false-dispute case and CashPro expansion because regulatory authority
+  moves a major player into a new institutional category.
+- **Slot 5 decision:** Stripe's managed stablecoin cards beat the false-dispute
+  case, a stress-test lawsuit update and CashPro expansion because it combines a
+  current structural trend with a top player and innovator in its segment.
+- **Diversity implication:** Stripe appears twice because the two stories cover
+  distinct material themes. Company-name diversity must not displace a stronger
+  story.

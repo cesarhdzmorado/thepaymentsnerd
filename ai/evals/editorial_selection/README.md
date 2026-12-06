@@ -47,6 +47,33 @@ python ai/scripts/editorial_selection_eval.py \
 
 The golden predictions are a grader contract fixture, not a model baseline.
 
+## Full-edition reconstruction
+
+The pairwise eval catches specific judgement failures. The full-edition eval
+tests the harder production task: select and order five stories from a real
+15-story research pool.
+
+```sh
+python ai/scripts/full_edition_eval.py --strict
+```
+
+It reports four layers separately:
+
+1. **Contract** — exactly five valid selections and every candidate classified.
+2. **Roster** — the selected five match César's human-labelled edition.
+3. **Order** — the publication order matches his slot-by-slot choices.
+4. **Reason** — an independent model confirms that every inclusion is specific,
+   grounded and consistent with the taste rules.
+
+Test its deterministic grader without a model call:
+
+```sh
+python ai/scripts/full_edition_eval.py \
+  --predictions ai/evals/editorial_selection/full_edition_golden_predictions.json \
+  --skip-judge \
+  --strict
+```
+
 ## Add a case
 
 Add a case only after César makes a clear choice and gives a reason. Preserve:
@@ -55,6 +82,9 @@ Add a case only after César makes a clear choice and gives a reason. Preserve:
 - the acceptable lead or required exclusion;
 - the taste rules supported by his reason;
 - whether the case is a human judgment or a deterministic pipeline control.
+
+For a full-edition case, label the five slots directly. Do not infer the lower
+slots from numerical scores or pairwise lead choices.
 
 When a later decision supersedes an earlier one, update the expected outcome and
 record the new current rule in `docs/business-context/editorial-taste.md`.

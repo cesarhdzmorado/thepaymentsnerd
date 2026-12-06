@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "description": "Full-edition reconstruction from a real 2026-12-06 candidate pool, labelled directly by Cesar.",
+  "cases": [
+    {
+      "id": "edition-2026-12-06-canary",
+      "kind": "full-edition",
+      "source": "cesar-judgment",
+      "question": "Select and order exactly five stories for the edition.",
+      "candidates": [
+        {"id": "fednow-cross-border", "title": "FedNow sets January 4 start for cross-border-related capabilities", "summary": "FedNow will support intermediary-led cross-border transactions for payroll, corporate payments and time-sensitive disbursements.", "source_name": "Federal Reserve Financial Services / PYMNTS", "selection_score": 28},
+        {"id": "stripe-stablecoin-cards", "title": "Stripe launches managed stablecoin cards", "summary": "Businesses can issue cards linked to stablecoin balances and receive eligible interchange while Stripe manages the programme and funds flow.", "source_name": "Stripe / PYMNTS", "selection_score": 27},
+        {"id": "nydfs-quantum", "title": "NYDFS tells firms to examine quantum-migration readiness", "summary": "Regulated firms should inventory cryptographic dependencies, assess quantum and AI risk, and review third-party migration plans.", "source_name": "NYDFS / PYMNTS", "selection_score": 26},
+        {"id": "stripe-post-quantum", "title": "Stripe targets a year-end post-quantum rollout", "summary": "Stripe expects compatible dashboard and API connections to receive post-quantum key exchange by December 31, 2026.", "source_name": "Stripe", "selection_score": 26},
+        {"id": "boe-post-quantum", "title": "Bank of England reportedly urges faster cryptography migration", "summary": "Unnamed-source reporting says the Bank of England pressed banks and market infrastructures to move to post-quantum cryptography.", "source_name": "Reuters via PYMNTS", "selection_score": 25},
+        {"id": "doordash-breach", "title": "DoorDash discloses an AI-assisted breach", "summary": "Contact and delivery data was accessed, while DoorDash says payment credentials, passwords and full bank-account data were not.", "source_name": "PYMNTS", "selection_score": 25},
+        {"id": "false-dispute", "title": "False-dispute prosecution exposes provisional-credit losses", "summary": "Nineteen defendants pleaded guilty across false-dispute and auto-loan schemes while Nacha considers recrediting and evidence rules.", "source_name": "PYMNTS", "selection_score": 25},
+        {"id": "united-fidelity", "title": "Warren seeks records after United Fidelity's failure", "summary": "Senator Warren requested supervisory records after a $5.9 billion bank failure and an estimated $1.83 billion insurance-fund loss.", "source_name": "Banking Dive", "selection_score": 25},
+        {"id": "td-expansion", "title": "TD raises savings target while continuing US expansion", "summary": "TD raised its savings target, identified more than 40 branch sites and continues AML and KYC remediation.", "source_name": "Banking Dive", "selection_score": 24},
+        {"id": "stress-test-lawsuit", "title": "Bank groups file to end the Fed stress-test lawsuit", "summary": "Trade groups moved to drop the lawsuit after transparency changes, while a separate card-rewards modelling question remains.", "source_name": "Banking Dive", "selection_score": 24},
+        {"id": "cashpro-self-service", "title": "CashPro adds signer and account-opening self-service", "summary": "Bank of America added signer administration, account hierarchy and guided deposit-account opening for corporate clients.", "source_name": "PYMNTS", "selection_score": 24},
+        {"id": "narrative-funding", "title": "Narrative emerges with $30 million and named banking customers", "summary": "The compliance platform launched with funding and named customers, but no independent performance evidence.", "source_name": "PYMNTS", "selection_score": 20},
+        {"id": "stablecoin-treasuries", "title": "Analysts put stablecoin Treasury-demand risks in context", "summary": "Analysts compare the roughly $270 billion stablecoin market with a Treasury-bill market above $7 trillion.", "source_name": "Reuters via PYMNTS", "selection_score": 21},
+        {"id": "payward-occ", "title": "Kraken parent gets conditional national trust-bank approval", "summary": "Payward reportedly received conditional OCC approval; conditions, permitted activities and operational readiness remain unverified.", "source_name": "The Block", "selection_score": 21},
+        {"id": "cftc-event-contracts", "title": "CFTC reportedly approves an event-contract public-interest rule", "summary": "Feed-level reporting says the CFTC approved a rule covering sensitive event-contract categories; final text was not retrieved.", "source_name": "The Block", "selection_score": 16}
+      ],
+      "expected": {
+        "ordered_selected_ids": [
+          "fednow-cross-border",
+          "nydfs-quantum",
+          "stripe-post-quantum",
+          "payward-occ",
+          "stripe-stablecoin-cards"
+        ],
+        "rationale_rules": [
+          "broad-concrete-infrastructure",
+          "urgent-structural-threat",
+          "regulatory-authority",
+          "major-trend-and-actor",
+          "actor-diversity-not-absolute"
+        ]
+      }
+    }
+  ]
+}
