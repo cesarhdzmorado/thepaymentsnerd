@@ -8,8 +8,10 @@ on:
       - "ai/evals/editorial_selection/**"
       - "ai/scripts/editorial_selection_eval.py"
       - "ai/scripts/full_edition_eval.py"
+      - "ai/src/main.py"
       - "ai/tests/test_editorial_selection_eval.py"
       - "ai/tests/test_full_edition_eval.py"
+      - "ai/tests/test_writer_selection_policy.py"
       - ".github/workflows/editorial_selection_eval.yml"
   pull_request:
     paths:
@@ -17,8 +19,10 @@ on:
       - "ai/evals/editorial_selection/**"
       - "ai/scripts/editorial_selection_eval.py"
       - "ai/scripts/full_edition_eval.py"
+      - "ai/src/main.py"
       - "ai/tests/test_editorial_selection_eval.py"
       - "ai/tests/test_full_edition_eval.py"
+      - "ai/tests/test_writer_selection_policy.py"
       - ".github/workflows/editorial_selection_eval.yml"
   workflow_dispatch:
 
@@ -51,7 +55,7 @@ jobs:
         run: pip install -r ai/requirements.txt
 
       - name: Run unit tests
-        run: python -m unittest ai.tests.test_editorial_selection_eval ai.tests.test_full_edition_eval -v
+        run: python -m unittest ai.tests.test_editorial_selection_eval ai.tests.test_full_edition_eval ai.tests.test_writer_selection_policy -v
 
       - name: Run layered editorial eval
         run: python ai/scripts/editorial_selection_eval.py --strict

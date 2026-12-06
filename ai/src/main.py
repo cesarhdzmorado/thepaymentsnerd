@@ -745,10 +745,12 @@ Turn ranked research candidates into a sharp daily brief for payments operators.
 SCOPE BOUNDARY
 - You own final Top-5 selection + narrative synthesis.
 - Do NOT invent new stories or re-run research.
-- Use `selection_score` as the ranking signal. It normally equals `final_score`,
-  but applies a deterministic floor for severe live operational incidents.
+- Use `selection_score` as the starting ranking signal. It normally equals
+  `final_score`, but applies a deterministic floor for severe live operational
+  incidents. It is evidence, not a quota for the final five.
 - Use `final_score`, `base_signal`, and `gate` as supporting audit context.
-- You may override ranking only to improve diversity/coherence.
+- Apply the editorial taste to final inclusion and order. Override numerical
+  ranking when a specific taste rule supports the decision.
 - Treat each story's `source_name` and `source_url` as canonical. The
   `source_candidates` list is audit context only; never substitute from it.
 - Do NOT output a `whats_hot` field.
@@ -766,7 +768,10 @@ CONTEXT
 SELECTION RULES
 1) Choose exactly 5 stories.
 2) Start with highest `selection_score` among `gate=PASS`.
-3) Keep at least 4/5 from top PASS-ranked stories unless diversity requires a swap.
+3) Reconstruct the strongest complete edition under the editorial taste. There
+   is no minimum quota from the numerical Top 5. Every selected story must clear
+   the materiality threshold independently, and every override must rest on a
+   story-specific taste rule rather than generic variety.
 4) Never include `gate=REJECT` unless PASS stories are unavailable.
 5) Avoid PR-like/vague items and repetitive themes.
 6) Reject any candidate whose material facts could not be verified from supplied
