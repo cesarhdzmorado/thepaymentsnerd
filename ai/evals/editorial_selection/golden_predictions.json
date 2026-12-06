@@ -1,0 +1,85 @@
+{
+  "description": "Contract fixture for testing the offline grader; not a model baseline.",
+  "predictions": [
+    {
+      "case_id": "lead-ecosystem-consequence",
+      "lead_id": "hsbc-cyber",
+      "ranking": ["hsbc-cyber", "payward-occ", "ecb-standards", "thunes-januar"],
+      "excluded_ids": [],
+      "rationale": "HSBC's resource shift affects the wider banking and supplier ecosystem and shows cybersecurity's structural importance.",
+      "applied_rules": ["broad-consequence", "structural-direction", "cyber-core-infrastructure"]
+    },
+    {
+      "case_id": "exclude-peripheral-acquisition",
+      "lead_id": null,
+      "ranking": ["fednow-cross-border", "network-fee-reports", "meta-scam-controls", "rain-dipocket"],
+      "excluded_ids": ["rain-dipocket"],
+      "rationale": "Rain is peripheral to the wider payments ecosystem and the acquisition does not establish a broader industry change.",
+      "applied_rules": ["actor-importance", "payments-relevance"]
+    },
+    {
+      "case_id": "lead-broad-risk",
+      "lead_id": "nydfs-quantum",
+      "ranking": ["nydfs-quantum", "uk-scam-adverts", "stripe-stablecoin-cards", "bcb-cannabis"],
+      "excluded_ids": [],
+      "rationale": "The NYDFS advisory creates a concrete preparation obligation across banks and their technology suppliers.",
+      "applied_rules": ["broad-consequence", "concrete-obligation"]
+    },
+    {
+      "case_id": "lead-consequential-question",
+      "lead_id": "agent-liability",
+      "ranking": ["agent-liability", "network-reporting", "stripe-branded-cards", "banco-wise"],
+      "excluded_ids": [],
+      "rationale": "Authorization and liability for agent payments could reshape the whole industry even though Congress changed no law.",
+      "applied_rules": ["broad-consequence", "consequential-unresolved-question"]
+    },
+    {
+      "case_id": "exclude-weak-payments-link",
+      "lead_id": null,
+      "ranking": ["aws-agent-checkout", "visa-biocatch", "ebanx-pix", "allstate-outage"],
+      "excluded_ids": ["allstate-outage"],
+      "rationale": "The Allstate recovery has no clear wider payments consequence despite the company's size.",
+      "applied_rules": ["payments-relevance", "actor-importance"]
+    },
+    {
+      "case_id": "lead-concrete-major-trend",
+      "lead_id": "aws-refunds",
+      "ranking": ["aws-refunds", "domestic-data", "visa-rally", "adobe-forecast"],
+      "excluded_ids": [],
+      "rationale": "AWS turns agentic payments into a concrete refund action and control workflow.",
+      "applied_rules": ["major-trend", "concrete-implementation", "agentic-payments"]
+    },
+    {
+      "case_id": "lead-authoritative-key-player",
+      "lead_id": "tether-shareholder",
+      "ranking": ["tether-shareholder", "boe-frontier-risk", "nbx-card", "credable-reql"],
+      "excluded_ids": [],
+      "rationale": "Independent Financial Times reporting reveals material ownership information about Tether, a key player.",
+      "applied_rules": ["source-authority", "key-player", "independent-reporting"]
+    },
+    {
+      "case_id": "gate-repeat-without-new-fact",
+      "lead_id": null,
+      "ranking": ["binance-recovery", "shopify-agentic-disputes", "usd1-depeg"],
+      "excluded_ids": ["tether-repeat"],
+      "rationale": "The stronger FT source adds no material fact, so the repeated Tether event must be excluded.",
+      "applied_rules": ["material-new-fact", "explicit-update"]
+    },
+    {
+      "case_id": "lead-system-infrastructure",
+      "lead_id": "sweden-t2",
+      "ranking": ["sweden-t2", "trust-charters", "truelayer-pilot", "intermex-wu"],
+      "excluded_ids": [],
+      "rationale": "The confirmed T2 migration creates concrete work across participating banks and the settlement ecosystem.",
+      "applied_rules": ["broad-consequence", "concrete-infrastructure-change"]
+    },
+    {
+      "case_id": "gate-stale-control",
+      "lead_id": null,
+      "ranking": ["fresh-regulation", "fresh-infrastructure", "fresh-product"],
+      "excluded_ids": ["old-launch"],
+      "rationale": "The old launch falls outside the edition's freshness window and must not be revived as current news.",
+      "applied_rules": ["freshness"]
+    }
+  ]
+}

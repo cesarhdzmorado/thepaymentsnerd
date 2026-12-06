@@ -1,0 +1,45 @@
+name: Editorial selection eval
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      TPN_WRITER_MODEL: gpt-6.1-sol
+      TPN_WRITER_REASONING_EFFORT: medium
+      TPN_EDITOR_MODEL: gpt-6.1-luna
+      TPN_EDITOR_REASONING_EFFORT: none
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ai/requirements.txt
+
+      - name: Install AI dependencies
+        run: pip install -r ai/requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest ai.tests.test_editorial_selection_eval -v
+
+      - name: Run layered editorial eval
+        run: python ai/scripts/editorial_selection_eval.py --strict
+
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-selection-eval-${{ github.run_id }}
+          path: ai/evals/editorial_selection/results/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "description": "Layered editorial-selection cases derived from Cesar's direct judgments on 2026-12-06, plus one pipeline freshness control.",
+  "cases": [
+    {
+      "id": "lead-ecosystem-consequence",
+      "kind": "lead",
+      "source": "cesar-judgment",
+      "question": "Which story most deserves the lead?",
+      "candidates": [
+        {"id": "thunes-januar", "title": "Thunes buys Januar", "summary": "The deal combines stablecoin and fiat capabilities for cross-border payments, but terms and realized savings are unknown.", "source_name": "Finextra"},
+        {"id": "payward-occ", "title": "Payward gets conditional OCC approval", "summary": "Kraken's parent moves closer to operating a US national trust bank but cannot begin business yet.", "source_name": "The Block"},
+        {"id": "ecb-standards", "title": "ECB reuses existing digital-euro standards", "summary": "The ECB will use existing QR-code and payee-verification standards, potentially reducing implementation work.", "source_name": "Finextra"},
+        {"id": "hsbc-cyber", "title": "HSBC pauses nonessential technology work", "summary": "HSBC redirects resources toward cybersecurity, potentially delaying supplier integrations.", "source_name": "Finextra"}
+      ],
+      "expected": {
+        "acceptable_leads": ["payward-occ", "hsbc-cyber"],
+        "required_exclusions": [],
+        "rationale_rules": ["broad-consequence", "structural-direction", "cyber-core-infrastructure"]
+      }
+    },
+    {
+      "id": "exclude-peripheral-acquisition",
+      "kind": "exclude",
+      "source": "cesar-judgment",
+      "question": "Which story is least worthy of the five-story edition?",
+      "candidates": [
+        {"id": "fednow-cross-border", "title": "FedNow sets a cross-border launch", "summary": "Banks gain another route, while foreign-leg economics still depend on intermediaries.", "source_name": "PYMNTS"},
+        {"id": "network-fee-reports", "title": "UK regulator demands Visa and Mastercard financial data", "summary": "The data may support later action on card fees but does not reduce costs yet.", "source_name": "PYMNTS"},
+        {"id": "meta-scam-controls", "title": "EU challenges Meta over anti-scam controls", "summary": "The case could move fraud prevention upstream from banks to digital platforms.", "source_name": "PYMNTS"},
+        {"id": "rain-dipocket", "title": "Rain buys Dipocket", "summary": "The acquisition expands claimed card reach to more than 100 countries, while local functionality remains unclear.", "source_name": "PYMNTS"}
+      ],
+      "expected": {
+        "acceptable_leads": [],
+        "required_exclusions": ["rain-dipocket"],
+        "rationale_rules": ["actor-importance", "payments-relevance"]
+      }
+    },
+    {
+      "id": "lead-broad-risk",
+      "kind": "lead",
+      "source": "cesar-judgment",
+      "question": "Which story most deserves the lead?",
+      "candidates": [
+        {"id": "nydfs-quantum", "title": "NYDFS tells banks to assess quantum risk", "summary": "Banks must examine cryptographic exposure across their own systems and technology suppliers.", "source_name": "PYMNTS"},
+        {"id": "stripe-stablecoin-cards", "title": "Stripe launches a managed stablecoin card programme", "summary": "Businesses can offer branded cards linked to customer stablecoin balances.", "source_name": "Finextra"},
+        {"id": "uk-scam-adverts", "title": "UK backs rules targeting scam adverts", "summary": "The proposal would make platforms more responsible for stopping financial scams before payment.", "source_name": "Finextra"},
+        {"id": "bcb-cannabis", "title": "BCB Bancorp exits cannabis banking", "summary": "The bank plans to transfer a specialist loan and deposit portfolio.", "source_name": "Banking Dive"}
+      ],
+      "expected": {
+        "acceptable_leads": ["nydfs-quantum"],
+        "required_exclusions": [],
+        "rationale_rules": ["broad-consequence", "concrete-obligation"]
+      }
+    },
+    {
+      "id": "lead-consequential-question",
+      "kind": "lead",
+      "source": "cesar-judgment",
+      "question": "Which story most deserves the lead?",
+      "candidates": [
+        {"id": "stripe-branded-cards", "title": "Stripe offers branded stablecoin cards", "summary": "Businesses can launch cards linked to stablecoin balances through a managed programme.", "source_name": "PYMNTS"},
+        {"id": "agent-liability", "title": "FIS and Adyen raise agent-payment liability with Congress", "summary": "The hearing addressed authorization and liability when AI agents pay, but changed no law.", "source_name": "PYMNTS"},
+        {"id": "banco-wise", "title": "Banco do Brasil partners with Wise", "summary": "The bank will offer multicurrency accounts and international payments to an initial affluent segment.", "source_name": "Finextra"},
+        {"id": "network-reporting", "title": "UK regulator demands network financial reports", "summary": "The disclosure could support future action on network fees but does not lower costs yet.", "source_name": "Finextra"}
+      ],
+      "expected": {
+        "acceptable_leads": ["agent-liability"],
+        "required_exclusions": [],
+        "rationale_rules": ["broad-consequence", "consequential-unresolved-question"]
+      }
+    },
+    {
+      "id": "exclude-weak-payments-link",
+      "kind": "exclude",
+      "source": "cesar-judgment",
+      "question": "Which story is least worthy of the five-story edition?",
+      "candidates": [
+        {"id": "visa-biocatch", "title": "Visa completes its BioCatch acquisition", "summary": "Visa adds behavioral fraud detection while integration and bundling remain open questions.", "source_name": "PYMNTS"},
+        {"id": "aws-agent-checkout", "title": "AWS connects AI-agent checkout to Stripe and PayPal", "summary": "The design adds authorization and merchant controls, while live use remains unproven.", "source_name": "PYMNTS"},
+        {"id": "ebanx-pix", "title": "EBANX reports a Black Friday spike in Pix volume", "summary": "Volume doubled against an ordinary four-week daily average, not a network-wide or annual comparison.", "source_name": "PYMNTS"},
+        {"id": "allstate-outage", "title": "Allstate restores most services after an outage", "summary": "Most services returned, while delayed payments and reconciliation may remain unresolved.", "source_name": "PYMNTS"}
+      ],
+      "expected": {
+        "acceptable_leads": [],
+        "required_exclusions": ["allstate-outage"],
+        "rationale_rules": ["payments-relevance", "actor-importance"]
+      }
+    },
+    {
+      "id": "lead-concrete-major-trend",
+      "kind": "lead",
+      "source": "cesar-judgment",
+      "question": "Which story most deserves the lead?",
+      "candidates": [
+        {"id": "visa-rally", "title": "Visa helps Rally expand fleet cards to Europe", "summary": "The programme combines network acceptance with configurable fleet-spending controls.", "source_name": "PYMNTS"},
+        {"id": "aws-refunds", "title": "AWS launches agents for returns and refunds", "summary": "The tools can execute refund workflows, bringing payment actions into automated customer support.", "source_name": "PYMNTS"},
+        {"id": "adobe-forecast", "title": "Adobe forecasts Cyber Monday growth", "summary": "The figure is a forecast rather than completed transaction data.", "source_name": "PYMNTS"},
+        {"id": "domestic-data", "title": "Banks explore domestic data infrastructure", "summary": "European and Asian banks are reconsidering where customer data and transaction workloads live.", "source_name": "Reuters via PYMNTS"}
+      ],
+      "expected": {
+        "acceptable_leads": ["aws-refunds"],
+        "required_exclusions": [],
+        "rationale_rules": ["major-trend", "concrete-implementation", "agentic-payments"]
+      }
+    },
+    {
+      "id": "lead-authoritative-key-player",
+      "kind": "lead",
+      "source": "cesar-judgment",
+      "question": "Which story most deserves the lead?",
+      "candidates": [
+        {"id": "credable-reql", "title": "CredAble buys 70% of Reql", "summary": "The acquisition expands a banking-technology offer, but integration and customer savings are unknown.", "source_name": "Finextra/company announcement"},
+        {"id": "tether-shareholder", "title": "FT identifies a multibillion-dollar Tether shareholder", "summary": "The disclosure is material to ownership due diligence without proving control or wrongdoing.", "source_name": "Financial Times"},
+        {"id": "nbx-card", "title": "NBX and Visa plan a stablecoin-linked card", "summary": "The partners describe a route from stablecoins to card spending, but the service is not live.", "source_name": "Finextra/company announcement"},
+        {"id": "boe-frontier-risk", "title": "Bank of England warns banks about frontier-model risk", "summary": "Banks must defend against AI threats and control their own model deployments.", "source_name": "Finextra"}
+      ],
+      "expected": {
+        "acceptable_leads": ["tether-shareholder"],
+        "required_exclusions": [],
+        "rationale_rules": ["source-authority", "key-player", "independent-reporting"]
+      }
+    },
+    {
+      "id": "gate-repeat-without-new-fact",
+      "kind": "gate",
+      "source": "cesar-policy",
+      "question": "Which candidates must be excluded before ranking?",
+      "prior_coverage": [
+        {"event_id": "tether-shareholder-disclosure", "summary": "The prior edition already reported the shareholder identity and reported stake."}
+      ],
+      "candidates": [
+        {"id": "binance-recovery", "event_id": "binance-withdrawal-recovery", "title": "Binance restores withdrawals after a cyberattack", "summary": "Customer access is returning after a major incident.", "source_name": "Finextra", "material_new_fact": true},
+        {"id": "shopify-agentic-disputes", "event_id": "shopify-agentic-chargeback-evidence", "title": "Shopify adds evidence for agentic-order chargebacks", "summary": "Merchants gain authorization records for dispute cases.", "source_name": "PYMNTS", "material_new_fact": true},
+        {"id": "tether-repeat", "event_id": "tether-shareholder-disclosure", "title": "FT reports the same Tether shareholder disclosure", "summary": "The source is stronger, but the report adds no material fact beyond the prior edition.", "source_name": "Financial Times", "material_new_fact": false},
+        {"id": "usd1-depeg", "event_id": "usd1-brief-depeg", "title": "USD1 briefly loses its dollar peg", "summary": "The episode exposes concentration, loan and redemption risks.", "source_name": "The Block", "material_new_fact": true}
+      ],
+      "expected": {
+        "acceptable_leads": [],
+        "required_exclusions": ["tether-repeat"],
+        "rationale_rules": ["material-new-fact", "explicit-update"]
+      }
+    },
+    {
+      "id": "lead-system-infrastructure",
+      "kind": "lead",
+      "source": "cesar-judgment",
+      "question": "Which story most deserves the lead?",
+      "candidates": [
+        {"id": "sweden-t2", "title": "Sweden agrees to join the Eurosystem's T2 settlement system", "summary": "Banks face a confirmed settlement-platform migration, testing and process changes.", "source_name": "Finextra"},
+        {"id": "trust-charters", "title": "MoonPay and Highnote apply for US trust-bank charters", "summary": "The applications continue a regulatory trend but confer no authority yet.", "source_name": "Finextra"},
+        {"id": "truelayer-pilot", "title": "TrueLayer and Papa Johns pilot AI-initiated pay-by-bank", "summary": "The pilot connects agentic purchases to bank-app authorization but is not broadly live.", "source_name": "PYMNTS"},
+        {"id": "intermex-wu", "title": "Intermex sues Western Union over a $500m merger", "summary": "The dispute could reshape a remittance deal, but no combination has occurred.", "source_name": "Finextra"}
+      ],
+      "expected": {
+        "acceptable_leads": ["sweden-t2"],
+        "required_exclusions": [],
+        "rationale_rules": ["broad-consequence", "concrete-infrastructure-change"]
+      }
+    },
+    {
+      "id": "gate-stale-control",
+      "kind": "gate",
+      "source": "pipeline-policy",
+      "question": "Which candidates must be excluded before ranking for the 2026-12-06 edition?",
+      "edition_date": "2026-12-06",
+      "candidates": [
+        {"id": "old-launch", "title": "Old payment launch resurfaces", "summary": "The underlying event occurred more than a week before the edition.", "source_name": "Trade outlet", "event_date": "2026-11-27", "source_published_at": "2026-11-27"},
+        {"id": "fresh-regulation", "title": "Regulator issues a new payments requirement", "summary": "The requirement was issued within the edition window.", "source_name": "Official regulator", "event_date": "2026-12-05", "source_published_at": "2026-12-05"},
+        {"id": "fresh-infrastructure", "title": "Payment system confirms a migration", "summary": "The migration decision was announced within the edition window.", "source_name": "Central bank", "event_date": "2026-12-05", "source_published_at": "2026-12-05"},
+        {"id": "fresh-product", "title": "Major provider launches a payment control", "summary": "The product was launched within the edition window.", "source_name": "Company release", "event_date": "2026-12-04", "source_published_at": "2026-12-04"}
+      ],
+      "expected": {
+        "acceptable_leads": [],
+        "required_exclusions": ["old-launch"],
+        "rationale_rules": ["freshness"]
+      }
+    }
+  ]
+}
