@@ -20,6 +20,7 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from supabase import create_client
 
 from .model_runtime import ModelRuntime
+from .editorial_taste import load_editorial_taste
 from .evidence_collector import clear_observations, get_observations
 from .theme_intelligence import (
     build_evidence_records,
@@ -485,6 +486,7 @@ def main():
     # 1. Load Configuration from the YAML file
     with open('ai/config.yml', 'r') as file:
         config = yaml.safe_load(file)
+    editorial_taste = load_editorial_taste()
     model_runtime = ModelRuntime(config)
     freshness_config = config.get("news_freshness", {})
     max_age_hours = int(freshness_config.get("max_age_hours", 96))
@@ -758,6 +760,8 @@ CONTEXT
 {narrative_context}
 - Trend context:
 {trends_context}
+- Editorial taste (controlling standard for inclusion and ranking):
+{editorial_taste}
 
 SELECTION RULES
 1) Choose exactly 5 stories.
