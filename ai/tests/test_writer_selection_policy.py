@@ -26,6 +26,12 @@ class TestWriterSelectionPolicy(unittest.TestCase):
         self.assertNotIn("critical_operational_incident", MAIN)
         self.assertNotIn("at least $1bn", MAIN)
 
+    def test_blocking_editor_issues_cannot_fall_back_to_original_draft(self):
+        self.assertNotIn("keeping the verified Writer draft", MAIN)
+        self.assertNotIn("Editor flagged issues but proceeding with publication", MAIN)
+        self.assertIn("Starting Post-Revision Editor Review", MAIN)
+        self.assertIn("factual Editor issues remain after one revision", MAIN)
+
 
 if __name__ == "__main__":
     unittest.main()
