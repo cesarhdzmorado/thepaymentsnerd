@@ -241,10 +241,12 @@ The system uses Resend webhooks to handle bounces and complaints automatically.
 1. Go to [Resend Dashboard → Webhooks](https://resend.com/webhooks)
 2. Click "Add Webhook"
 3. Enter endpoint URL
-4. Select events:
+4. Select events (all are stored in [`email_analytics`](#email-analytics-email_analytics-table)):
+   - `email.delivered`
+   - `email.opened`
+   - `email.clicked`
    - `email.bounced`
    - `email.complained`
-   - `email.delivered` (optional)
 5. Save and copy webhook secret
 6. Add to `.env`:
    ```bash
@@ -268,6 +270,76 @@ The system uses Resend webhooks to handle bounces and complaints automatically.
 ### Implementation
 
 See `web/app/api/webhooks/resend/route.ts` for webhook handler implementation.
+
+> **Current state:** the handler only records each event in `email_analytics` (below). It does **not** change a subscriber's `status`, so the bounce actions above are not automated yet.
+
+## Email Analytics (`email_analytics` table)
+
+Every webhook delivery that passes Svix signature verification becomes one row in `public.email_analytics`. Schema: `db/migrations/20261206_create_email_analytics.sql`. (An older copy of the definition in `add_referral_system.sql` was never applied in production and has `email NOT NULL`; the new migration supersedes it.)
+
+### Schema
+
+| Column | Type | Written by the route as |
+|---|---|---|
+| `id` | `uuid` PK, default `gen_random_uuid()` | — |
+| `email` | `text`, nullable | `data.to[0]`, else `data.email` (`contact.*` events); `NULL` for events with no recipient, e.g. `domain.*` |
+| `event_type` | `text NOT NULL` | `delivered`, `opened`, `clicked`, `bounced`, `complained`; any other Resend type is stored raw (`email.sent`, `email.delivery_delayed`, …) |
+| `newsletter_date` | `text`, nullable | `data.headers["x-entity-ref-id"]`; **currently always `NULL`** (see Known gaps) |
+| `metadata` | `jsonb NOT NULL` | Resend's whole `data` object: `email_id`, `from`, `to`, `subject`, `tags`, plus `click` (`link`, `timestamp`, `ipAddress`, `userAgent`) or `bounce` (`type`, `subType`, `message`) |
+| `created_at` | `timestamptz NOT NULL`, default `now()` | — (time the webhook was **received**, not the event time) |
+
+Indexes: `metadata->>'email_id'` (all events for one sent message), `email`, `(event_type, created_at)`, `created_at`, and `(newsletter_date, event_type)` where `newsletter_date` is not null.
+
+### Access
+
+- RLS is enabled with no policies. `anon` and `authenticated` have no privileges; `service_role` has `SELECT, INSERT, UPDATE, DELETE`.
+- Only server code using `supabaseAdmin` (`SUPABASE_SERVICE_ROLE_KEY`) can read or write it. Never query it from the anon client.
+- The table holds personal data: recipient addresses, click IP addresses and user agents. There is no retention policy yet.
+
+### Failure behaviour
+
+If the insert fails, the route logs `Error storing email analytics` with the `svix-id` (the message id shown in Resend's webhook dashboard), the Resend event type and the Postgres error `code`/`message`/`details`/`hint`, then returns **500**. It never logs the recipient or payload.
+
+500 is deliberate. Resend retries any non-2xx delivery with exponential backoff for roughly a day, and failed messages can be replayed from the dashboard ([Retries and Replays](https://resend.com/docs/webhooks/retries-and-replays)). A 2xx would drop the event permanently. Two consequences:
+
+- An endpoint that keeps failing is **disabled automatically** by Resend, with an email to the team. Re-enable it on the Webhooks page once the cause is fixed.
+- Delivery is **at-least-once**, so duplicate rows are possible. For one-per-message events (`delivered`, `bounced`, `complained`), dedupe on `(metadata->>'email_id', event_type)`. Repeated opens and clicks can be genuine.
+
+### Applying the migration
+
+1. Run `db/migrations/20261206_create_email_analytics.sql` in the Supabase SQL editor. It is idempotent.
+2. Only after that, run `20261020_explicit_data_api_grants.sql`. It references `email_analytics` and fails as a whole while the table is missing.
+3. In Resend → Webhooks, check the endpoint is **enabled** (until now it returned 500 for every event, so it may have been auto-disabled) and subscribed to the events listed above.
+4. Trigger a test email (`npm run email:test` from `web/`) and confirm rows appear.
+
+### Known gaps
+
+- **`newsletter_date` is always `NULL`.** Resend webhook payloads do not carry custom headers such as `X-Entity-Ref-ID` (the Resend SDK's webhook event types have no `headers` field), so `data.headers?.["x-entity-ref-id"]` is never set. Tags *are* included in the payload (`data.tags`), so the fix is to send a tag from `send-daily`/`send-analysis` and read it in the webhook.
+- **No idempotency key.** `svix-id` is stable across retries but is not stored.
+- **No event timestamp column.** The event time is the payload's top-level `created_at`, which is not stored; `metadata->>'created_at'` is when the email was sent, and `metadata->'click'->>'timestamp'` is the click time.
+
+### Example queries
+
+```sql
+-- Funnel for one sent message
+SELECT event_type, count(*)
+FROM email_analytics
+WHERE metadata->>'email_id' = '<resend email id>'
+GROUP BY event_type;
+
+-- Unique clickers, last 30 days
+SELECT count(DISTINCT email)
+FROM email_analytics
+WHERE event_type = 'clicked' AND created_at > now() - interval '30 days';
+
+-- Most-clicked links, last 30 days
+SELECT metadata->'click'->>'link' AS link, count(*) AS clicks
+FROM email_analytics
+WHERE event_type = 'clicked' AND created_at > now() - interval '30 days'
+GROUP BY link
+ORDER BY clicks DESC
+LIMIT 20;
+```
 
 ## Testing Email Delivery
 
