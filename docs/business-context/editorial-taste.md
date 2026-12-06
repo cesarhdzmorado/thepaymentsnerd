@@ -18,7 +18,10 @@ stays provisional until it appears across several independent comparisons.
    authorization, liability, risk or market structure across the industry.
 5. **Treat cybersecurity as core payments infrastructure.** A major bank moving
    resources away from other technology work toward cyber is evidence about the
-   industry's direction, not merely generic bank IT news.
+   industry's direction, not merely generic bank IT news. This is an editorial
+   consideration, not an automatic inclusion rule: incident keywords, customer
+   disruption or a stated exposure threshold do not by themselves guarantee a
+   Top-5 place.
 6. **Company size outside payments is not enough.** A well-known company still
    needs a clear payments link or wider payments consequence. A routine outage
    update from a large insurer does not qualify on name recognition alone.
