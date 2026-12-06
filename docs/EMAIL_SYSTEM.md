@@ -159,7 +159,7 @@ headers: {
 **Header Explanations:**
 - `List-Unsubscribe`: One-click unsubscribe link (required by Gmail, Apple, etc.)
 - `List-Unsubscribe-Post`: Enables one-click unsubscribe in email clients
-- `X-Entity-Ref-ID`: Unique identifier for tracking
+- `X-Entity-Ref-ID`: Unique identifier for tracking. It does not reach webhooks; per-edition analytics use the `newsletter_date` tag instead (see [Email Analytics](#email-analytics-email_analytics-table)).
 
 ## Domain Verification (Resend)
 
@@ -284,7 +284,7 @@ Every webhook delivery that passes Svix signature verification becomes one row i
 | `id` | `uuid` PK, default `gen_random_uuid()` | — |
 | `email` | `text`, nullable | `data.to[0]`, else `data.email` (`contact.*` events); `NULL` for events with no recipient, e.g. `domain.*` |
 | `event_type` | `text NOT NULL` | `delivered`, `opened`, `clicked`, `bounced`, `complained`; any other Resend type is stored raw (`email.sent`, `email.delivery_delayed`, …) |
-| `newsletter_date` | `text`, nullable | `data.headers["x-entity-ref-id"]`; **currently always `NULL`** (see Known gaps) |
+| `newsletter_date` | `text`, nullable | The `newsletter_date` tag (`data.tags.newsletter_date`), else `data.headers["x-entity-ref-id"]`: `YYYY-MM-DD` for dailies and weekly recaps, `analysis-YYYY-MM-DD` for analyses; `NULL` for untagged mail (welcome, confirmation, test emails) |
 | `metadata` | `jsonb NOT NULL` | Resend's whole `data` object: `email_id`, `from`, `to`, `subject`, `tags`, plus `click` (`link`, `timestamp`, `ipAddress`, `userAgent`) or `bounce` (`type`, `subType`, `message`) |
 | `created_at` | `timestamptz NOT NULL`, default `now()` | — (time the webhook was **received**, not the event time) |
 
@@ -314,13 +314,21 @@ If the insert fails, the route logs `Error storing email analytics` with the `sv
 
 ### Known gaps
 
-- **`newsletter_date` is always `NULL`.** Resend webhook payloads do not carry custom headers such as `X-Entity-Ref-ID` (the Resend SDK's webhook event types have no `headers` field), so `data.headers?.["x-entity-ref-id"]` is never set. Tags *are* included in the payload (`data.tags`), so the fix is to send a tag from `send-daily`/`send-analysis` and read it in the webhook.
+- **`newsletter_date` comes from a tag, and its webhook shape is unverified.** Resend webhook payloads do not carry custom headers, so `X-Entity-Ref-ID` never reaches the webhook. `send-daily` (which also sends the weekly recap) and `send-analysis` therefore tag every send with `newsletter_date` (`web/lib/newsletterTag.ts`), and the webhook reads it back. The Resend SDK types `data.tags` as an object keyed by tag name; this has not yet been checked against a real delivery, so the webhook also accepts a `{ name, value }` array. After the first tagged send, check one row: `metadata->'tags'` shows the shape Resend actually sent, and `newsletter_date` should be set. Events from emails sent before the tag was added stay `NULL`.
+- **An invalid tag value sends the email untagged.** Resend rejects a whole send if a tag value has characters other than ASCII letters, digits, `_` and `-`, so such a value is dropped with a `console.warn` and the email goes out without it. The likely cause is an unquoted `date:` in an analysis file's frontmatter: YAML parses it as a `Date`, giving `analysis-Fri Mar 06 2026 …`. Quote the date.
 - **No idempotency key.** `svix-id` is stable across retries but is not stored.
 - **No event timestamp column.** The event time is the payload's top-level `created_at`, which is not stored; `metadata->>'created_at'` is when the email was sent, and `metadata->'click'->>'timestamp'` is the click time.
 
 ### Example queries
 
 ```sql
+-- Engagement per edition (unique recipients per event type)
+SELECT newsletter_date, event_type, count(DISTINCT email) AS recipients
+FROM email_analytics
+WHERE newsletter_date IS NOT NULL
+GROUP BY newsletter_date, event_type
+ORDER BY newsletter_date DESC, event_type;
+
 -- Funnel for one sent message
 SELECT event_type, count(*)
 FROM email_analytics

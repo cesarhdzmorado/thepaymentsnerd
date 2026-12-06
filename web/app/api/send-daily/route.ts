@@ -6,6 +6,7 @@ import { Resend } from "resend";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { makeToken } from "@/lib/emailTokens";
 import { generateDailyNewsletterEmail, generateEmailSubject } from "@/lib/emailTemplate";
+import { newsletterDateTags } from "@/lib/newsletterTag";
 
 export async function GET(req: Request) {
   try {
@@ -45,6 +46,10 @@ export async function GET(req: Request) {
     let failed = 0;
     const errors: Array<{ email: string; error: string }> = [];
 
+    // Webhook events carry tags but not custom headers, so per-edition
+    // analytics (email_analytics.newsletter_date) come from this tag.
+    const tags = newsletterDateTags(newsletter.publication_date);
+
     // Generate dynamic subject line from newsletter content using AI
     const emailSubject = await generateEmailSubject(newsletter.content.news);
 
@@ -75,6 +80,7 @@ export async function GET(req: Request) {
           to: sub.email,
           subject: emailSubject,
           html: emailHtml,
+          tags,
           headers: {
             'X-Entity-Ref-ID': newsletter.publication_date,
             // List-Unsubscribe header for email clients

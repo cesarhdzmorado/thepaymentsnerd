@@ -24,6 +24,7 @@ vi.mock("@/lib/supabaseAdmin", () => ({
 
 // Real Svix verification (no "@/" alias under vitest), so requests must be signed.
 vi.mock("@/lib/webhookSignature", () => import("../../../../lib/webhookSignature"));
+vi.mock("@/lib/newsletterTag", () => import("../../../../lib/newsletterTag"));
 
 const KEY = Buffer.from("resend-webhook-test-key");
 vi.stubEnv("RESEND_WEBHOOK_SECRET", `whsec_${KEY.toString("base64")}`);
@@ -86,6 +87,40 @@ describe("POST /api/webhooks/resend", () => {
       newsletter_date: null,
       metadata: OPENED_EVENT.data,
     });
+  });
+
+  it("stores the newsletter_date tag as newsletter_date", async () => {
+    mockInsert.mockResolvedValue({ error: null });
+    // Webhook payloads carry tags keyed by name (Resend SDK BaseEmailEventData)
+    // and no custom headers.
+    const event = {
+      ...OPENED_EVENT,
+      data: { ...OPENED_EVENT.data, tags: { newsletter_date: "2026-12-04" } },
+    };
+
+    const res = await POST(signedRequest(event));
+
+    expect(res.status).toBe(200);
+    expect(mockInsert).toHaveBeenCalledWith({
+      email: "reader@example.com",
+      event_type: "opened",
+      newsletter_date: "2026-12-04",
+      metadata: event.data,
+    });
+  });
+
+  it("stores the analysis edition id from the tag", async () => {
+    mockInsert.mockResolvedValue({ error: null });
+    const event = {
+      type: "email.clicked",
+      data: { ...OPENED_EVENT.data, tags: { newsletter_date: "analysis-2026-03-06" } },
+    };
+
+    await POST(signedRequest(event));
+
+    expect(mockInsert).toHaveBeenCalledWith(
+      expect.objectContaining({ event_type: "clicked", newsletter_date: "analysis-2026-03-06" })
+    );
   });
 
   it("stores events without a recipient with a null email", async () => {

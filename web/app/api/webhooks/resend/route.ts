@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { verifySvixSignature } from "@/lib/webhookSignature";
+import { readNewsletterDate } from "@/lib/newsletterTag";
 
 /**
  * Resend webhook handler for email analytics
@@ -38,7 +39,9 @@ export async function POST(req: Request) {
 
     // Extract relevant fields
     const email = data.to?.[0] || data.email || null;
-    const newsletterDate = data.headers?.["x-entity-ref-id"] || null; // We set this in send-daily route
+    // newsletter_date tag set by send-daily / send-analysis (webhook payloads
+    // carry tags, not custom headers), else the legacy header lookup.
+    const newsletterDate = readNewsletterDate(data);
 
     // Map Resend event types to our simplified types
     const eventTypeMap: Record<string, string> = {
