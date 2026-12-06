@@ -1,64 +1,71 @@
 {
   "news": [
     {
-      "title": "FedNow Sets January Cross-Border Launch, With Delivery Economics Dependent on Intermediaries",
-      "body": "FedNow\u2019s cross-border payment capabilities are scheduled to launch January 4, 2027, using permitted intermediary arrangements. Banks gain another route for cross-border payments, but instant domestic settlement alone does not establish the speed or cost of the foreign leg. Banks evaluating the service should compare supported corridors, FX pricing, liquidity requirements and foreign-side operating hours before promising customers end-to-end instant delivery.",
+      "title": "Thunes Agrees to Buy Januar for Stablecoin and Fiat Connectivity",
+      "body": "Thunes agreed to acquire Januar to connect stablecoin and fiat capabilities for cross-border payments; the companies did not disclose financial terms. The acquisition targets conversion and settlement between digital assets and conventional money. Closing, regulatory permissions and supported currencies will determine which payment flows the combined offering can serve; the announcement does not establish settlement-cost savings.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4/"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48857/thunes-to-buy-januar-for-cross-border-stablecoin-and-fiat-interoperability"
       }
     },
     {
-      "title": "Visa and Mastercard Face UK Accounting Deadlines Before Any Pricing Intervention",
-      "body": "The UK Payment Systems Regulator is requiring greater financial transparency from Visa and Mastercard, with draft methodologies and models using 2025 data due April 1, 2027. The reporting requirements give the regulator more evidence to assess network fees; they do not themselves cut merchants\u2019 acceptance costs. Acquirers and merchant finance teams should track how the networks allocate revenue and account for tokenization and fraud services, because those distinctions matter to any subsequent pricing intervention.",
+      "title": "Payward Receives Conditional OCC Approval for National Trust Bank",
+      "body": "Kraken parent Payward received conditional OCC approval for a national trust bank, following earlier opposition from the Bank Policy Institute. Conditional approval advances the charter process but does not authorize the bank to commence business. For prospective bank and fintech counterparties, the remaining approval conditions and permitted activities determine what services the proposed institution can provide.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/uk-orders-visa-and-mastercard-to-open-their-books-amid-card-fee-probe/"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777"
       }
     },
     {
-      "title": "EU Targets Meta\u2019s Scam Protections Before Fraud Reaches the Payment Stage",
-      "body": "The European Commission issued preliminary findings concerning Meta\u2019s anti-scam protections, and Meta responded to the findings. The case puts platform safeguards alongside bank-side payment controls in the effort to prevent scam losses, but it is not a final infringement decision or an announced fine. Banks and payment providers should watch Meta\u2019s formal response for changes to advertiser verification and opportunities to share scam signals before customers send money.",
+      "title": "ECB Selects Existing QR-Code and Payee-Verification Standards for Digital Euro",
+      "body": "The ECB agreed to reuse European Payments Council standards covering QR codes and verification of payee for the digital euro. For banks and PSPs, relevant existing components include QR-code payload generation and parsing, plus the request-and-response messaging used to check a payee\u2019s name against an account identifier. The agreement confirms standards reuse, not automatic compatibility of deployed software or verification services. Adapting those components could reduce development work, but that remains an inference rather than a confirmed implementation saving.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/eu-wants-meta-to-beef-up-anti-scam-protections/"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48856/ecb-to-reuse-european-payments-council-standards-for-digital-euro"
       }
     },
     {
-      "title": "Rain\u2019s Dipocket Acquisition Expands Card Reach, Leaving Local Functionality to Prove",
-      "body": "Rain announced its acquisition of Dipocket, saying the deal extends its card reach to more than 100 countries. That gives prospective card-program customers a broader coverage proposition, but the country count does not establish identical functionality in every market. Fintechs assessing Rain should check country eligibility, legal-entity arrangements, supported local payment rails and program-migration plans before committing issuance volumes.",
+      "title": "HSBC Pauses Nonmandatory Technology Work to Prioritize Cybersecurity",
+      "body": "HSBC has paused nonmandatory technology work through the end of 2026 to focus on cybersecurity amid concerns about AI-enabled threats, according to Sky News reporting cited by Finextra. The reprioritization could delay discretionary integrations and technology changes involving payment suppliers. The report does not identify which payment projects, if any, HSBC has deferred or establish January restart dates.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/acquiring/2026/rain-brings-cards-to-100-plus-countries-with-dipocket-deal/"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48861/hsbc-redirects-all-tech-efforts-to-cybersecurity-amid-ai-fears---sky-news"
       }
     },
     {
-      "title": "KEB Hana\u2019s Payee-Check Failures Turn Implementation Gaps Into a Regulatory Fine",
-      "body": "The UK Payment Systems Regulator fined KEB Hana Bank almost \u00a3200,000 over Confirmation of Payee failures. The penalty includes a 30% early-settlement discount, making missed implementation requirements a direct financial cost rather than merely a delayed technology project. Banks implementing payee checks should assign accountable owners, retain evidence of compliance and escalate missed milestones before they become enforcement matters.",
+      "title": "Airwallex Joins France\u2019s CB Card and Mobile-Payment Network",
+      "body": "Airwallex announced its participation in France\u2019s domestic CB card and mobile-payment network. The membership adds a domestic-network connection to its payments offering, making merchant availability and transaction routing concrete rollout questions. The announcement alone does not establish lower merchant fees or higher approval rates; those outcomes require live transaction data.",
       "source": {
-        "name": "PSR",
-        "url": "https://www.psr.org.uk/news-and-updates/latest-news/news/psr-fines-keb-hana-bank-almost-200k-over-confirmation-of-payee-failures/"
+        "name": "Finextra/company release",
+        "url": "https://www.finextra.com/pressarticle/111837/airwallex-joins-frances-cb-network"
       }
     }
   ],
-  "perspective": "FedNow\u2019s cross-border launch and UK card-network reporting requirements put payment reach, delivery economics and accountability on today\u2019s agenda.",
+  "perspective": "The ECB\u2019s digital euro standards agreement and Airwallex\u2019s CB membership connect new payment services with existing European infrastructure.",
   "curiosity": {
-    "text": "In 1997, Singapore introduced the Stored Value Facility system for regulating e-money, requiring issuers holding more than S$1 million in outstanding stored value to obtain a licence. The threshold helped distinguish small closed-loop schemes from larger payment products with broader consumer and financial-system risks. Source: Monetary Authority of Singapore, \u201cPayment Services Act\u201d \u2014 https://www.mas.gov.sg/regulation/acts/payment-services-act"
+    "text": "In 1918, the Federal Reserve established a dedicated telegraph network linking Reserve Banks to transfer funds. Electronic interbank transfers therefore predate payment cards and the internet by decades. Source: Federal Reserve History, \u201cThe Fed\u2019s Role in the Payment System\u201d \u2014 https://www.federalreservehistory.org/essays/feds-role-in-the-payment-system"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "fundraising",
+      "company": "Narrative",
+      "description": "Raised $30 million for AI-powered compliance and risk decisions.",
+      "source_url": "https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8 \ud83c\uddee\ud83c\uddea",
       "type": "product",
       "company": "Stripe",
-      "description": "Launches managed stablecoin-backed virtual cards for customers in more than 30 markets.",
-      "source_url": "https://stripe.com/blog/launch-global-cards-faster-with-stripes-managed-stablecoin-card-program"
+      "description": "Introduced managed virtual cards funded by customer stablecoin balances.",
+      "source_url": "https://www.pymnts.com/cryptocurrency/2026/stripe-powers-branded-stablecoin-cards-for-businesses/"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "Visa",
-      "description": "Arvest becomes first bank selecting DPS Credit, built with Pismo technology.",
-      "source_url": "https://www.pymnts.com/credit-cards/2026/visa-dps-lets-banks-use-debit-insight-to-shape-credit/"
+      "company": "ACI Worldwide",
+      "description": "Announced Aevi partnership connecting online and in-store payment orchestration.",
+      "source_url": "https://www.finextra.com/pressarticle/111868/aci-worldwide-and-aevi-partner-to-unify-online-and-in-store-payment-orchestration"
     }
   ]
 }
