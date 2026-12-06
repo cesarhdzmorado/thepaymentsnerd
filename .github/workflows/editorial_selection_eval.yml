@@ -24,7 +24,7 @@ jobs:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       TPN_WRITER_MODEL: gpt-6.1-sol
       TPN_WRITER_REASONING_EFFORT: medium
-      TPN_EDITOR_MODEL: gpt-6.1-luna
+      TPN_EDITOR_MODEL: gpt-6-luna
       TPN_EDITOR_REASONING_EFFORT: none
 
     steps:

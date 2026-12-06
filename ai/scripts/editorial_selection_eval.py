@@ -86,6 +86,8 @@ Return JSON only with this schema:
 def validate_prediction(case: dict[str, Any], prediction: dict[str, Any]) -> list[str]:
     candidate_ids = {candidate["id"] for candidate in case["candidates"]}
     errors: list[str] = []
+    if prediction.get("error"):
+        errors.append(f"selector error: {prediction['error']}")
     if prediction.get("case_id") != case["id"]:
         errors.append("case_id does not match")
     lead_id = prediction.get("lead_id")
@@ -273,15 +275,30 @@ def main() -> int:
     if args.predictions:
         prediction_payload = read_json(args.predictions)
         predictions = prediction_payload["predictions"]
+        selector_errors: dict[str, str] = {}
     else:
         if not os.getenv("OPENAI_API_KEY"):
             raise SystemExit("OPENAI_API_KEY is required unless --predictions is supplied")
         assert runtime is not None
         selector = runtime.chat("writer")
         predictions = []
+        selector_errors = {}
         for case in cases:
-            response = selector.invoke(selector_messages(taste, case))
-            predictions.append(parse_model_json(response.content))
+            try:
+                response = selector.invoke(selector_messages(taste, case))
+                predictions.append(parse_model_json(response.content))
+            except Exception as exc:  # preserve the remaining cases and report
+                error = f"{type(exc).__name__}: {exc}"
+                selector_errors[case["id"]] = error
+                predictions.append({
+                    "case_id": case["id"],
+                    "lead_id": None,
+                    "ranking": [],
+                    "excluded_ids": [],
+                    "rationale": "Selector failed before producing a judgment.",
+                    "applied_rules": [],
+                    "error": error,
+                })
 
     predictions_by_id = {prediction.get("case_id"): prediction for prediction in predictions}
     ordered_predictions = []
@@ -304,20 +321,29 @@ def main() -> int:
     ]
 
     judge_name = "not run"
+    judge_error = None
     if not args.skip_judge:
         if not os.getenv("OPENAI_API_KEY"):
             raise SystemExit("OPENAI_API_KEY is required for the rationale judge")
         assert runtime is not None
         judge = runtime.chat("editor")
-        response = judge.invoke(judge_messages(taste, cases_by_id, ordered_predictions))
-        judge_payload = parse_model_json(response.content)
-        judgments = {
-            item["case_id"]: item
-            for item in judge_payload.get("judgments", [])
-            if isinstance(item, dict) and item.get("case_id")
-        }
-        apply_reason_judgments(grades, judgments)
         judge_name = runtime.specs.get("editor", {}).get("name", "editor")
+        try:
+            response = judge.invoke(judge_messages(taste, cases_by_id, ordered_predictions))
+            judge_payload = parse_model_json(response.content)
+            judgments = {
+                item["case_id"]: item
+                for item in judge_payload.get("judgments", [])
+                if isinstance(item, dict) and item.get("case_id")
+            }
+            apply_reason_judgments(grades, judgments)
+        except Exception as exc:  # always emit an auditable partial report
+            judge_error = f"{type(exc).__name__}: {exc}"
+            for grade in grades:
+                grade["reason"] = {
+                    "pass": False,
+                    "judge_reason": f"judge error: {judge_error}",
+                }
 
     elapsed = time.monotonic() - started
     report = {
@@ -338,6 +364,7 @@ def main() -> int:
         },
         "grades": grades,
         "predictions": ordered_predictions,
+        "errors": {"selector": selector_errors, "judge": judge_error},
         "usage": runtime.report() if runtime is not None else {},
     }
 
