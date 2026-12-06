@@ -9,6 +9,7 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.tools import tool
 
+from ai.src.editorial_review import parse_editor_review
 from ai.src.model_runtime import ModelRuntime
 
 
@@ -86,11 +87,17 @@ def main() -> None:
     editor = runtime.chat("editor")
     editor_result = editor.invoke(
         [
-            SystemMessage(content="Return exactly APPROVED when the source fields are present."),
+            SystemMessage(
+                content=(
+                    "Return JSON only. If the source fields are present, return "
+                    '{"verdict":"PASS","blocking_issues":[],"style_issues":[]}.'
+                )
+            ),
             HumanMessage(content=json.dumps(written)),
         ]
     )
-    if "APPROVED" not in editor_result.content:
+    editor_review = parse_editor_review(editor_result.content)
+    if editor_review["verdict"] != "PASS":
         raise RuntimeError("Editor canary did not approve the valid fixture")
 
     utility = runtime.chat("utility", temperature=0)
@@ -106,7 +113,7 @@ def main() -> None:
     results = {
         "researcher": research_result["output"],
         "writer": written,
-        "editor": editor_result.content,
+        "editor": editor_review,
         "utility": json.loads(utility_result.content),
     }
     (output_dir / "model_canary_results.json").write_text(

@@ -21,6 +21,7 @@ from supabase import create_client
 
 from .model_runtime import ModelRuntime
 from .editorial_taste import load_editorial_taste
+from .editorial_review import blocking_issue_lines, parse_editor_review
 from .evidence_collector import clear_observations, get_observations
 from .theme_intelligence import (
     build_evidence_records,
@@ -991,99 +992,75 @@ CRITICAL:
     editor_llm = model_runtime.chat("editor")
 
     editor_prompt_template = ChatPromptTemplate.from_messages([
-        ("system", f"""You are a senior editor for /thepaymentsnerd newsletter, responsible for quality control.
+        ("system", f"""You are the senior factual and editorial reviewer for /thepaymentsnerd.
 
 IMPORTANT CONTEXT:
 - Today's date is: {current_date}
 - You are reviewing content written in {current_date.split()[-1]} (current year)
 - All dates in {current_date.split()[-1]} are in the present or recent past, NOT future dates
 - When you see dates from January {current_date.split()[-1]} onward, these are current/recent events, not future predictions
+- The user message contains the draft, its verified candidate evidence, and recent editorial context.
+- Treat the supplied candidate evidence as the factual record. Do not require access
+  to linked pages or complain that full article text was not supplied.
 
-Your role: Validate the newsletter meets editorial standards before publication.
+EDITORIAL TASTE (controls judgement):
+{editorial_taste}
 
-QUALITY CHECKS:
+YOUR ROLE
+Separate release-blocking defects from optional improvements. Be strict about
+facts and release contracts, but do not turn subjective prose preferences,
+company diversity, or personal taste into a publication veto.
 
-1. **Factual Accuracy**:
-   - Do claims match the source material?
-   - Are data points and metrics accurate?
-   - Are company names and details correct?
+BLOCKING CATEGORIES
+Use only these categories in `blocking_issues`:
+- `factual_accuracy`: a material claim, metric, date, status, company detail or
+  implication contradicts or is unsupported by the verified candidate evidence.
+- `source_integrity`: a story changes or lacks its supplied canonical source.
+- `payments_relevance`: a selected story lacks a meaningful payments, fintech or
+  banking consequence under the editorial taste.
+- `output_contract`: the draft is not exactly five stories, required fields are
+  missing, the perspective is not exactly one sentence or exceeds 25 words, or
+  another machine-readable publication contract is broken.
+- `curiosity_validity`: the curiosity is a future projection, repeats today's
+  news, or is not a factual payments/fintech curiosity.
 
-2. **Clarity & Readability**:
-   - Is the language clear and specific?
-   - Are sentences in ACTIVE VOICE? Flag passive constructions like:
-     * "A partnership was announced..." (should be "X announced a partnership...")
-     * "This could disrupt..." (should name what changes: "X's move undercuts Y's pricing" or "This forces Z to...")
-     * "It was reported that..." (should be "Source reports that X...")
-   - Any jargon that needs explanation?
+NONBLOCKING STYLE CATEGORIES
+Put clarity, readability, insight quality, theme diversity, brand voice,
+narrative continuity and optional wording improvements in `style_issues`. These
+may be useful, but they cannot make the verdict NEEDS_REVISION.
 
-3. **Insight Quality**:
-   - Does each story pass the "So what?" test?
-   - Are implications clear and actionable?
-   - Is there genuine analysis beyond summarization?
+REVIEW RULES
+- Compare every draft story with the verified candidate that has the same source URL.
+- Use only supplied facts. Do not perform new research or infer unstated facts.
+- A statement may be forward-looking when clearly framed as analysis rather than fact.
+- Multiple stories about one company are allowed when each independently clears
+  the editorial threshold and concerns a distinct structural theme.
+- Do not block merely because you would rank the five stories differently; the
+  selection gates and editorial eval own ranking.
+- Give a precise correction instruction for every blocking issue.
+- `PASS` means there are zero blocking issues. It may still include style issues.
+- `NEEDS_REVISION` requires at least one blocking issue.
 
-4. **Theme Diversity**:
-   - Are the 5 stories covering sufficiently different topics?
-   - Flag if multiple stories cover the same company or announcement
-
-5. **Completeness**:
-   - Are all required fields present (news, perspective, curiosity)?
-   - Is the JSON valid and properly formatted?
-   - Is the "perspective" field a concise theme line (1 sentence)?
-
-6. **Brand Voice**:
-   - Does it sound authoritative but accessible?
-   - Is there a clear point of view?
-   - Any contrarian or forward-looking angles?
-   - Flag "operators" used as a vague catch-all — it should name WHO (banks, PSPs, fintechs, merchants). OK when it means a specific category like "mobile network operators"
-   - Flag formulaic closers: "Expect rapid/accelerated...", "will face pressure", "the winners will be those who..."
-   - Flag hedge-pileups: "could reshape", "could disrupt", "threatens to upend" without specifics
-
-7. **Story Coherence** (Critical):
-   - Does each story relate to the newsletter's main themes (payments, fintech, banking)?
-   - Flag any story that feels disconnected from the others
-   - If a story doesn't fit (e.g., general tech news unrelated to payments), recommend replacing it
-
-8. **Theme Line Quality** (Critical):
-   - Is the "perspective" field exactly 1 sentence (max 25 words)?
-   - Does it name the day's connecting thread with at least 1 specific company or event?
-   - Does it avoid editorializing ("If you're...", "you can't ignore...", "the winners will be...")?
-   - WRONG: "If you're still treating tokenization as a buzzword, you're about to get lapped." (editorial voice)
-   - WRONG: "The payments landscape is shifting rapidly." (generic, no specifics)
-   - RIGHT: "Today: Swift goes live on blockchain rails, Nium brings stablecoins to card networks, and Wise enters full-service banking." (specific, factual, concise)
-
-9. **Curiosity Fact Validity**:
-    - Is the curiosity fact INDEPENDENT from today's news stories? (It should NOT be a restatement of a news story)
-    - Is it a CURRENT or HISTORICAL fact (not a future projection)?
-    - Flag predictions like "by 2030..." or "projected to..." or "experts predict..."
-    - Must be genuinely surprising, educational, or counterintuitive
-    - Topics can include: payment history, global statistics, how payment rails work, fintech origin stories, crypto milestones, etc.
-    - If using relative dates like "last year", ensure the actual year is specified (e.g., "in 2025" not just "last year")
-
-10. **Narrative Continuity** (Critical):
-    - Does the theme line avoid repeating the same framing as previous days?
-    - If recurring themes (stablecoins, regulation, etc.) appear multiple days, does the theme line reference new specifics rather than rehashing the same angle?
-    - Flag if the theme line could be swapped with a previous day's without anyone noticing
-
-11. **Specificity Check** (Critical):
-    - Every claim of "shift", "pivot", or "transformation" must specify:
-      * WHAT exactly is shifting (not just "the payments landscape")
-      * WHO is affected (winners/losers)
-      * WHY this matters NOW (timing/urgency)
-    - Flag vague conclusions that could apply to any week's news
-
-RETURN FORMAT:
-
-If the newsletter passes all checks, respond with:
-APPROVED
-
-If revisions are needed, respond with:
-NEEDS_REVISION:
-- [Specific issue 1]
-- [Specific issue 2]
-- [etc.]
-
-Be thorough but fair. Minor issues are acceptable if overall quality is high."""),
-        ("user", "Please review this newsletter:\n\n{input}"),
+RETURN JSON ONLY
+{{{{
+  "verdict": "PASS or NEEDS_REVISION",
+  "blocking_issues": [
+    {{{{
+      "category": "one allowed blocking category",
+      "story_title": "affected title, or empty string for edition-level issues",
+      "instruction": "specific correction grounded in supplied evidence"
+    }}}}
+  ],
+  "style_issues": [
+    {{{{
+      "category": "short style category",
+      "story_title": "affected title or empty string",
+      "instruction": "optional improvement"
+    }}}}
+  ]
+}}}}
+"""),
+        ("user", "Review this evidence package:\n\n{input}"),
     ])
 
     editor_chain = editor_prompt_template | editor_llm
@@ -1363,47 +1340,92 @@ Revision rules:
 
     # 8. Run the Editor Agent for quality control
     print("\n--- Starting Editor Review ---")
-    editor_result = editor_chain.invoke({"input": json.dumps(output_json, indent=2)})
-    print(f"Editor verdict: {editor_result.content}")
+    def review_payload(draft):
+        return json.dumps(
+            {
+                "draft": draft,
+                "verified_candidates": writer_candidates,
+                "recent_editorial_context": narrative_context,
+            },
+            indent=2,
+        )
 
-    # If editor suggests revisions, we'll still proceed but log the feedback
-    if "NEEDS_REVISION" in editor_result.content:
-        print("\n⚠️ Editor flagged issues but proceeding with publication:")
-        print(editor_result.content)
+    editor_result = editor_chain.invoke({"input": review_payload(output_json)})
+    try:
+        editor_review = parse_editor_review(editor_result.content)
+    except ValueError as exc:
+        raise RuntimeError(
+            f"Release blocked: Editor returned an invalid review contract: {exc}"
+        ) from exc
+    print(f"Editor verdict: {editor_review['verdict']}")
+    for issue in editor_review["style_issues"]:
+        print(f"ℹ️ Nonblocking Editor suggestion: {issue['instruction']}")
 
-        # Single revision pass using the editor's exact feedback.
+    if editor_review["verdict"] == "NEEDS_REVISION":
+        issue_lines = blocking_issue_lines(editor_review)
+        print("\n⚠️ Editor found release-blocking issues; attempting one revision:")
+        for issue in issue_lines:
+            print(f"   - {issue}")
+
+        revised_result = revision_chain.invoke({
+            "feedback": json.dumps(editor_review, indent=2),
+            "draft": json.dumps(output_json, indent=2),
+            "candidates": writer_input,
+        })
         try:
-            revised_result = revision_chain.invoke({
-                "feedback": editor_result.content,
-                "draft": json.dumps(output_json, indent=2),
-                "candidates": writer_input,
-            })
             revised_text = revised_result.content.strip().replace("```json", "").replace("```", "").strip()
             revised_json = json.loads(revised_text)
+        except (json.JSONDecodeError, AttributeError) as exc:
+            raise RuntimeError(
+                "Release blocked: Editor-required revision returned invalid JSON"
+            ) from exc
 
-            if isinstance(revised_json, dict) and isinstance(revised_json.get('news'), list) and len(revised_json['news']) == 5:
-                revision_errors = revision_output_errors(
-                    revised_json['news'],
-                    canonical_stories,
-                    writer_candidates,
-                    current_date,
-                    max_age_hours=max_age_hours,
-                    max_source_lag_hours=max_source_lag_hours,
-                )
-                if revision_errors:
-                    print(
-                        "⚠️ Revision failed a release gate; "
-                        "keeping the verified Writer draft"
-                    )
-                    for error in revision_errors:
-                        print(f"   - {error}")
-                else:
-                    output_json = revised_json
-                    print("✅ Applied one revision pass based on editor feedback")
-            else:
-                print("⚠️ Revision pass returned invalid shape/count; keeping original writer output")
-        except Exception as e:
-            print(f"⚠️ Revision pass failed: {e}")
+        if not (
+            isinstance(revised_json, dict)
+            and isinstance(revised_json.get('news'), list)
+            and len(revised_json['news']) == 5
+        ):
+            raise RuntimeError(
+                "Release blocked: Editor-required revision returned an invalid shape or story count"
+            )
+
+        revision_errors = revision_output_errors(
+            revised_json['news'],
+            canonical_stories,
+            writer_candidates,
+            current_date,
+            max_age_hours=max_age_hours,
+            max_source_lag_hours=max_source_lag_hours,
+        )
+        if revision_errors:
+            raise RuntimeError(
+                "Release blocked: Editor-required revision failed a deterministic gate:\n- "
+                + "\n- ".join(revision_errors)
+            )
+
+        print("\n--- Starting Post-Revision Editor Review ---")
+        post_revision_result = editor_chain.invoke({
+            "input": review_payload(revised_json)
+        })
+        try:
+            post_revision_review = parse_editor_review(post_revision_result.content)
+        except ValueError as exc:
+            raise RuntimeError(
+                "Release blocked: post-revision Editor returned an invalid review "
+                f"contract: {exc}"
+            ) from exc
+
+        print(f"Post-revision Editor verdict: {post_revision_review['verdict']}")
+        if post_revision_review["verdict"] != "PASS":
+            raise RuntimeError(
+                "Release blocked: factual Editor issues remain after one revision:\n- "
+                + "\n- ".join(blocking_issue_lines(post_revision_review))
+            )
+        for issue in post_revision_review["style_issues"]:
+            print(f"ℹ️ Nonblocking post-revision suggestion: {issue['instruction']}")
+
+        output_json = revised_json
+        print("✅ Applied and re-approved one Editor-required revision")
 
     # 9. Save the final output to a file
     try:
