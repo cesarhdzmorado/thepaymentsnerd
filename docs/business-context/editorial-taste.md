@@ -36,6 +36,22 @@ stays provisional until it appears across several independent comparisons.
     network migration that creates work across many institutions outranks an
     early-stage application, a limited pilot or a dispute whose outcome remains
     uncertain.
+11. **Reward concrete action on an urgent structural threat.** A dated, scoped
+    implementation from a major payments company can outrank a broader product
+    launch when fresh external evidence makes the threat immediate. Stripe's
+    post-quantum rollout is the reference case.
+12. **Regulatory authority can outrank product novelty.** Conditional approval
+    matters when it moves a major player toward a new institutional category,
+    even before operations begin. State the remaining conditions and do not
+    describe conditional authority as a live business.
+13. **A major trend plus a top actor can clear the inclusion threshold.** A
+    concrete product from a category leader or important innovator is worthy of
+    a lower Top-5 slot when it advances a current structural trend, even if it
+    is not the day's broadest ecosystem story.
+14. **Actor diversity is not an absolute quota.** Two stories from one company
+    may appear when each independently clears the materiality threshold and they
+    concern distinct structural themes. Do not keep a weaker story merely to
+    avoid repeating a company name.
 
 ## How to use this file
 
@@ -46,6 +62,8 @@ For each candidate set, judge five questions before ranking:
 3. Is the actor important to payments, not merely well known?
 4. Is the source authoritative and independent?
 5. Is the event genuinely new, or does it add a material new fact?
+6. Does each selected story independently clear the materiality threshold, even
+   after the strongest stories have already been chosen?
 
 These are judgement prompts, not a mechanical point system. Record the reason
 for the winning story and the weakest included story so future evaluations can
@@ -65,4 +83,5 @@ The human comparisons behind these rules are preserved in
 - Whether regulatory proposals should outrank implemented products when their
   possible impact is similar.
 - How much geographic relevance should affect a global payments publication.
-- What makes a story worthy of inclusion but not the lead.
+- How much evidence is needed before a planned implementation should outrank a
+  completed but less consequential product launch.

@@ -7,7 +7,18 @@ on:
       - "docs/business-context/editorial-taste.md"
       - "ai/evals/editorial_selection/**"
       - "ai/scripts/editorial_selection_eval.py"
+      - "ai/scripts/full_edition_eval.py"
       - "ai/tests/test_editorial_selection_eval.py"
+      - "ai/tests/test_full_edition_eval.py"
+      - ".github/workflows/editorial_selection_eval.yml"
+  pull_request:
+    paths:
+      - "docs/business-context/editorial-taste.md"
+      - "ai/evals/editorial_selection/**"
+      - "ai/scripts/editorial_selection_eval.py"
+      - "ai/scripts/full_edition_eval.py"
+      - "ai/tests/test_editorial_selection_eval.py"
+      - "ai/tests/test_full_edition_eval.py"
       - ".github/workflows/editorial_selection_eval.yml"
   workflow_dispatch:
 
@@ -40,10 +51,13 @@ jobs:
         run: pip install -r ai/requirements.txt
 
       - name: Run unit tests
-        run: python -m unittest ai.tests.test_editorial_selection_eval -v
+        run: python -m unittest ai.tests.test_editorial_selection_eval ai.tests.test_full_edition_eval -v
 
       - name: Run layered editorial eval
         run: python ai/scripts/editorial_selection_eval.py --strict
+
+      - name: Run full-edition reconstruction eval
+        run: python ai/scripts/full_edition_eval.py --strict
 
       - name: Upload eval report
         if: always()

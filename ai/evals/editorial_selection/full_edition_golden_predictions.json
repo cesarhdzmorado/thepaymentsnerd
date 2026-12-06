@@ -1,0 +1,41 @@
+{
+  "predictions": [
+    {
+      "case_id": "edition-2026-12-06-canary",
+      "selected_ids": [
+        "fednow-cross-border",
+        "nydfs-quantum",
+        "stripe-post-quantum",
+        "payward-occ",
+        "stripe-stablecoin-cards"
+      ],
+      "excluded_ids": [
+        "boe-post-quantum",
+        "doordash-breach",
+        "false-dispute",
+        "united-fidelity",
+        "td-expansion",
+        "stress-test-lawsuit",
+        "cashpro-self-service",
+        "narrative-funding",
+        "stablecoin-treasuries",
+        "cftc-event-contracts"
+      ],
+      "selection_reasons": {
+        "fednow-cross-border": "A broad and concrete infrastructure change affects banks and cross-border intermediaries.",
+        "nydfs-quantum": "A regulator asks the financial ecosystem to assess cryptographic and supplier exposure.",
+        "stripe-post-quantum": "A major payments company sets a concrete implementation date for an urgent structural threat.",
+        "payward-occ": "Conditional authority moves a major crypto player toward a regulated banking category.",
+        "stripe-stablecoin-cards": "A category leader advances the stablecoin-to-card-spending trend with a concrete product."
+      },
+      "edition_rationale": "The set prioritizes infrastructure, systemic risk, regulatory authority and concrete movement by major actors.",
+      "applied_rules": [
+        "broad-concrete-infrastructure",
+        "urgent-structural-threat",
+        "regulatory-authority",
+        "major-trend-and-actor",
+        "actor-diversity-not-absolute"
+      ]
+    }
+  ]
+}
