@@ -252,11 +252,11 @@ jobs:
           echo "Response: $body"
           echo "HTTP Status: $http_code"
 
-          if [ "$http_code" -eq 200 ]; then
-            echo "✅ Emails sent successfully!"
-            echo "$body" | jq -r '"Sent to \(.sent) subscribers"' || echo "$body"
+          if [ "$http_code" -eq 200 ] && echo "$body" | jq -e '.ok == true and .accepted == .total and .failed == 0 and .deferred == 0 and .unconfirmed == 0' >/dev/null; then
+            echo "✅ Resend accepted every subscriber email"
+            echo "$body" | jq -r '"Accepted: \(.accepted)/\(.total) (new: \(.acceptedNow), already accepted: \(.alreadyAccepted))"'
           else
-            echo "❌ Failed to send emails (HTTP $http_code)"
+            echo "❌ Email acceptance incomplete (HTTP $http_code)"
             echo "$body"
             exit 1
           fi
@@ -278,7 +278,7 @@ jobs:
           echo "  Changes Committed: ${{ steps.commit_step.outputs.changes_committed || 'false' }}"
           echo "  Supabase Sync: ${{ steps.sync_step.outcome || 'skipped' }}"
           echo "  Weekend Check: ${{ steps.check_weekend.outputs.is_weekend || 'not checked' }}"
-          echo "  Email Delivery: ${{ steps.send_emails_step.outcome || 'skipped' }}"
+          echo "  Email Acceptance: ${{ steps.send_emails_step.outcome || 'skipped' }}"
           echo ""
 
           # Only treat a step that actually RAN and FAILED as a failure. A
@@ -306,7 +306,7 @@ jobs:
             echo "This is not an error — nothing was deployed or sent."
             exit 0
           elif [ "${{ steps.send_emails_step.outcome }}" = "success" ]; then
-            echo "✅ COMPLETE SUCCESS: Newsletter generated, committed, synced, and delivered"
+            echo "✅ COMPLETE SUCCESS: Newsletter generated, committed, synced, and accepted by Resend"
             exit 0
           else
             echo "✅ Newsletter generated, committed, and synced"

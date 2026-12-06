@@ -26,14 +26,30 @@ Vercel Cron (7 AM UTC)
     ↓
 Fetch active subscribers from Supabase
     ↓
+Atomically claim campaign + recipient in email_deliveries
+    ↓
 Render React Email template
     ↓
-Send via Resend API
+Send via Resend API with a stable idempotency key
     ↓
-Resend delivers with SPF/DKIM/DMARC
+Record Resend acceptance in email_deliveries
     ↓
-Webhooks handle bounces/complaints
+Webhooks report delivery, bounces and complaints
 ```
+
+## Idempotent Campaign Delivery
+
+Daily, weekly-recap and analysis sends use the private `email_deliveries` ledger defined in `db/migrations/20261206_email_delivery_ledger.sql`.
+
+- The campaign key plus the subscriber UUID is the primary key. The table never stores the address.
+- `claim_email_delivery` atomically gives one request a 15-minute sending lease. Overlapping requests see `busy` and do not send.
+- An `accepted` row is permanent. Later reruns skip that campaign-recipient pair, including reruns after Resend's 24-hour idempotency window.
+- Each provider request also carries a stable Resend idempotency key. This closes the gap when Resend accepts a message but the API loses the response or cannot record it immediately.
+- A failed attempt is retryable. A stale `sending` lease is retryable after 15 minutes.
+
+The API reports **acceptance**, not delivery. A Resend email ID proves that the provider accepted the request; delivery is only known later from webhook events. HTTP 200 means every active recipient is durably recorded as accepted. Any failed, busy or unconfirmed recipient returns HTTP 502 with `Retry-After: 900`, and GitHub Actions fails visibly.
+
+Apply the migration before deploying the routes. It is additive and idempotent. The table and its three RPC functions are available only to `service_role`; RLS is enabled with no client policies.
 
 ## Email Authentication Setup
 

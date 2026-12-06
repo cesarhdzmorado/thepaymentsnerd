@@ -56,13 +56,14 @@ jobs:
           echo "Response: $body"
           echo "HTTP Status: $http_code"
 
-          if [ "$http_code" -eq 200 ]; then
+          if [ "$http_code" -eq 200 ] && echo "$body" | jq -e '.ok == true and .accepted == .total and .failed == 0 and .deferred == 0 and .unconfirmed == 0' >/dev/null; then
             echo ""
-            echo "Analysis sent successfully!"
-            echo "$body" | jq -r '"Sent to \(.sent) of \(.total) subscribers"' 2>/dev/null || echo "$body"
+            echo "Resend accepted every analysis email"
+            echo "$body" | jq -r '"Accepted: \(.accepted)/\(.total) (new: \(.acceptedNow), already accepted: \(.alreadyAccepted))"'
           else
             echo ""
-            echo "Failed to send analysis (HTTP $http_code)"
+            echo "Analysis email acceptance incomplete (HTTP $http_code)"
+            echo "$body"
             exit 1
           fi
 
