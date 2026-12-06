@@ -606,14 +606,6 @@ RESEARCH FRAMEWORK:
    - PR fluff / vague announcement / no concrete numbers: -3 to -8
    - Weak evidence despite famous company mention: -2 to -5
 
-   MATERIAL INCIDENT FLOOR:
-   - A live cyber/security incident that interrupts withdrawals, payments, or
-     customer access and has at least $1bn of reported exposure is operationally
-     material. Score material impact at 6/6 and actionability at least 3/4.
-   - Uncertainty about the exact final loss belongs in the wording and source-quality
-     score. It must not demote the verified core incident below routine funding,
-     product, expansion, or licence-application news.
-
    FINAL SCORE (0-30):
    - `final_score = base_signal + trend_bonus + operator_relevance - penalties`
 
@@ -745,9 +737,8 @@ Turn ranked research candidates into a sharp daily brief for payments operators.
 SCOPE BOUNDARY
 - You own final Top-5 selection + narrative synthesis.
 - Do NOT invent new stories or re-run research.
-- Use `selection_score` as the starting ranking signal. It normally equals
-  `final_score`, but applies a deterministic floor for severe live operational
-  incidents. It is evidence, not a quota for the final five.
+- Use `selection_score` as the starting ranking signal. It equals `final_score`
+  and is evidence, not a quota for the final five.
 - Use `final_score`, `base_signal`, and `gate` as supporting audit context.
 - Apply the editorial taste to final inclusion and order. Override numerical
   ranking when a specific taste rule supports the decision.
@@ -781,10 +772,6 @@ SELECTION RULES
    caveats such as "article text was not supplied", "unverified", or "unconfirmed".
    A publication homepage, press index, or generic news landing page is not a
    valid source; require the specific article, filing, or release URL.
-8) Include every candidate marked `selection_priority=critical_operational_incident`
-   (up to two). Uncertainty about the exact loss does not justify omission when the
-   core breach and customer-access disruption are supported; state the uncertainty.
-
 WRITING RULES (PER STORY)
 - Title: 10-14 words, insight-first, specific.
 - Body: 3-4 sentences in active voice:
@@ -1314,17 +1301,17 @@ Revision rules:
                 output_json.get("news", []), writer_candidates
             )
             if selection_errors and writer_attempt == 1:
-                print("⚠️ Writer omitted a required critical incident; retrying once")
+                print("⚠️ Writer omitted the top verified candidate; retrying once")
                 writer_payload = (
                     writer_input
                     + "\n\nMANDATORY CORRECTION:\n- "
                     + "\n- ".join(selection_errors)
-                    + "\nReturn exactly five stories and include the omitted critical incident."
+                    + "\nReturn exactly five stories and include the omitted top candidate."
                 )
                 continue
             if selection_errors:
                 raise RuntimeError(
-                    "Release blocked by critical-incident selection gate:\n- "
+                    "Release blocked by required-selection gate:\n- "
                     + "\n- ".join(selection_errors)
                 )
             break
@@ -1451,7 +1438,7 @@ Revision rules:
             selection_errors = required_selection_errors(output_json['news'], writer_candidates)
             if selection_errors:
                 raise RuntimeError(
-                    "Release blocked by final critical-incident selection gate:\n- "
+                    "Release blocked by final required-selection gate:\n- "
                     + "\n- ".join(selection_errors)
                 )
 

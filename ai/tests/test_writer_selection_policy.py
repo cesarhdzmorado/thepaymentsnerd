@@ -21,6 +21,11 @@ class TestWriterSelectionPolicy(unittest.TestCase):
     def test_top_verified_candidate_cannot_disappear_silently(self):
         self.assertIn("Keep the top verified candidate", MAIN)
 
+    def test_incidents_have_no_keyword_or_exposure_quota(self):
+        self.assertNotIn("MATERIAL INCIDENT FLOOR", MAIN)
+        self.assertNotIn("critical_operational_incident", MAIN)
+        self.assertNotIn("at least $1bn", MAIN)
+
 
 if __name__ == "__main__":
     unittest.main()

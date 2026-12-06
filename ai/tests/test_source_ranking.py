@@ -10,7 +10,6 @@ from src.tools import (
     consolidate_story_sources,
     filter_fresh_story_candidates,
     freshness_output_errors,
-    is_priority_operational_incident,
     is_generic_source_url,
     rank_stories_for_selection,
     required_selection_errors,
@@ -23,7 +22,7 @@ from src.tools import (
 
 
 class TestSourceRanking(unittest.TestCase):
-    def test_binance_scale_incident_outranks_routine_corporate_news(self):
+    def test_incident_is_not_boosted_by_keywords_or_exposure_amount(self):
         binance = {
             "title": "Binance halts withdrawals after record $6.3bn heist",
             "body": (
@@ -47,10 +46,9 @@ class TestSourceRanking(unittest.TestCase):
 
         ranked = rank_stories_for_selection(routine + [binance])
 
-        self.assertTrue(is_priority_operational_incident(binance))
-        self.assertEqual(ranked[2]["source_url"], binance["source_url"])
-        self.assertEqual(ranked[2]["selection_score"], 25)
-        self.assertIn(binance["source_url"], [story["source_url"] for story in ranked[:5]])
+        selected = next(story for story in ranked if story["source_url"] == binance["source_url"])
+        self.assertEqual(selected["selection_score"], 21)
+        self.assertNotIn(binance["source_url"], [story["source_url"] for story in ranked[:5]])
 
     def test_binance_reports_consolidate_to_one_canonical_incident(self):
         ft = {
@@ -74,35 +72,6 @@ class TestSourceRanking(unittest.TestCase):
         self.assertEqual(stories[0]["source_url"], ft["source_url"])
         self.assertEqual(len(decisions), 1)
         self.assertEqual(source_conflict_errors(decisions), [])
-
-    def test_small_exploit_does_not_trigger_critical_incident_floor(self):
-        story = {
-            "title": "Exchange pauses trading after $2.5m exploit",
-            "body": "Trading resumed after the exploit was contained.",
-            "final_score": 20,
-        }
-        self.assertFalse(is_priority_operational_incident(story))
-
-    def test_release_gate_rejects_omitted_priority_incident(self):
-        candidate = rank_stories_for_selection([{
-            "title": "Binance halts withdrawals after record $6.3bn heist",
-            "body": "A breach forced Binance to halt withdrawals after $6.3 billion moved.",
-            "source_name": "Financial Times",
-            "source_url": "https://www.ft.com/content/binance-heist",
-            "final_score": 21,
-        }])
-        published = [{
-            "title": "Routine funding story",
-            "body": "A company raised funding.",
-            "source": {"name": "Finextra", "url": "https://www.finextra.com/routine"},
-        }]
-
-        self.assertTrue(required_selection_errors(published, candidate))
-        self.assertEqual(required_selection_errors([{
-            "title": "Binance withdrawal halt",
-            "body": "Withdrawals halted while the exchange investigated.",
-            "source": {"name": "Financial Times", "url": candidate[0]["source_url"]},
-        }], candidate), [])
 
     def test_release_gate_rejects_omitted_top_ranked_candidate(self):
         candidates = rank_stories_for_selection([
