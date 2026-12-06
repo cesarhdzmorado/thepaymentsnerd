@@ -768,18 +768,20 @@ CONTEXT
 SELECTION RULES
 1) Choose exactly 5 stories.
 2) Start with highest `selection_score` among `gate=PASS`.
-3) Reconstruct the strongest complete edition under the editorial taste. There
-   is no minimum quota from the numerical Top 5. Every selected story must clear
-   the materiality threshold independently, and every override must rest on a
-   story-specific taste rule rather than generic variety.
-4) Never include `gate=REJECT` unless PASS stories are unavailable.
-5) Avoid PR-like/vague items and repetitive themes.
-6) Reject any candidate whose material facts could not be verified from supplied
+3) Keep the top verified candidate. If it appears unworthy, that is an upstream
+   scoring defect to surface rather than silently repair here.
+4) Reconstruct the strongest remaining edition under the editorial taste. There
+   is no minimum quota from the rest of the numerical Top 5. Every selected story
+   must clear the materiality threshold independently, and every override must
+   rest on a story-specific taste rule rather than generic variety.
+5) Never include `gate=REJECT` unless PASS stories are unavailable.
+6) Avoid PR-like/vague items and repetitive themes.
+7) Reject any candidate whose material facts could not be verified from supplied
    source content. Select the next verified candidate; never publish verification
    caveats such as "article text was not supplied", "unverified", or "unconfirmed".
    A publication homepage, press index, or generic news landing page is not a
    valid source; require the specific article, filing, or release URL.
-7) Include every candidate marked `selection_priority=critical_operational_incident`
+8) Include every candidate marked `selection_priority=critical_operational_incident`
    (up to two). Uncertainty about the exact loss does not justify omission when the
    core breach and customer-access disruption are supported; state the uncertainty.
 

@@ -735,10 +735,11 @@ def _event_alignment_bucket(story: dict) -> int:
 
 
 def _source_sort_key(story: dict, ranking: Optional[dict] = None) -> tuple:
-    """Stable ordering: event alignment, then authority, evidence and URL."""
+    """Stable ordering: specific article, event alignment, authority, evidence and URL."""
     body = story.get("body", story.get("summary", "")) or ""
     score = float(story.get("final_score", 0) or 0)
     return (
+        1 if is_generic_source_url(story) else 0,
         _event_alignment_bucket(story),
         source_authority_tier(story, ranking),
         -len(_tokenize_words(body)),
@@ -1144,8 +1145,9 @@ def rank_stories_for_selection(stories: list, incident_score_floor: float = 25) 
 
 
 def required_selection_errors(news_items: list, candidate_stories: list, limit: int = 2) -> List[str]:
-    """Return errors when the final brief omits a qualifying critical incident."""
-    required = [
+    """Return errors when the final brief omits the top candidate or a critical incident."""
+    candidates = candidate_stories or []
+    critical = [
         story for story in candidate_stories or []
         if story.get("selection_priority") == "critical_operational_incident"
     ][:limit]
@@ -1155,9 +1157,16 @@ def required_selection_errors(news_items: list, candidate_stories: list, limit: 
         if _story_source_url(story)
     }
     errors = []
-    for story in required:
+    top_story = candidates[0] if candidates else None
+    top_url = _normalize_url(_story_source_url(top_story)) if top_story else ""
+    if top_url and top_url not in published_urls:
+        errors.append(
+            f"Top-ranked candidate omitted: {top_story.get('title', 'Untitled')} ({top_url})"
+        )
+
+    for story in critical:
         source_url = _normalize_url(_story_source_url(story))
-        if source_url and source_url not in published_urls:
+        if source_url and source_url != top_url and source_url not in published_urls:
             errors.append(
                 f"Required critical incident omitted: {story.get('title', 'Untitled')} ({source_url})"
             )
