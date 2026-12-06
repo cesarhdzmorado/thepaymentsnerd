@@ -39,7 +39,9 @@ stays provisional until it appears across several independent comparisons.
 11. **Reward concrete action on an urgent structural threat.** A dated, scoped
     implementation from a major payments company can outrank a broader product
     launch when fresh external evidence makes the threat immediate. Stripe's
-    post-quantum rollout is the reference case.
+    post-quantum rollout is the reference case. Concreteness is a tie-breaker
+    within similar breadth; it does not outrank a regulatory preparation signal
+    that directly covers a wider set of financial institutions and suppliers.
 12. **Regulatory authority can outrank product novelty.** Conditional approval
     matters when it moves a major player toward a new institutional category,
     even before operations begin. State the remaining conditions and do not

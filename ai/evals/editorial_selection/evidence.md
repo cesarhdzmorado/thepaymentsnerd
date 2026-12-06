@@ -104,6 +104,9 @@ These comparisons preserve César's choices and reasons. Current rules live in
 - **Slot 3 decision:** Stripe's post-quantum rollout beat managed stablecoin
   cards, a false-dispute case and Bank of America's CashPro expansion because
   fresh frontier-model announcements made traditional-encryption risk urgent.
+- **Ordering tie-breaker:** NYDFS remains above Stripe because its preparation
+  signal applies across regulated firms and their suppliers. Stripe's concrete
+  date makes it the strongest company implementation, not the broader story.
 - **Slot 4 decision:** Payward's conditional OCC approval beat a product launch,
   the false-dispute case and CashPro expansion because regulatory authority
   moves a major player into a new institutional category.
