@@ -20,3 +20,4 @@ __pycache__/
 .env.local
 web/email-preview.html
 .gstack/
+ai/evals/editorial_selection/results/
