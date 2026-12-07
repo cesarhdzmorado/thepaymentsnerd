@@ -116,3 +116,14 @@ These comparisons preserve César's choices and reasons. Current rules live in
 - **Diversity implication:** Stripe appears twice because the two stories cover
   distinct material themes. Company-name diversity must not displace a stronger
   story.
+
+## 2026-12-07 · Published-edition rating
+
+- **Stories 1–4:** Rated okay.
+- **Weakest included story:** Position 5, “Tangerine Takes Unified Risk
+  Decisioning Into Production With an Oscilar Deployment” (Finextra / Oscilar
+  announcement).
+- **Rating:** A bit weak.
+- **Interpretation:** This is direct evidence about the edition's inclusion
+  threshold, but no reason or preferred replacement was supplied. Do not infer
+  a new general ranking rule from this rating alone.
