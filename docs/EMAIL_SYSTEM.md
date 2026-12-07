@@ -159,7 +159,7 @@ headers: {
 **Header Explanations:**
 - `List-Unsubscribe`: One-click unsubscribe link (required by Gmail, Apple, etc.)
 - `List-Unsubscribe-Post`: Enables one-click unsubscribe in email clients
-- `X-Entity-Ref-ID`: Unique identifier for tracking
+- `X-Entity-Ref-ID`: Unique identifier for tracking. It does not reach webhooks; per-edition analytics use the `newsletter_date` tag instead (see [Email Analytics](#email-analytics-email_analytics-table)).
 
 ## Domain Verification (Resend)
 
@@ -241,7 +241,7 @@ Value: v=DMARC1; p=none; rua=mailto:newsletter@thepaymentsnerd.co
 1. Go to [Resend Dashboard → Webhooks](https://resend.com/webhooks)
 2. Click "Add Webhook"
 3. Enter endpoint URL
-4. Select events:
+4. Select events (all are stored in [`email_analytics`](#email-analytics-email_analytics-table)):
    - `email.bounced` (required: drives status changes)
    - `email.complained` (required: drives status changes)
    - `email.delivered`, `email.opened`, `email.clicked` (optional: analytics only)
@@ -253,7 +253,7 @@ Value: v=DMARC1; p=none; rua=mailto:newsletter@thepaymentsnerd.co
 
 Requests without a valid Svix signature are rejected with 401. With no secret set, every request is rejected.
 
-**Database prerequisite:** the `email_analytics` table must exist (created by `db/migrations/add_referral_system.sql`, which is idempotent). Without it the analytics insert fails and every event returns 500. The status change for a bounce or complaint still applies on the first attempt, but Resend keeps retrying the event.
+**Database prerequisite:** the `email_analytics` table must exist (created by `db/migrations/20261206_create_email_analytics.sql`, which is idempotent; see [Applying the migration](#applying-the-migration)). Without it the analytics insert fails and every event returns 500. The status change for a bounce or complaint still applies on the first attempt, but Resend keeps retrying the event.
 
 ### What Each Event Does
 
@@ -294,6 +294,82 @@ A subscriber marked `bounced` or `unsubscribed` can re-subscribe through `/api/s
 ### Implementation
 
 See `web/app/api/webhooks/resend/route.ts` and its tests in `route.test.ts`.
+
+## Email Analytics (`email_analytics` table)
+
+Every webhook delivery that passes Svix signature verification becomes one row in `public.email_analytics`. Schema: `db/migrations/20261206_create_email_analytics.sql`. (`add_referral_system.sql` holds an older definition with `email NOT NULL`, which rejects events that have no recipient. The new migration supersedes it: on a table created from the older file it drops that constraint and adds the missing indexes.)
+
+### Schema
+
+| Column | Type | Written by the route as |
+|---|---|---|
+| `id` | `uuid` PK, default `gen_random_uuid()` | — |
+| `email` | `text`, nullable | `data.to[0]`, else `data.email` (`contact.*` events); `NULL` for events with no recipient, e.g. `domain.*` |
+| `event_type` | `text NOT NULL` | `delivered`, `opened`, `clicked`, `bounced`, `complained`; any other Resend type is stored raw (`email.sent`, `email.delivery_delayed`, …) |
+| `newsletter_date` | `text`, nullable | The `newsletter_date` tag (`data.tags.newsletter_date`), else `data.headers["x-entity-ref-id"]`: `YYYY-MM-DD` for dailies and weekly recaps, `analysis-YYYY-MM-DD` for analyses; `NULL` for untagged mail (welcome, confirmation, test emails) |
+| `metadata` | `jsonb NOT NULL` | Resend's whole `data` object: `email_id`, `from`, `to`, `subject`, `tags`, plus `click` (`link`, `timestamp`, `ipAddress`, `userAgent`) or `bounce` (`type`, `subType`, `message`) |
+| `created_at` | `timestamptz NOT NULL`, default `now()` | — (time the webhook was **received**, not the event time) |
+
+Indexes: `metadata->>'email_id'` (all events for one sent message), `email`, `(event_type, created_at)`, `created_at`, and `(newsletter_date, event_type)` where `newsletter_date` is not null.
+
+### Access
+
+- RLS is enabled with no policies. `anon` and `authenticated` have no privileges; `service_role` has `SELECT, INSERT, UPDATE, DELETE`.
+- Only server code using `supabaseAdmin` (`SUPABASE_SERVICE_ROLE_KEY`) can read or write it. Never query it from the anon client.
+- The table holds personal data: recipient addresses, click IP addresses and user agents. There is no retention policy yet.
+
+### Failure behaviour
+
+If the insert fails, the route logs `Error storing email analytics` with the `svix-id` (the message id shown in Resend's webhook dashboard), the Resend event type and the Postgres error `code`/`message`/`details`/`hint`, then returns **500**. It never logs the recipient or payload.
+
+500 is deliberate. Resend retries any non-2xx delivery with exponential backoff for roughly a day, and failed messages can be replayed from the dashboard ([Retries and Replays](https://resend.com/docs/webhooks/retries-and-replays)). A 2xx would drop the event permanently. Two consequences:
+
+- An endpoint that keeps failing is **disabled automatically** by Resend, with an email to the team. Re-enable it on the Webhooks page once the cause is fixed.
+- Delivery is **at-least-once**, so duplicate rows are possible. For one-per-message events (`delivered`, `bounced`, `complained`), dedupe on `(metadata->>'email_id', event_type)`. Repeated opens and clicks can be genuine.
+
+### Applying the migration
+
+1. Run `db/migrations/20261206_create_email_analytics.sql` in the Supabase SQL editor. It is idempotent.
+2. Only after that, run `20261020_explicit_data_api_grants.sql`. It references `email_analytics` and fails as a whole while the table is missing.
+3. In Resend → Webhooks, check the endpoint is **enabled** (until now it returned 500 for every event, so it may have been auto-disabled) and subscribed to the events listed above.
+4. Trigger a test email (`npm run email:test` from `web/`) and confirm rows appear.
+
+### Known gaps
+
+- **`newsletter_date` comes from a tag, and its webhook shape is unverified.** Resend webhook payloads do not carry custom headers, so `X-Entity-Ref-ID` never reaches the webhook. `send-daily` (which also sends the weekly recap) and `send-analysis` therefore tag every send with `newsletter_date` (`web/lib/newsletterTag.ts`), and the webhook reads it back. The Resend SDK types `data.tags` as an object keyed by tag name; this has not yet been checked against a real delivery, so the webhook also accepts a `{ name, value }` array. After the first tagged send, check one row: `metadata->'tags'` shows the shape Resend actually sent, and `newsletter_date` should be set. Events from emails sent before the tag was added stay `NULL`.
+- **An invalid tag value sends the email untagged.** Resend rejects a whole send if a tag value has characters other than ASCII letters, digits, `_` and `-`, so such a value is dropped with a `console.warn` and the email goes out without it. The likely cause is an unquoted `date:` in an analysis file's frontmatter: YAML parses it as a `Date`, giving `analysis-Fri Mar 06 2026 …`. Quote the date.
+- **No idempotency key.** `svix-id` is stable across retries but is not stored.
+- **No event timestamp column.** The event time is the payload's top-level `created_at`, which is not stored; `metadata->>'created_at'` is when the email was sent, and `metadata->'click'->>'timestamp'` is the click time.
+
+### Example queries
+
+```sql
+-- Engagement per edition (unique recipients per event type)
+SELECT newsletter_date, event_type, count(DISTINCT email) AS recipients
+FROM email_analytics
+WHERE newsletter_date IS NOT NULL
+GROUP BY newsletter_date, event_type
+ORDER BY newsletter_date DESC, event_type;
+
+-- Funnel for one sent message
+SELECT event_type, count(*)
+FROM email_analytics
+WHERE metadata->>'email_id' = '<resend email id>'
+GROUP BY event_type;
+
+-- Unique clickers, last 30 days
+SELECT count(DISTINCT email)
+FROM email_analytics
+WHERE event_type = 'clicked' AND created_at > now() - interval '30 days';
+
+-- Most-clicked links, last 30 days
+SELECT metadata->'click'->>'link' AS link, count(*) AS clicks
+FROM email_analytics
+WHERE event_type = 'clicked' AND created_at > now() - interval '30 days'
+GROUP BY link
+ORDER BY clicks DESC
+LIMIT 20;
+```
 
 ## Testing Email Delivery
 

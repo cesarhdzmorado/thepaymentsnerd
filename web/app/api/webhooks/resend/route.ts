@@ -3,6 +3,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { verifySvixSignature } from "@/lib/webhookSignature";
+import { readNewsletterDate } from "@/lib/newsletterTag";
 
 /**
  * Resend webhook handler: list hygiene + email analytics
@@ -63,7 +64,7 @@ export async function POST(req: Request) {
     const rawBody = await req.text();
 
     if (!verifySvixSignature(rawBody, req.headers, process.env.RESEND_WEBHOOK_SECRET)) {
-      return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+      return NextResponse.json({ ok: false, error: "Invalid signature" }, { status: 401 });
     }
 
     const payload = JSON.parse(rawBody);
@@ -74,12 +75,14 @@ export async function POST(req: Request) {
 
     if (!eventType || !data) {
       console.error("Invalid webhook payload: missing type or data");
-      return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "Invalid payload" }, { status: 400 });
     }
 
     // Extract relevant fields
     const email = data.to?.[0] || data.email || null;
-    const newsletterDate = data.headers?.["x-entity-ref-id"] || null; // We set this in send-daily route
+    // newsletter_date tag set by send-daily / send-analysis (webhook payloads
+    // carry tags, not custom headers), else the legacy header lookup.
+    const newsletterDate = readNewsletterDate(data);
 
     // Stop mailing hard-bounced and complaining addresses
     const subscriberUpdate = subscriberUpdateFor(eventType, data);
@@ -97,7 +100,7 @@ export async function POST(req: Request) {
 
         if (updateError) {
           console.error(`Error updating subscriber for ${eventType}:`, updateError.message);
-          return NextResponse.json({ error: "Database error" }, { status: 500 });
+          return NextResponse.json({ ok: false, error: "Database error" }, { status: 500 });
         }
 
         if (updated?.length) {
@@ -130,8 +133,20 @@ export async function POST(req: Request) {
       });
 
     if (error) {
-      console.error("Error storing email analytics:", error.message);
-      return NextResponse.json({ error: "Database error" }, { status: 500 });
+      // Resend retries any non-2xx delivery with backoff for about a day and
+      // lets failed messages be replayed from the dashboard, so a 5xx gets this
+      // event stored once the database recovers; a 2xx would drop it for good.
+      // svix-id matches the message id in Resend's webhook dashboard. Recipient
+      // and payload stay out of the log.
+      console.error("Error storing email analytics", {
+        svixId: req.headers.get("svix-id"),
+        eventType,
+        code: error.code,
+        message: error.message,
+        details: error.details,
+        hint: error.hint,
+      });
+      return NextResponse.json({ ok: false, error: "Database error" }, { status: 500 });
     }
 
     console.log(`Email analytics recorded: ${simplifiedEventType} for ${email}`);
@@ -139,6 +154,6 @@ export async function POST(req: Request) {
 
   } catch (e: any) {
     console.error("Resend webhook error:", e?.message || e);
-    return NextResponse.json({ error: "Internal error" }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "Internal error" }, { status: 500 });
   }
 }

@@ -8,6 +8,7 @@ import { join } from "path";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { makeToken } from "@/lib/emailTokens";
 import { parseAnalysisMarkdown, generateAnalysisEmail } from "@/lib/analysisTemplate";
+import { newsletterDateTags } from "@/lib/newsletterTag";
 
 export async function POST(req: Request) {
   try {
@@ -71,6 +72,11 @@ export async function POST(req: Request) {
       `Starting analysis send "${frontmatter.title}" to ${subscribers?.length || 0} subscribers`
     );
 
+    // Webhook events carry tags but not custom headers, so per-edition
+    // analytics (email_analytics.newsletter_date) come from this tag.
+    const refId = `analysis-${frontmatter.date}`;
+    const tags = newsletterDateTags(refId);
+
     const delay = (ms: number) =>
       new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -91,8 +97,9 @@ export async function POST(req: Request) {
           to: sub.email,
           subject: frontmatter.subject,
           html: emailHtml,
+          tags,
           headers: {
-            "X-Entity-Ref-ID": `analysis-${frontmatter.date}`,
+            "X-Entity-Ref-ID": refId,
             "List-Unsubscribe": `<${unsubUrl}>`,
           },
         });

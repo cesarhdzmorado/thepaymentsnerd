@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/server", () => ({
   NextResponse: {
@@ -20,7 +20,9 @@ const fake = vi.hoisted(() => {
     tables: { subscribers: [] as Row[], email_analytics: [] as Row[] } as Record<string, Row[]>,
     calls: [] as string[],
     updateError: null as string | null,
-    insertError: null as string | null,
+    // A string becomes { message }; an object is returned as the Postgres error.
+    insertError: null as string | { code: string; message: string; details: string | null; hint: string | null } | null,
+    insertThrows: null as Error | null,
   };
 
   class UpdateBuilder implements PromiseLike<Result> {
@@ -59,7 +61,9 @@ const fake = vi.hoisted(() => {
       update: (values: Row) => new UpdateBuilder(table, values),
       insert: async (row: Row) => {
         state.calls.push(`insert:${table}`);
-        if (state.insertError) return { error: { message: state.insertError } };
+        if (state.insertThrows) throw state.insertThrows;
+        if (typeof state.insertError === "string") return { error: { message: state.insertError } };
+        if (state.insertError) return { error: state.insertError };
         state.tables[table].push(row);
         return { error: null };
       },
@@ -72,15 +76,15 @@ const fake = vi.hoisted(() => {
 vi.mock("@/lib/supabaseAdmin", () => ({ supabaseAdmin: fake.supabaseAdmin }));
 // Vitest has no "@/" alias; use the real verifier so requests are signed end to end.
 vi.mock("@/lib/webhookSignature", () => import("../../../../lib/webhookSignature"));
+vi.mock("@/lib/newsletterTag", () => import("../../../../lib/newsletterTag"));
 
 const KEY = Buffer.from("resend-webhook-test-key");
 vi.stubEnv("RESEND_WEBHOOK_SECRET", `whsec_${KEY.toString("base64")}`);
 
 import { POST } from "./route";
 
-function signedRequest(payload: unknown, { valid = true } = {}) {
+function signedRequest(payload: unknown, { valid = true, id = "msg_test" } = {}) {
   const body = JSON.stringify(payload);
-  const id = "msg_test";
   const ts = Math.floor(Date.now() / 1000);
   const signature = crypto.createHmac("sha256", KEY).update(`${id}.${ts}.${body}`).digest("base64");
   return new Request("https://localhost/api/webhooks/resend", {
@@ -102,7 +106,7 @@ function bounceEvent(to: string, bounce?: { type: string; subType: string; messa
       email_id: "em_1",
       to: [to],
       subject: "Today in payments",
-      headers: { "x-entity-ref-id": "2026-12-07" },
+      tags: { newsletter_date: "2026-12-07" },
       ...(bounce ? { bounce } : {}),
     },
   };
@@ -118,6 +122,18 @@ function complaintEvent(to: string) {
   };
 }
 
+const OPENED_EVENT = {
+  type: "email.opened",
+  created_at: "2026-12-04T09:00:05.000Z",
+  data: {
+    email_id: "4ef9a417-02e9-4d39-ad75-9611e0fcc33c",
+    created_at: "2026-12-04T08:30:00.000Z",
+    from: "The Payments Nerd <newsletter@thepaymentsnerd.co>",
+    to: ["reader@example.com"],
+    subject: "The Payments Nerd",
+  },
+};
+
 function subscriber(email: string, overrides: Record<string, unknown> = {}) {
   return {
     email,
@@ -132,15 +148,22 @@ const subscribers = () => fake.state.tables.subscribers;
 const analytics = () => fake.state.tables.email_analytics;
 
 describe("POST /api/webhooks/resend", () => {
+  let consoleError: ReturnType<typeof vi.spyOn>;
+
   beforeEach(() => {
     fake.state.tables.subscribers = [];
     fake.state.tables.email_analytics = [];
     fake.state.calls = [];
     fake.state.updateError = null;
     fake.state.insertError = null;
+    fake.state.insertThrows = null;
     vi.spyOn(console, "log").mockImplementation(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it("rejects an unsigned request without touching the database", async () => {
@@ -257,6 +280,7 @@ describe("POST /api/webhooks/resend", () => {
     const res = await POST(signedRequest(bounceEvent("reader@example.com", HARD_BOUNCE)));
 
     expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ ok: false, error: "Database error" });
     expect(analytics()).toEqual([]);
 
     // Resend retries after the transient failure clears
@@ -297,5 +321,94 @@ describe("POST /api/webhooks/resend", () => {
     expect(subscribers()[0].status).toBe("active");
     expect(fake.state.calls).toEqual(["insert:email_analytics"]);
     expect(analytics()[0]).toMatchObject({ event_type: "delivered" });
+  });
+
+  it("stores the event in email_analytics with the columns the migration defines", async () => {
+    const res = await POST(signedRequest(OPENED_EVENT));
+
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(analytics()).toEqual([
+      {
+        email: "reader@example.com",
+        event_type: "opened",
+        newsletter_date: null,
+        metadata: OPENED_EVENT.data,
+      },
+    ]);
+  });
+
+  it("stores the newsletter_date tag as newsletter_date", async () => {
+    // Webhook payloads carry tags keyed by name (Resend SDK BaseEmailEventData)
+    // and no custom headers.
+    const event = {
+      ...OPENED_EVENT,
+      data: { ...OPENED_EVENT.data, tags: { newsletter_date: "2026-12-04" } },
+    };
+
+    const res = await POST(signedRequest(event));
+
+    expect(res.status).toBe(200);
+    expect(analytics()).toEqual([
+      {
+        email: "reader@example.com",
+        event_type: "opened",
+        newsletter_date: "2026-12-04",
+        metadata: event.data,
+      },
+    ]);
+  });
+
+  it("stores the analysis edition id from the tag", async () => {
+    const event = {
+      type: "email.clicked",
+      data: { ...OPENED_EVENT.data, tags: { newsletter_date: "analysis-2026-03-06" } },
+    };
+
+    await POST(signedRequest(event));
+
+    expect(analytics()[0]).toMatchObject({ event_type: "clicked", newsletter_date: "analysis-2026-03-06" });
+  });
+
+  it("stores events without a recipient with a null email", async () => {
+    const res = await POST(signedRequest({ type: "domain.updated", data: { id: "d_1", name: "thepaymentsnerd.co" } }));
+
+    expect(res.status).toBe(200);
+    expect(analytics()[0]).toMatchObject({ email: null, event_type: "domain.updated" });
+  });
+
+  it("returns 500 and logs the database error when the insert fails, so Resend retries", async () => {
+    fake.state.insertError = {
+      code: "42P01",
+      message: 'relation "public.email_analytics" does not exist',
+      details: null,
+      hint: null,
+    };
+
+    const res = await POST(signedRequest(OPENED_EVENT, { id: "msg_insert_fails" }));
+
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ ok: false, error: "Database error" });
+    expect(consoleError).toHaveBeenCalledWith(
+      "Error storing email analytics",
+      expect.objectContaining({
+        svixId: "msg_insert_fails",
+        eventType: "email.opened",
+        code: "42P01",
+        message: 'relation "public.email_analytics" does not exist',
+      })
+    );
+    // The recipient address must not end up in the error log.
+    expect(JSON.stringify(consoleError.mock.calls)).not.toContain("reader@example.com");
+  });
+
+  it("returns 500 when the insert throws (e.g. Supabase unreachable)", async () => {
+    fake.state.insertThrows = new Error("fetch failed");
+
+    const res = await POST(signedRequest(OPENED_EVENT));
+
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ ok: false, error: "Internal error" });
+    expect(consoleError).toHaveBeenCalledWith("Resend webhook error:", "fetch failed");
   });
 });
