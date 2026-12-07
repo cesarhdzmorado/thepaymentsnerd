@@ -10,6 +10,7 @@ import {
 } from "@/lib/emailDelivery";
 import { makeToken } from "@/lib/emailTokens";
 import { generateDailyNewsletterEmail, generateEmailSubject } from "@/lib/emailTemplate";
+import { newsletterDateTags } from "@/lib/newsletterTag";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export async function GET(req: Request) {
@@ -60,6 +61,10 @@ export async function GET(req: Request) {
       throw new Error("Newsletter publication date is invalid");
     }
 
+    // Webhook events carry tags but not custom headers, so per-edition
+    // analytics (email_analytics.newsletter_date) come from this tag.
+    const tags = newsletterDateTags(newsletter.publication_date);
+
     console.log(
       `Starting ${campaignKey} for ${subscribers?.length || 0} active subscribers`
     );
@@ -100,7 +105,7 @@ export async function GET(req: Request) {
             "X-Entity-Ref-ID": newsletter.publication_date,
             "List-Unsubscribe": `<${unsubscribeUrl}>`,
           },
-          tags: [{ name: "campaign", value: newsletter.publication_date }],
+          tags,
         };
       },
     });

@@ -177,7 +177,7 @@ headers: {
 **Header Explanations:**
 - `List-Unsubscribe`: One-click unsubscribe link (required by Gmail, Apple, etc.)
 - `List-Unsubscribe-Post`: Enables one-click unsubscribe in email clients
-- `X-Entity-Ref-ID`: Unique identifier for tracking
+- `X-Entity-Ref-ID`: Unique identifier for tracking. It does not reach webhooks; per-edition analytics use the `newsletter_date` tag instead (see [Email Analytics](#email-analytics-email_analytics-table)).
 
 ## Domain Verification (Resend)
 
@@ -249,7 +249,7 @@ Value: v=DMARC1; p=none; rua=mailto:newsletter@thepaymentsnerd.co
 
 ## Bounce Handling
 
-The system uses Resend webhooks to handle bounces and complaints automatically.
+`/api/webhooks/resend` turns Resend bounce and complaint events into subscriber status changes, so `/api/send-daily` and `/api/send-analysis` (both select only `status = 'active'`) stop mailing those addresses. Every event is also recorded in `email_analytics`.
 
 ### Webhook Configuration
 
@@ -259,33 +259,135 @@ The system uses Resend webhooks to handle bounces and complaints automatically.
 1. Go to [Resend Dashboard → Webhooks](https://resend.com/webhooks)
 2. Click "Add Webhook"
 3. Enter endpoint URL
-4. Select events:
-   - `email.bounced`
-   - `email.complained`
-   - `email.delivered` (optional)
+4. Select events (all are stored in [`email_analytics`](#email-analytics-email_analytics-table)):
+   - `email.bounced` (required: drives status changes)
+   - `email.complained` (required: drives status changes)
+   - `email.delivered`, `email.opened`, `email.clicked` (optional: analytics only)
 5. Save and copy webhook secret
-6. Add to `.env`:
+6. Add to `.env` (and to the Vercel project's environment variables):
    ```bash
    RESEND_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
    ```
 
-### Bounce Types
+Requests without a valid Svix signature are rejected with 401. With no secret set, every request is rejected.
 
-**Hard Bounce:** Permanent failure
-- Invalid email address
-- Domain doesn't exist
-- Mailbox disabled
-- **Action:** Immediately mark as `bounced` and stop sending
+**Database prerequisite:** the `email_analytics` table must exist (created by `db/migrations/20261206_create_email_analytics.sql`, which is idempotent; see [Applying the migration](#applying-the-migration)). Without it the analytics insert fails and every event returns 500. The status change for a bounce or complaint still applies on the first attempt, but Resend keeps retrying the event.
 
-**Soft Bounce:** Temporary failure
-- Mailbox full
-- Server temporarily down
-- Message too large
-- **Action:** Retry up to 3 times, then mark as `bounced`
+### What Each Event Does
+
+Resend reports `data.bounce.type` as `Permanent`, `Transient` or `Undetermined`. The recipient is `data.to[0]`, matched case-insensitively against `subscribers.email`.
+
+| Event | Condition | Subscriber change |
+|-------|-----------|-------------------|
+| `email.bounced` | `bounce.type = Permanent` (hard bounce: no such mailbox, domain doesn't exist, address on Resend's suppression list) | `status = 'bounced'` |
+| `email.bounced` | `Transient` (soft bounce: mailbox full, message too large, content rejected) or `Undetermined` | None, analytics only |
+| `email.complained` | Recipient marked the email as spam | `status = 'unsubscribed'`, `unsubscribed_at = now()`, `unsubscribe_reason = 'spam_complaint'` |
+| Anything else | | None, analytics only |
+
+Status changes only apply to rows that are `pending` or `active`. A subscriber who already unsubscribed keeps their original `unsubscribed_at` and reason, and `bounced` is never overwritten.
+
+Soft bounces are **not** escalated: there is no retry counter, and a subscriber who soft-bounces repeatedly stays `active`. To find repeat soft-bouncers:
+
+```sql
+SELECT email, count(*) AS soft_bounces
+FROM email_analytics
+WHERE event_type = 'bounced' AND metadata->'bounce'->>'type' IS DISTINCT FROM 'Permanent'
+GROUP BY email
+HAVING count(*) >= 3
+ORDER BY soft_bounces DESC;
+```
+
+### Retries and Failure Handling
+
+Resend retries any delivery that gets a non-2xx response. The handler is built so a retry is safe:
+
+1. The subscriber update runs **before** the analytics insert. If the update fails, the handler returns 500 before writing analytics, and Resend retries the whole event.
+2. The update only matches `pending`/`active` rows, so a retried event changes nothing.
+3. If the analytics insert fails, the handler also returns 500. On retry the subscriber update is a no-op and the insert runs again.
+
+An event for an address that isn't in `subscribers` (for example a test send) returns 200 and is recorded in analytics only.
+
+A subscriber marked `bounced` or `unsubscribed` can re-subscribe through `/api/subscribe`, which resets them to `pending` and requires double opt-in again. Resend also keeps its own suppression list. A send to a suppressed address comes back as a `Permanent` bounce with subtype `Suppressed`.
 
 ### Implementation
 
-See `web/app/api/webhooks/resend/route.ts` for webhook handler implementation.
+See `web/app/api/webhooks/resend/route.ts` and its tests in `route.test.ts`.
+
+## Email Analytics (`email_analytics` table)
+
+Every webhook delivery that passes Svix signature verification becomes one row in `public.email_analytics`. Schema: `db/migrations/20261206_create_email_analytics.sql`. (`add_referral_system.sql` holds an older definition with `email NOT NULL`, which rejects events that have no recipient. The new migration supersedes it: on a table created from the older file it drops that constraint and adds the missing indexes.)
+
+### Schema
+
+| Column | Type | Written by the route as |
+|---|---|---|
+| `id` | `uuid` PK, default `gen_random_uuid()` | — |
+| `email` | `text`, nullable | `data.to[0]`, else `data.email` (`contact.*` events); `NULL` for events with no recipient, e.g. `domain.*` |
+| `event_type` | `text NOT NULL` | `delivered`, `opened`, `clicked`, `bounced`, `complained`; any other Resend type is stored raw (`email.sent`, `email.delivery_delayed`, …) |
+| `newsletter_date` | `text`, nullable | The `newsletter_date` tag (`data.tags.newsletter_date`), else `data.headers["x-entity-ref-id"]`: `YYYY-MM-DD` for dailies and weekly recaps, `analysis-YYYY-MM-DD` for analyses; `NULL` for untagged mail (welcome, confirmation, test emails) |
+| `metadata` | `jsonb NOT NULL` | Resend's whole `data` object: `email_id`, `from`, `to`, `subject`, `tags`, plus `click` (`link`, `timestamp`, `ipAddress`, `userAgent`) or `bounce` (`type`, `subType`, `message`) |
+| `created_at` | `timestamptz NOT NULL`, default `now()` | — (time the webhook was **received**, not the event time) |
+
+Indexes: `metadata->>'email_id'` (all events for one sent message), `email`, `(event_type, created_at)`, `created_at`, and `(newsletter_date, event_type)` where `newsletter_date` is not null.
+
+### Access
+
+- RLS is enabled with no policies. `anon` and `authenticated` have no privileges; `service_role` has `SELECT, INSERT, UPDATE, DELETE`.
+- Only server code using `supabaseAdmin` (`SUPABASE_SERVICE_ROLE_KEY`) can read or write it. Never query it from the anon client.
+- The table holds personal data: recipient addresses, click IP addresses and user agents. There is no retention policy yet.
+
+### Failure behaviour
+
+If the insert fails, the route logs `Error storing email analytics` with the `svix-id` (the message id shown in Resend's webhook dashboard), the Resend event type and the Postgres error `code`/`message`/`details`/`hint`, then returns **500**. It never logs the recipient or payload.
+
+500 is deliberate. Resend retries any non-2xx delivery with exponential backoff for roughly a day, and failed messages can be replayed from the dashboard ([Retries and Replays](https://resend.com/docs/webhooks/retries-and-replays)). A 2xx would drop the event permanently. Two consequences:
+
+- An endpoint that keeps failing is **disabled automatically** by Resend, with an email to the team. Re-enable it on the Webhooks page once the cause is fixed.
+- Delivery is **at-least-once**, so duplicate rows are possible. For one-per-message events (`delivered`, `bounced`, `complained`), dedupe on `(metadata->>'email_id', event_type)`. Repeated opens and clicks can be genuine.
+
+### Applying the migration
+
+1. Run `db/migrations/20261206_create_email_analytics.sql` in the Supabase SQL editor. It is idempotent.
+2. Only after that, run `20261020_explicit_data_api_grants.sql`. It references `email_analytics` and fails as a whole while the table is missing.
+3. In Resend → Webhooks, check the endpoint is **enabled** (until now it returned 500 for every event, so it may have been auto-disabled) and subscribed to the events listed above.
+4. Trigger a test email (`npm run email:test` from `web/`) and confirm rows appear.
+
+### Known gaps
+
+- **`newsletter_date` comes from a tag, and its webhook shape is unverified.** Resend webhook payloads do not carry custom headers, so `X-Entity-Ref-ID` never reaches the webhook. `send-daily` (which also sends the weekly recap) and `send-analysis` therefore tag every send with `newsletter_date` (`web/lib/newsletterTag.ts`), and the webhook reads it back. The Resend SDK types `data.tags` as an object keyed by tag name; this has not yet been checked against a real delivery, so the webhook also accepts a `{ name, value }` array. After the first tagged send, check one row: `metadata->'tags'` shows the shape Resend actually sent, and `newsletter_date` should be set. Events from emails sent before the tag was added stay `NULL`.
+- **An invalid tag value sends the email untagged.** Resend rejects a whole send if a tag value has characters other than ASCII letters, digits, `_` and `-`, so such a value is dropped with a `console.warn` and the email goes out without it. The likely cause is an unquoted `date:` in an analysis file's frontmatter: YAML parses it as a `Date`, giving `analysis-Fri Mar 06 2026 …`. Quote the date.
+- **No idempotency key.** `svix-id` is stable across retries but is not stored.
+- **No event timestamp column.** The event time is the payload's top-level `created_at`, which is not stored; `metadata->>'created_at'` is when the email was sent, and `metadata->'click'->>'timestamp'` is the click time.
+
+### Example queries
+
+```sql
+-- Engagement per edition (unique recipients per event type)
+SELECT newsletter_date, event_type, count(DISTINCT email) AS recipients
+FROM email_analytics
+WHERE newsletter_date IS NOT NULL
+GROUP BY newsletter_date, event_type
+ORDER BY newsletter_date DESC, event_type;
+
+-- Funnel for one sent message
+SELECT event_type, count(*)
+FROM email_analytics
+WHERE metadata->>'email_id' = '<resend email id>'
+GROUP BY event_type;
+
+-- Unique clickers, last 30 days
+SELECT count(DISTINCT email)
+FROM email_analytics
+WHERE event_type = 'clicked' AND created_at > now() - interval '30 days';
+
+-- Most-clicked links, last 30 days
+SELECT metadata->'click'->>'link' AS link, count(*) AS clicks
+FROM email_analytics
+WHERE event_type = 'clicked' AND created_at > now() - interval '30 days'
+GROUP BY link
+ORDER BY clicks DESC
+LIMIT 20;
+```
 
 ## Testing Email Delivery
 
@@ -362,7 +464,7 @@ Check [Resend Dashboard → Logs](https://resend.com/logs):
 3. Ensure `EMAIL_FROM` matches verified domain
 4. Check Supabase has active subscribers:
    ```sql
-   SELECT * FROM subscribers WHERE active = true AND confirmed = true;
+   SELECT count(*) FROM subscribers WHERE status = 'active';
    ```
 5. Review Resend logs for specific errors
 
@@ -471,8 +573,9 @@ Once SPF/DKIM consistently pass:
 
 - ✅ Double opt-in required
 - ✅ One-click unsubscribe
-- ✅ Remove hard bounces immediately
-- ✅ Remove soft bounces after 3 attempts
+- ✅ Remove hard bounces immediately (webhook sets `status = 'bounced'`)
+- ✅ Unsubscribe spam complainers immediately (webhook sets `status = 'unsubscribed'`)
+- ⚠️ Soft bounces are recorded but not acted on; review repeat soft-bouncers manually
 - ✅ Clean inactive subscribers (6+ months)
 
 ### Sending Frequency

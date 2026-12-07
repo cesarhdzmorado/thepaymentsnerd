@@ -12,6 +12,7 @@ import {
   registerCampaign,
 } from "@/lib/emailDelivery";
 import { makeToken } from "@/lib/emailTokens";
+import { newsletterDateTags } from "@/lib/newsletterTag";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export async function POST(req: Request) {
@@ -76,6 +77,8 @@ export async function POST(req: Request) {
     if (!Number.isFinite(campaignTimestamp)) {
       throw new Error("Analysis publication date is invalid");
     }
+    const refId = `analysis-${frontmatter.date}`;
+    const tags = newsletterDateTags(refId);
     console.log(
       `Starting ${campaignKey} for ${subscribers?.length || 0} active subscribers`
     );
@@ -110,10 +113,10 @@ export async function POST(req: Request) {
           subject: emailSubject,
           html,
           headers: {
-            "X-Entity-Ref-ID": `analysis-${frontmatter.date}`,
+            "X-Entity-Ref-ID": refId,
             "List-Unsubscribe": `<${unsubscribeUrl}>`,
           },
-          tags: [{ name: "campaign", value: `analysis-${frontmatter.date}` }],
+          tags,
         };
       },
     });

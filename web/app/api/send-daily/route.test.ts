@@ -27,6 +27,7 @@ vi.mock("@/lib/emailTemplate", () => ({
   generateDailyNewsletterEmail: vi.fn().mockResolvedValue("<p>Body</p>"),
 }));
 vi.mock("@/lib/emailTokens", () => ({ makeToken: () => "token" }));
+vi.mock("@/lib/newsletterTag", () => import("../../../lib/newsletterTag"));
 vi.mock("resend", () => ({ Resend: class {} }));
 vi.mock("@/lib/supabaseAdmin", () => ({
   supabaseAdmin: { from: (...args: unknown[]) => mockFrom(...args) },
@@ -106,6 +107,12 @@ describe("GET /api/send-daily", () => {
     const response = await GET(request());
     expect(response.status).toBe(200);
     expect((await response.json()).accepted).toBe(1);
+
+    const delivery = mockDeliverCampaign.mock.calls[0][0];
+    const email = await delivery.buildEmail(delivery.recipients[0]);
+    expect(email.tags).toEqual([
+      { name: "newsletter_date", value: "2026-12-06" },
+    ]);
   });
 
   it("returns 502 and Retry-After for a partial failure", async () => {

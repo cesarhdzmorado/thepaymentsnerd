@@ -1,71 +1,71 @@
 {
   "news": [
     {
-      "title": "Thunes Agrees to Buy Januar for Stablecoin and Fiat Connectivity",
-      "body": "Thunes agreed to acquire Januar to connect stablecoin and fiat capabilities for cross-border payments; the companies did not disclose financial terms. The acquisition targets conversion and settlement between digital assets and conventional money. Closing, regulatory permissions and supported currencies will determine which payment flows the combined offering can serve; the announcement does not establish settlement-cost savings.",
+      "title": "BIS Places Most of the $300 Billion Stablecoin Market Outside America",
+      "body": "A December 3 BIS study finds that most of the $300 billion stablecoin market sits outside the United States, according to PYMNTS. That makes US regulation alone an incomplete guide to the market\u2019s geographic footprint. Payment providers assessing cross-border opportunities should distinguish commercial payment demand from trading and investment activity before choosing corridors.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48857/thunes-to-buy-januar-for-cross-border-stablecoin-and-fiat-interoperability"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/cryptocurrency/2026/bis-says-300-billion-stablecoin-market-is-mostly-outside-us/"
       }
     },
     {
-      "title": "Payward Receives Conditional OCC Approval for National Trust Bank",
-      "body": "Kraken parent Payward received conditional OCC approval for a national trust bank, following earlier opposition from the Bank Policy Institute. Conditional approval advances the charter process but does not authorize the bank to commence business. For prospective bank and fintech counterparties, the remaining approval conditions and permitted activities determine what services the proposed institution can provide.",
+      "title": "NYDFS Puts Consumer AI Agent Controls on Its Financial Supervision Agenda",
+      "body": "New York\u2019s Department of Financial Services has requested information on consumer-facing AI agents, their controls and associated financial-services risks. The inquiry brings delegated financial activity into supervisory discussion without yet imposing new requirements. Banks and fintechs responding to the request can explain how they define customer authorization, limit agent actions and revoke access when something goes wrong.",
+      "source": {
+        "name": "NYDFS",
+        "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203"
+      }
+    },
+    {
+      "title": "OpenAI and Anthropic Report Cryptography Weaknesses, Leaving Post-Quantum Standards Unaffected",
+      "body": "OpenAI and Anthropic said their AI models found weaknesses in internet cryptography, while The Block reports that NIST\u2019s post-quantum standards remain unaffected. For banks and PSPs, the distinction matters: weaknesses in existing cryptography do not establish that replacement standards have also failed. Security teams can use the technical disclosures to identify affected dependencies and prioritize certificate, key-management and vendor migration work.",
       "source": {
         "name": "The Block",
-        "url": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777"
+        "url": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786"
       }
     },
     {
-      "title": "ECB Selects Existing QR-Code and Payee-Verification Standards for Digital Euro",
-      "body": "The ECB agreed to reuse European Payments Council standards covering QR codes and verification of payee for the digital euro. For banks and PSPs, relevant existing components include QR-code payload generation and parsing, plus the request-and-response messaging used to check a payee\u2019s name against an account identifier. The agreement confirms standards reuse, not automatic compatibility of deployed software or verification services. Adapting those components could reduce development work, but that remains an inference rather than a confirmed implementation saving.",
+      "title": "Lumin Makes AI Agent Detection Live for Banks Already Using BioCatch",
+      "body": "Lumin Digital says BioCatch AiRE is now live for every institution using BioCatch on its platform. The deployment puts agent detection into existing banking infrastructure rather than leaving it as a proposed safeguard. Participating banks can assess how accurately the system distinguishes authorized agents from malicious activity, alongside false positives and customer friction.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48856/ecb-to-reuse-european-payments-council-standards-for-digital-euro"
+        "name": "Finextra / Lumin Digital announcement",
+        "url": "https://www.finextra.com/pressarticle/111860/lumin-digital-adds-ai-agent-detection-capabilities"
       }
     },
     {
-      "title": "HSBC Pauses Nonmandatory Technology Work to Prioritize Cybersecurity",
-      "body": "HSBC has paused nonmandatory technology work through the end of 2026 to focus on cybersecurity amid concerns about AI-enabled threats, according to Sky News reporting cited by Finextra. The reprioritization could delay discretionary integrations and technology changes involving payment suppliers. The report does not identify which payment projects, if any, HSBC has deferred or establish January restart dates.",
+      "title": "Tangerine Takes Unified Risk Decisioning Into Production With an Oscilar Deployment",
+      "body": "Scotiabank-owned Tangerine Bank has deployed Oscilar to unify risk decisioning. The live implementation gives a bank-level test of whether consolidating risk decisions improves controls without rejecting more legitimate customers. Approval rates, fraud losses, decision latency and manual-review volumes provide the measures for judging the rollout before expanding its scope.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48861/hsbc-redirects-all-tech-efforts-to-cybersecurity-amid-ai-fears---sky-news"
-      }
-    },
-    {
-      "title": "Airwallex Joins France\u2019s CB Card and Mobile-Payment Network",
-      "body": "Airwallex announced its participation in France\u2019s domestic CB card and mobile-payment network. The membership adds a domestic-network connection to its payments offering, making merchant availability and transaction routing concrete rollout questions. The announcement alone does not establish lower merchant fees or higher approval rates; those outcomes require live transaction data.",
-      "source": {
-        "name": "Finextra/company release",
-        "url": "https://www.finextra.com/pressarticle/111837/airwallex-joins-frances-cb-network"
+        "name": "Finextra / Oscilar announcement",
+        "url": "https://www.finextra.com/pressarticle/111863/tangerine-bank-goes-live-with-oscilar-to-unify-risk-decisioning"
       }
     }
   ],
-  "perspective": "The ECB\u2019s digital euro standards agreement and Airwallex\u2019s CB membership connect new payment services with existing European infrastructure.",
+  "perspective": "NYDFS examines AI-agent oversight as Lumin deploys detection controls and BIS maps the stablecoin market\u2019s international footprint.",
   "curiosity": {
-    "text": "In 1918, the Federal Reserve established a dedicated telegraph network linking Reserve Banks to transfer funds. Electronic interbank transfers therefore predate payment cards and the internet by decades. Source: Federal Reserve History, \u201cThe Fed\u2019s Role in the Payment System\u201d \u2014 https://www.federalreservehistory.org/essays/feds-role-in-the-payment-system"
+    "text": "In 1973, the U.S. Fair Credit Reporting Act gave consumers the right to know when information in a credit file had been used against them and to dispute inaccurate records\u2014a foundational consumer-protection rule for the data-driven decisions behind lending and payment access. Source: Federal Trade Commission, \u201cA Summary of Your Rights Under the Fair Credit Reporting Act\u201d \u2014 https://www.ftc.gov/legal-library/browse/statutes/fair-credit-reporting-act"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "fundraising",
-      "company": "Narrative",
-      "description": "Raised $30 million for AI-powered compliance and risk decisions.",
-      "source_url": "https://www.finextra.com/newsarticle/48849/narrative-raises-30-million-for-ai-powered-compliance-judgement"
+      "flag": "\ud83c\uddf8\ud83c\uddec",
+      "type": "M&A",
+      "company": "Thunes",
+      "description": "Agrees to acquire Januar for stablecoin\u2013fiat interoperability; original announcement date requires verification.",
+      "source_url": "https://www.finextra.com/newsarticle/48857/thunes-to-buy-januar-for-cross-border-stablecoin-and-fiat-interoperability"
     },
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8 \ud83c\uddee\ud83c\uddea",
+      "flag": "\ud83c\uddf8\ud83c\uddec",
       "type": "product",
-      "company": "Stripe",
-      "description": "Introduced managed virtual cards funded by customer stablecoin balances.",
-      "source_url": "https://www.pymnts.com/cryptocurrency/2026/stripe-powers-branded-stablecoin-cards-for-businesses/"
+      "company": "Triple-A",
+      "description": "Announces OpenPayd relationship connecting stablecoin payments with UK and European local rails.",
+      "source_url": "https://www.finextra.com/pressarticle/111850/triple-a-and-openpayd-connect-stablecoin-payments-with-local-currency-rails-across-uk-and-europe"
     },
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "product",
-      "company": "ACI Worldwide",
-      "description": "Announced Aevi partnership connecting online and in-store payment orchestration.",
-      "source_url": "https://www.finextra.com/pressarticle/111868/aci-worldwide-and-aevi-partner-to-unify-online-and-in-store-payment-orchestration"
+      "company": "Compare the Market",
+      "description": "Releases open protocol for AI-mediated purchases of regulated financial products.",
+      "source_url": "https://www.finextra.com/pressarticle/111852/compare-the-market-introduces-agentic-finance-protocol-to-set-rules-for-ai-shopping"
     }
   ]
 }
