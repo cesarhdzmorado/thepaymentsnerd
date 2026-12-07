@@ -1,12 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { NextResponse } from "next/server";
-import { isCronAuthorized } from "@/lib/cronAuth";
 import { Resend } from "resend";
-import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { isCronAuthorized } from "@/lib/cronAuth";
+import {
+  deliverCampaign,
+  makeCampaignContentHash,
+  registerCampaign,
+} from "@/lib/emailDelivery";
 import { makeToken } from "@/lib/emailTokens";
 import { generateDailyNewsletterEmail, generateEmailSubject } from "@/lib/emailTemplate";
 import { newsletterDateTags } from "@/lib/newsletterTag";
+import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export async function GET(req: Request) {
   try {
@@ -14,114 +19,107 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // 1) Get latest newsletter
-    const { data: newsletter, error: nErr } = await supabaseAdmin
+    const { data: newsletter, error: newsletterError } = await supabaseAdmin
       .from("newsletters")
       .select("publication_date, content")
       .order("publication_date", { ascending: false })
       .limit(1)
       .single();
 
-    if (nErr || !newsletter) {
+    if (newsletterError || !newsletter) {
       throw new Error("No newsletter found");
     }
 
-    // 2) Get active subscribers (ordered by creation date for deterministic processing)
-    const { data: subscribers, error: sErr } = await supabaseAdmin
+    const { data: subscribers, error: subscriberError } = await supabaseAdmin
       .from("subscribers")
-      .select("email, referral_code")
+      .select("id, email, referral_code")
       .eq("status", "active")
       .order("created_at", { ascending: true });
 
-    if (sErr) {
+    if (subscriberError) {
       throw new Error("Failed to load subscribers");
     }
 
-    const resend = new Resend(process.env.RESEND_API_KEY!);
-    const from = process.env.EMAIL_FROM!;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!;
-    const secret = process.env.SUBSCRIBE_TOKEN_SECRET!;
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const secret = process.env.SUBSCRIBE_TOKEN_SECRET;
+    if (!apiKey || !from || !siteUrl || !secret) {
+      throw new Error("Email delivery configuration is incomplete");
+    }
 
-    let sent = 0;
-    let failed = 0;
-    const errors: Array<{ email: string; error: string }> = [];
+    const resend = new Resend(apiKey);
+    const campaignKey = `daily:${newsletter.publication_date}`;
+    const proposedSubject = await generateEmailSubject(newsletter.content.news);
+    const emailSubject = await registerCampaign(
+      campaignKey,
+      makeCampaignContentHash(newsletter.content),
+      proposedSubject
+    );
+    const campaignTimestamp = Date.parse(`${newsletter.publication_date}T12:00:00Z`);
+    if (!Number.isFinite(campaignTimestamp)) {
+      throw new Error("Newsletter publication date is invalid");
+    }
 
     // Webhook events carry tags but not custom headers, so per-edition
     // analytics (email_analytics.newsletter_date) come from this tag.
     const tags = newsletterDateTags(newsletter.publication_date);
 
-    // Generate dynamic subject line from newsletter content using AI
-    const emailSubject = await generateEmailSubject(newsletter.content.news);
+    console.log(
+      `Starting ${campaignKey} for ${subscribers?.length || 0} active subscribers`
+    );
 
-    console.log(`Starting daily send for ${subscribers?.length || 0} subscribers with subject: ${emailSubject}`);
-
-    // Helper function to add delay between sends (respects Resend rate limit: 2 req/sec)
-    const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-    for (const sub of subscribers ?? []) {
-      try {
-        console.log(`Processing subscriber: ${sub.email}`);
-
-        const unsubToken = makeToken(sub.email, "unsubscribe", secret, 365 * 24);
-        const unsubUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(unsubToken)}`;
-
-        const emailHtml = await generateDailyNewsletterEmail({
+    const summary = await deliverCampaign({
+      campaignKey,
+      recipients: (subscribers ?? []).map((subscriber) => ({
+        id: subscriber.id,
+        email: subscriber.email,
+        referralCode: subscriber.referral_code,
+      })),
+      resend,
+      buildEmail: async (subscriber) => {
+        const token = makeToken(
+          subscriber.email,
+          "unsubscribe",
+          secret,
+          365 * 24,
+          campaignTimestamp
+        );
+        const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(token)}`;
+        const html = await generateDailyNewsletterEmail({
           publicationDate: newsletter.publication_date,
           news: newsletter.content.news,
           perspective: newsletter.content.perspective,
           curiosity: newsletter.content.curiosity,
           whatsHot: newsletter.content.whats_hot,
-          unsubscribeUrl: unsubUrl,
-          referralCode: sub.referral_code,
+          unsubscribeUrl,
+          referralCode: subscriber.referralCode ?? "",
         });
 
-        const result = await resend.emails.send({
+        return {
           from: `The Payments Nerd <${from}>`,
-          to: sub.email,
+          to: subscriber.email,
           subject: emailSubject,
-          html: emailHtml,
-          tags,
+          html,
           headers: {
-            'X-Entity-Ref-ID': newsletter.publication_date,
-            // List-Unsubscribe header for email clients
-            // Using GET-only (no List-Unsubscribe-Post) to prevent corporate email
-            // scanners from auto-unsubscribing users. Users must confirm via web page.
-            'List-Unsubscribe': `<${unsubUrl}>`,
+            "X-Entity-Ref-ID": newsletter.publication_date,
+            "List-Unsubscribe": `<${unsubscribeUrl}>`,
           },
-        });
-
-        if (result.data?.id) {
-          sent++;
-          console.log(`✅ Sent to ${sub.email} (ID: ${result.data.id})`);
-        } else if (result.error) {
-          failed++;
-          const errorMsg = result.error.message || 'Unknown Resend error';
-          errors.push({ email: sub.email, error: errorMsg });
-          console.error(`❌ Resend error for ${sub.email}:`, errorMsg);
-        }
-      } catch (error: any) {
-        failed++;
-        const errorMsg = error.message || 'Unknown error';
-        errors.push({ email: sub.email, error: errorMsg });
-        console.error(`❌ Exception for ${sub.email}:`, errorMsg, error.stack);
-      }
-
-      // Add delay between sends to respect Resend rate limit (2 requests/sec)
-      // Using 600ms delay = ~1.6 req/sec (safely under limit)
-      await delay(600);
-    }
-
-    console.log(`Daily send complete: ${sent} sent, ${failed} failed`);
-
-    return NextResponse.json({
-      ok: true,
-      sent,
-      failed,
-      total: subscribers?.length || 0,
-      errors: errors.length > 0 ? errors : undefined,
+          tags,
+        };
+      },
     });
-  } catch (e: any) {
-    console.error("Daily send error:", e.message);
-    return NextResponse.json({ error: "Failed" }, { status: 500 });
+
+    console.log("Daily delivery result", summary);
+    return NextResponse.json(summary, {
+      status: summary.ok ? 200 : 502,
+      headers: summary.ok ? undefined : { "Retry-After": "900" },
+    });
+  } catch (error: any) {
+    console.error("Daily send error:", error.message);
+    return NextResponse.json(
+      { ok: false, error: "Email delivery failed before completion" },
+      { status: 500 }
+    );
   }
 }
