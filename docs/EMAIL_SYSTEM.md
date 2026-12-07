@@ -297,7 +297,7 @@ See `web/app/api/webhooks/resend/route.ts` and its tests in `route.test.ts`.
 
 ## Email Analytics (`email_analytics` table)
 
-Every webhook delivery that passes Svix signature verification becomes one row in `public.email_analytics`. Schema: `db/migrations/20261206_create_email_analytics.sql`. (An older copy of the definition in `add_referral_system.sql` was never applied in production and has `email NOT NULL`; the new migration supersedes it.)
+Every webhook delivery that passes Svix signature verification becomes one row in `public.email_analytics`. Schema: `db/migrations/20261206_create_email_analytics.sql`. (`add_referral_system.sql` holds an older definition with `email NOT NULL`, which rejects events that have no recipient. The new migration supersedes it: on a table created from the older file it drops that constraint and adds the missing indexes.)
 
 ### Schema
 
