@@ -231,7 +231,7 @@ Value: v=DMARC1; p=none; rua=mailto:newsletter@thepaymentsnerd.co
 
 ## Bounce Handling
 
-The system uses Resend webhooks to handle bounces and complaints automatically.
+`/api/webhooks/resend` turns Resend bounce and complaint events into subscriber status changes, so `/api/send-daily` and `/api/send-analysis` (both select only `status = 'active'`) stop mailing those addresses. Every event is also recorded in `email_analytics`.
 
 ### Webhook Configuration
 
@@ -242,36 +242,58 @@ The system uses Resend webhooks to handle bounces and complaints automatically.
 2. Click "Add Webhook"
 3. Enter endpoint URL
 4. Select events (all are stored in [`email_analytics`](#email-analytics-email_analytics-table)):
-   - `email.delivered`
-   - `email.opened`
-   - `email.clicked`
-   - `email.bounced`
-   - `email.complained`
+   - `email.bounced` (required: drives status changes)
+   - `email.complained` (required: drives status changes)
+   - `email.delivered`, `email.opened`, `email.clicked` (optional: analytics only)
 5. Save and copy webhook secret
-6. Add to `.env`:
+6. Add to `.env` (and to the Vercel project's environment variables):
    ```bash
    RESEND_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxx
    ```
 
-### Bounce Types
+Requests without a valid Svix signature are rejected with 401. With no secret set, every request is rejected.
 
-**Hard Bounce:** Permanent failure
-- Invalid email address
-- Domain doesn't exist
-- Mailbox disabled
-- **Action:** Immediately mark as `bounced` and stop sending
+**Database prerequisite:** the `email_analytics` table must exist (created by `db/migrations/20261206_create_email_analytics.sql`, which is idempotent; see [Applying the migration](#applying-the-migration)). Without it the analytics insert fails and every event returns 500. The status change for a bounce or complaint still applies on the first attempt, but Resend keeps retrying the event.
 
-**Soft Bounce:** Temporary failure
-- Mailbox full
-- Server temporarily down
-- Message too large
-- **Action:** Retry up to 3 times, then mark as `bounced`
+### What Each Event Does
+
+Resend reports `data.bounce.type` as `Permanent`, `Transient` or `Undetermined`. The recipient is `data.to[0]`, matched case-insensitively against `subscribers.email`.
+
+| Event | Condition | Subscriber change |
+|-------|-----------|-------------------|
+| `email.bounced` | `bounce.type = Permanent` (hard bounce: no such mailbox, domain doesn't exist, address on Resend's suppression list) | `status = 'bounced'` |
+| `email.bounced` | `Transient` (soft bounce: mailbox full, message too large, content rejected) or `Undetermined` | None, analytics only |
+| `email.complained` | Recipient marked the email as spam | `status = 'unsubscribed'`, `unsubscribed_at = now()`, `unsubscribe_reason = 'spam_complaint'` |
+| Anything else | | None, analytics only |
+
+Status changes only apply to rows that are `pending` or `active`. A subscriber who already unsubscribed keeps their original `unsubscribed_at` and reason, and `bounced` is never overwritten.
+
+Soft bounces are **not** escalated: there is no retry counter, and a subscriber who soft-bounces repeatedly stays `active`. To find repeat soft-bouncers:
+
+```sql
+SELECT email, count(*) AS soft_bounces
+FROM email_analytics
+WHERE event_type = 'bounced' AND metadata->'bounce'->>'type' IS DISTINCT FROM 'Permanent'
+GROUP BY email
+HAVING count(*) >= 3
+ORDER BY soft_bounces DESC;
+```
+
+### Retries and Failure Handling
+
+Resend retries any delivery that gets a non-2xx response. The handler is built so a retry is safe:
+
+1. The subscriber update runs **before** the analytics insert. If the update fails, the handler returns 500 before writing analytics, and Resend retries the whole event.
+2. The update only matches `pending`/`active` rows, so a retried event changes nothing.
+3. If the analytics insert fails, the handler also returns 500. On retry the subscriber update is a no-op and the insert runs again.
+
+An event for an address that isn't in `subscribers` (for example a test send) returns 200 and is recorded in analytics only.
+
+A subscriber marked `bounced` or `unsubscribed` can re-subscribe through `/api/subscribe`, which resets them to `pending` and requires double opt-in again. Resend also keeps its own suppression list. A send to a suppressed address comes back as a `Permanent` bounce with subtype `Suppressed`.
 
 ### Implementation
 
-See `web/app/api/webhooks/resend/route.ts` for webhook handler implementation.
-
-> **Current state:** the handler only records each event in `email_analytics` (below). It does **not** change a subscriber's `status`, so the bounce actions above are not automated yet.
+See `web/app/api/webhooks/resend/route.ts` and its tests in `route.test.ts`.
 
 ## Email Analytics (`email_analytics` table)
 
@@ -424,7 +446,7 @@ Check [Resend Dashboard → Logs](https://resend.com/logs):
 3. Ensure `EMAIL_FROM` matches verified domain
 4. Check Supabase has active subscribers:
    ```sql
-   SELECT * FROM subscribers WHERE active = true AND confirmed = true;
+   SELECT count(*) FROM subscribers WHERE status = 'active';
    ```
 5. Review Resend logs for specific errors
 
@@ -533,8 +555,9 @@ Once SPF/DKIM consistently pass:
 
 - ✅ Double opt-in required
 - ✅ One-click unsubscribe
-- ✅ Remove hard bounces immediately
-- ✅ Remove soft bounces after 3 attempts
+- ✅ Remove hard bounces immediately (webhook sets `status = 'bounced'`)
+- ✅ Unsubscribe spam complainers immediately (webhook sets `status = 'unsubscribed'`)
+- ⚠️ Soft bounces are recorded but not acted on; review repeat soft-bouncers manually
 - ✅ Clean inactive subscribers (6+ months)
 
 ### Sending Frequency
