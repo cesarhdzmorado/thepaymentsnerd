@@ -1,71 +1,71 @@
 {
   "news": [
     {
-      "title": "BIS Places Most of the $300 Billion Stablecoin Market Outside America",
-      "body": "A December 3 BIS study finds that most of the $300 billion stablecoin market sits outside the United States, according to PYMNTS. That makes US regulation alone an incomplete guide to the market\u2019s geographic footprint. Payment providers assessing cross-border opportunities should distinguish commercial payment demand from trading and investment activity before choosing corridors.",
+      "title": "UK Targets Permanent Tokenization Rules, Putting Settlement Design on Institutional Roadmaps",
+      "body": "The UK outlined an 18-point roadmap targeting permanent tokenized-securities rules by mid-2028, alongside plans for settlement in central bank money. Banks and market-infrastructure providers gain a timetable for planning settlement connections, although the permanent regime depends on Parliamentary time. Industry input planned for spring 2027 makes collateral eligibility and technical connection requirements the next concrete decisions to track.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cryptocurrency/2026/bis-says-300-billion-stablecoin-market-is-mostly-outside-us/"
+        "url": "https://www.pymnts.com/blockchain/2026/uk-targets-mid-2028-for-permanent-tokenized-securities-rules/"
       }
     },
     {
-      "title": "NYDFS Puts Consumer AI Agent Controls on Its Financial Supervision Agenda",
-      "body": "New York\u2019s Department of Financial Services has requested information on consumer-facing AI agents, their controls and associated financial-services risks. The inquiry brings delegated financial activity into supervisory discussion without yet imposing new requirements. Banks and fintechs responding to the request can explain how they define customer authorization, limit agent actions and revoke access when something goes wrong.",
+      "title": "Kraken Parent Wins Conditional Trust Charter Approval, With Opening Still Ahead",
+      "body": "Kraken parent Payward secured conditional approval for Payward National Trust Company. The decision moves a major crypto platform toward a federally chartered trust institution, but does not authorize an immediate operational launch. Banks and institutional counterparties evaluating the proposed business should distinguish the conditional approval from opening authorization and assess its eventual permitted services.",
       "source": {
-        "name": "NYDFS",
-        "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261203"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/legal/bank-regulation/2026/kraken-parent-payward-secures-conditional-nod-to-launch-national-trust-bank/"
       }
     },
     {
-      "title": "OpenAI and Anthropic Report Cryptography Weaknesses, Leaving Post-Quantum Standards Unaffected",
-      "body": "OpenAI and Anthropic said their AI models found weaknesses in internet cryptography, while The Block reports that NIST\u2019s post-quantum standards remain unaffected. For banks and PSPs, the distinction matters: weaknesses in existing cryptography do not establish that replacement standards have also failed. Security teams can use the technical disclosures to identify affected dependencies and prioritize certificate, key-management and vendor migration work.",
+      "title": "Synapse Customers Seek $9.95 Million Settlement, Keeping Partner Banks in Focus",
+      "body": "Customers affected by Synapse\u2019s collapse are seeking approval of a proposed $9.95 million class settlement involving partner banks. The proposal puts a dollar figure on one recovery route without establishing that customers have recovered all missing funds. Partner banks and fintech program managers should track court approval, distribution terms and how the settlement interacts with separate CFPB reimbursement allocations.",
       "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786"
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/synapse-victims-seek-995m-from-partner-banks/876578/"
       }
     },
     {
-      "title": "Lumin Makes AI Agent Detection Live for Banks Already Using BioCatch",
-      "body": "Lumin Digital says BioCatch AiRE is now live for every institution using BioCatch on its platform. The deployment puts agent detection into existing banking infrastructure rather than leaving it as a proposed safeguard. Participating banks can assess how accurately the system distinguishes authorized agents from malicious activity, alongside false positives and customer friction.",
+      "title": "Lloyds Opens Corporate Tokenization Wallet, With Reach Beyond Initial Marketplace Untested",
+      "body": "Lloyds began a limited initial rollout of a corporate digital-asset wallet that lets clients explore tokenization. The launch gives corporate clients a bank-provided entry point, but its treasury usefulness depends on redemption terms and where assets can move. Treasury teams evaluating the wallet should test blockchain coverage and transfers beyond the initial marketplace before treating it as a recurring cash-management tool.",
       "source": {
-        "name": "Finextra / Lumin Digital announcement",
-        "url": "https://www.finextra.com/pressarticle/111860/lumin-digital-adds-ai-agent-detection-capabilities"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/news/banking/2026/lloyds-lets-clients-explore-tokenization-via-digital-wallet/"
       }
     },
     {
-      "title": "Tangerine Takes Unified Risk Decisioning Into Production With an Oscilar Deployment",
-      "body": "Scotiabank-owned Tangerine Bank has deployed Oscilar to unify risk decisioning. The live implementation gives a bank-level test of whether consolidating risk decisions improves controls without rejecting more legitimate customers. Approval rates, fraud losses, decision latency and manual-review volumes provide the measures for judging the rollout before expanding its scope.",
+      "title": "Chainalysis Acquires Gen Labs, Making Investigation Workflow Integration the Next Test",
+      "body": "Chainalysis acquired blockchain firm Gen Labs in a share-based transaction externally estimated at $100 million. The acquisition brings the businesses together, but the announcement provides no measured reduction in fraud losses or customer operating costs. Banks and crypto platforms evaluating the combined offering should look for product releases that demonstrate greater investigation capacity rather than treating the deal value as evidence of better controls.",
       "source": {
-        "name": "Finextra / Oscilar announcement",
-        "url": "https://www.finextra.com/pressarticle/111863/tangerine-bank-goes-live-with-oscilar-to-unify-risk-decisioning"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/blockchain/2026/chainalysis-pays-100-million-for-blockchain-firm-gen-labs/"
       }
     }
   ],
-  "perspective": "NYDFS examines AI-agent oversight as Lumin deploys detection controls and BIS maps the stablecoin market\u2019s international footprint.",
+  "perspective": "The UK\u2019s tokenization roadmap and Payward\u2019s conditional trust charter put settlement design, institutional permissions and safeguards at the center of digital-asset expansion.",
   "curiosity": {
-    "text": "In 1973, the U.S. Fair Credit Reporting Act gave consumers the right to know when information in a credit file had been used against them and to dispute inaccurate records\u2014a foundational consumer-protection rule for the data-driven decisions behind lending and payment access. Source: Federal Trade Commission, \u201cA Summary of Your Rights Under the Fair Credit Reporting Act\u201d \u2014 https://www.ftc.gov/legal-library/browse/statutes/fair-credit-reporting-act"
+    "text": "In 1974, the U.S. National Automated Clearing House Association adopted rules allowing ACH payments to carry standardized remittance information, so businesses could match incoming electronic payments to invoices without relying on paper checks. The data accompanying a payment can be just as important as the money movement itself. Source: Nacha, \u201cThe ACH Network: A Brief History\u201d \u2014 https://www.nacha.org/content/ach-network-brief-history"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddf8\ud83c\uddec",
-      "type": "M&A",
-      "company": "Thunes",
-      "description": "Agrees to acquire Januar for stablecoin\u2013fiat interoperability; original announcement date requires verification.",
-      "source_url": "https://www.finextra.com/newsarticle/48857/thunes-to-buy-januar-for-cross-border-stablecoin-and-fiat-interoperability"
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Glia",
+      "description": "Launches reusable authentication policies for AI-enabled banking workflows.",
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/glia-says-reusable-authentication-will-speed-banking-ai-adoption/"
     },
     {
       "flag": "\ud83c\uddf8\ud83c\uddec",
       "type": "product",
-      "company": "Triple-A",
-      "description": "Announces OpenPayd relationship connecting stablecoin payments with UK and European local rails.",
-      "source_url": "https://www.finextra.com/pressarticle/111850/triple-a-and-openpayd-connect-stablecoin-payments-with-local-currency-rails-across-uk-and-europe"
+      "company": "DBS",
+      "description": "Launches tokenized physical gold from one gram; details require primary-source verification.",
+      "source_url": "https://www.theblock.co/news/business/2026-12-08-dbs-tokenized-physical-gold-451224"
     },
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "Compare the Market",
-      "description": "Releases open protocol for AI-mediated purchases of regulated financial products.",
-      "source_url": "https://www.finextra.com/pressarticle/111852/compare-the-market-introduces-agentic-finance-protocol-to-set-rules-for-ai-shopping"
+      "company": "DTCC / Broadridge",
+      "description": "Announce planned 2027 onchain proxy voting for tokenized equities; feed-only verification.",
+      "source_url": "https://www.theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118"
     }
   ]
 }
