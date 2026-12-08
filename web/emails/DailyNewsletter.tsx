@@ -11,7 +11,7 @@ import {
   Heading,
   Hr,
 } from "@react-email/components";
-import { groupWhatsHotByRegion, type WhatsHotItem } from "@/lib/regions";
+import { groupWhatsHotByRegion, type WhatsHotItem } from "../lib/regions";
 import { emailDarkModeCss } from "./darkMode";
 
 interface Source {
@@ -160,10 +160,9 @@ export function DailyNewsletter({
             <Text style={sectionLabel} className="text-muted">💡 DID YOU KNOW?</Text>
             <Text style={curiosityText} className="text-body-strong">{curiosity.text}</Text>
             {curiosity.source && (
-              <Text style={curiositySource} className="text-muted">
-                —{" "}
-                <Link href={curiosity.source.url} style={curiosityLink} className="text-muted">
-                  {curiosity.source.name}
+              <Text style={sourceText}>
+                <Link href={curiosity.source.url} style={sourceLink} className="link-primary">
+                  → {curiosity.source.name}
                 </Link>
               </Text>
             )}
@@ -415,18 +414,6 @@ const curiosityText = {
   fontSize: "16px",
   color: "#262626",
   lineHeight: "1.6",
-};
-
-const curiositySource = {
-  margin: "0",
-  fontSize: "14px",
-  color: "#737373",
-};
-
-const curiosityLink = {
-  color: "#737373",
-  textDecoration: "none",
-  fontStyle: "italic",
 };
 
 const divider = {

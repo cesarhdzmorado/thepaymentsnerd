@@ -1,5 +1,5 @@
 import { render } from "@react-email/render";
-import DailyNewsletter from "@/emails/DailyNewsletter";
+import DailyNewsletter from "../emails/DailyNewsletter";
 import { ensureHttps } from "./publicationNames";
 import OpenAI from "openai";
 
@@ -17,6 +17,38 @@ interface NewsItem {
 interface Curiosity {
   text: string;
   source?: Source;  // Source is now optional for creative curiosity facts
+}
+
+const INLINE_CURIOSITY_SOURCE = /\s+Source:\s*(.+?)\s+(?:—|-)\s+(https?:\/\/\S+)\s*$/i;
+
+export function normalizeCuriosity(curiosity: Curiosity): Curiosity {
+  const text = curiosity.text.trim();
+
+  if (curiosity.source && typeof curiosity.source.url === "string") {
+    return {
+      text,
+      source: {
+        name: curiosity.source.name,
+        url: ensureHttps(curiosity.source.url),
+      },
+    };
+  }
+
+  const inlineSource = text.match(INLINE_CURIOSITY_SOURCE);
+  if (!inlineSource) {
+    return { text };
+  }
+
+  const [, citation, url] = inlineSource;
+  const publicationName = citation.split(",", 1)[0].trim();
+
+  return {
+    text: text.slice(0, inlineSource.index).trim(),
+    source: {
+      name: publicationName,
+      url: ensureHttps(url.replace(/[.,;]+$/, "")),
+    },
+  };
 }
 
 interface WhatsHotItem {
@@ -169,18 +201,7 @@ export async function generateDailyNewsletterEmail({
     };
   });
 
-  // Process curiosity - source is now optional
-  const processedCuriosity: Curiosity = {
-    text: curiosity.text,
-  };
-
-  // Only add source if it exists and is valid
-  if (curiosity.source && typeof curiosity.source === 'object' && typeof curiosity.source.url === 'string') {
-    processedCuriosity.source = {
-      name: curiosity.source.name,
-      url: ensureHttps(curiosity.source.url),
-    };
-  }
+  const processedCuriosity = normalizeCuriosity(curiosity);
 
   // Render React Email component to HTML string
   const html = await render(
