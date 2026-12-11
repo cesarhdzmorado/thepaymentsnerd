@@ -1,71 +1,78 @@
 {
   "news": [
     {
-      "title": "Walmart Adds Fiserv\u2019s Real-Time Pay by Bank as a Checkout Alternative",
-      "body": "Fiserv launched real-time Pay by Bank for Walmart shoppers, adding an account-funded payment option at checkout. Walmart gains an alternative to card payments, but participating-bank coverage and shopper adoption will determine how much volume moves. The next operational tests are refund performance, fraud allocation and actual card substitution\u2014not simply availability.",
+      "title": "Affirm\u2019s Conditional FDIC Approval Opens a Path Toward Its Own Bank",
+      "body": "Affirm received conditional FDIC deposit-insurance approval for its planned bank, clearing a regulatory hurdle without authorizing an operational launch. A bank could give Affirm access to deposit funding and change its reliance on originating-bank partners. The next milestones are satisfying the approval conditions, establishing capital and governance readiness, and defining deposit products\u2014not simply announcing an opening date.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/payment-methods/2026/fiserv-brings-real-time-pay-by-bank-to-walmart-shoppers/"
+        "url": "https://www.pymnts.com/legal/bank-regulation/2026/fdic-clears-affirm-to-build-its-own-bank/"
       }
     },
     {
-      "title": "Fed\u2019s Quarter-Point Increase Puts Payment Lenders\u2019 Funding Economics Back in Focus",
-      "body": "The Federal Reserve unanimously raised its policy rate by a quarter percentage point on December 9. For card issuers and installment lenders, the decision changes the benchmark for funding costs and borrower pricing; higher rates do not automatically improve lending margins. The next test is how warehouse facilities, card APRs and deposit rates reset, alongside any change in installment demand and delinquencies.",
+      "title": "Digital Euro Political Agreement Advances Legislation, Not an ECB Issuance Decision",
+      "body": "EU states and Parliament reached a political agreement on the digital euro, outlining a path toward a possible 2029 launch. The agreement advances the legislative framework, but it does not constitute an ECB decision to issue the currency. Banks and payment providers can use the agreed text, once published, to assess acceptance requirements, intermediary economics, privacy provisions and holding limits.",
       "source": {
-        "name": "Federal Reserve",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48883/eu-states-and-parliament-reach-digital-euro-agreement"
       }
     },
     {
-      "title": "Lawmakers Seek Coordinated AI Supervision, Putting Account Access Controls in Focus",
-      "body": "Maxine Waters and fellow lawmakers urged financial regulators to coordinate AI supervision and respond by December 22. Their letter brings authorization and third-party accountability into the supervisory discussion as financial firms expand AI-enabled services. Banks and fintechs should monitor forthcoming agency responses to the lawmakers\u2019 concerns for implications for consent records, delegated permissions and revocation controls.",
-      "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/waters-ai-unauthorized-access-bank-accounts-fsoc-regulators/876857/"
-      }
-    },
-    {
-      "title": "ClearBank\u2019s Proposed Inmar Deal Makes State Licenses Its US Entry Route",
-      "body": "ClearBank proposed acquiring an Inmar subsidiary in a deal expected to transfer 48 money-transmitter licenses, subject to approvals. That gives its US expansion a route through state payments permissions rather than establishing a live US banking business. State approvals, closing and disclosed banking partnerships are the next milestones before customers can judge the scope of its US offering.",
+      "title": "US Capital Rule Changes Put Bank Balance Sheet Economics in Focus",
+      "body": "US regulators finalized lower bank capital requirements through a joint-agency rule and a separate Federal Reserve systemic-risk surcharge rule. Lower requirements can give affected banks more balance-sheet flexibility, although they do not guarantee cheaper credit or larger commitments to fintech and merchant clients. Those clients should track bank-specific implementation and actual changes to credit terms; three Fed governors dissented over the cumulative reduction in buffers.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/banking/2026/clearbank-moves-to-enter-us-market-with-proposed-acquisition-of-inmar-subsidiary/"
+        "url": "https://www.pymnts.com/legal/bank-regulation/2026/us-regulators-cut-bank-capital-requirements/"
       }
     },
     {
-      "title": "PayPal Extends Pay Later Distribution Through Apple Pay\u2019s Existing Checkout Presence",
-      "body": "PayPal rolled out Pay Later through Apple Pay, extending distribution of its installment offering into another wallet. The integration gives PayPal another route to borrowers without requiring them to choose PayPal\u2019s branded checkout. Eligible-user adoption, incremental originations and credit performance will show whether that additional distribution creates profitable lending rather than merely moving existing usage between checkout options.",
+      "title": "Google Makes YouTube Ads a Checkout Destination for Eligible US Purchases",
+      "body": "Google made Universal Commerce Protocol-powered purchases generally available in the US through eligible YouTube advertisements. Merchants gain another checkout surface within advertising, rather than relying solely on shoppers reaching their own storefronts. Adoption decisions now turn on eligibility, conversion and the work of reconciling orders and refunds across advertising and commerce systems; this is consumer-operated checkout, not evidence of autonomous agent purchasing.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/bnpl/2026/paypal-brings-pay-later-to-apple-pay/"
+        "url": "https://www.pymnts.com/commerce/ecommerce/2026/google-brings-direct-checkout-to-youtube-ads-through-commerce-protocol/"
+      }
+    },
+    {
+      "title": "PayPal Extends Installment Distribution Into Apple Pay Online and In Stores",
+      "body": "PayPal brought installment options to US Apple Pay checkout for online and in-store purchases. The integration expands distribution beyond PayPal\u2019s own checkout surface, giving its credit products another route to shoppers. The commercial test is whether that access generates incremental originations rather than moving existing PayPal borrowing into a different wallet, with repeat usage and credit losses determining the value.",
+      "source": {
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48885/paypal-brings-bnpl-options-to-apple-pay"
       }
     }
   ],
-  "perspective": "Walmart and PayPal expand checkout options as higher US rates, licensing requirements and lawmakers\u2019 AI scrutiny frame the economics and permissions behind payments.",
+  "perspective": "Affirm\u2019s conditional approval and the digital euro agreement advance institutional permissions, while capital rules and checkout integrations change funding and distribution options.",
   "curiosity": {
-    "text": "In 1994, the first online purchase made with a credit card was a Sting CD sold through a website called NetMarket; the transaction used encryption to protect the card details. It was an early demonstration that internet commerce needed secure payment information\u2014not just a digital storefront. Source: Smithsonian Magazine, \u201cThe First Thing Ever Bought Online Was a Sting CD\u201d \u2014 https://www.smithsonianmag.com/smart-news/first-thing-ever-bought-online-was-sting-cd-180959269/"
+    "text": "In 1976, the U.S. Federal Reserve began operating its Automated Clearing House service, helping banks exchange electronic payments in batches rather than process each instruction individually. That batch design still underpins many recurring payments, including payroll deposits and bill payments. Source: Federal Reserve Financial Services, \u201cFedACH Services\u201d \u2014 https://www.frbservices.org/financial-services/ach"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "M&A",
-      "company": "Synchrony",
-      "description": "Discloses agreement to acquire Wayfair card portfolio containing $500 million in receivables.",
-      "source_url": "https://www.pymnts.com/credit-cards/2026/synchrony-agrees-to-acquire-wayfairs-card-portfolio/"
+      "company": "ClearBank",
+      "description": "Agrees to acquire Inmar Services to support US expansion; financial terms undisclosed.",
+      "source_url": "https://www.finextra.com/newsarticle/48882/clearbank-agrees-inmar-services-acquisition-for-us-push"
     },
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Coinbase",
-      "description": "Adds stock and cash reward choices to Coinbase One credit card.",
-      "source_url": "https://www.pymnts.com/cryptocurrency/2026/coinbase-intros-expanded-rewards-for-coinbase-one-card/"
+      "flag": "\ud83c\uddee\ud83c\uddf3",
+      "type": "fundraising",
+      "company": "Slice",
+      "description": "Secures $100 million for AI capabilities and cybersecurity infrastructure.",
+      "source_url": "https://www.finextra.com/newsarticle/48875/indias-slice-raises-100m"
     },
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "flag": "\ud83c\uddea\ud83c\uddea",
       "type": "product",
-      "company": "American Express",
-      "description": "Introduces personalized AI hotel discovery and dining recommendations across owned platforms.",
-      "source_url": "https://www.pymnts.com/credit-cards/2026/american-express-adds-ai-powered-travel-and-dining-discovery-tools/"
+      "company": "LHV",
+      "description": "Adds AI-prepared payments with final customer confirmation in existing banking channels.",
+      "source_url": "https://www.lhv.ee/en/news"
+    },
+    {
+      "flag": "\ud83c\uddf3\ud83c\uddf1",
+      "type": "product",
+      "company": "Mollie",
+      "description": "Unveils Chopper foundation model, claiming 27% higher card-fraud detection.",
+      "source_url": "https://www.finextra.com/newsarticle/48876/mollie-builds-ai-model-that-detects-27-more-payment-fraud"
     }
   ]
 }
