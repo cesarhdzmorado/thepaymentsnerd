@@ -1,78 +1,92 @@
 {
   "news": [
     {
-      "title": "Affirm\u2019s Conditional FDIC Approval Opens a Path Toward Its Own Bank",
-      "body": "Affirm received conditional FDIC deposit-insurance approval for its planned bank, clearing a regulatory hurdle without authorizing an operational launch. A bank could give Affirm access to deposit funding and change its reliance on originating-bank partners. The next milestones are satisfying the approval conditions, establishing capital and governance readiness, and defining deposit products\u2014not simply announcing an opening date.",
+      "title": "FDIC Finalizes Stablecoin Rules Covering One-to-One Reserves and Two-Day Redemption Windows",
+      "body": "The FDIC board approved a final rule implementing the GENIUS Act for payment stablecoins, with reported requirements for one-to-one reserves and redemption within two days. Those requirements make reserve liquidity and redemption processing central compliance tasks for covered issuers. Banks and stablecoin providers assessing issuance partnerships can use those requirements to test reserve arrangements and redemption workflows.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693"
+      }
+    },
+    {
+      "title": "FinCEN Revises Cannabis Reporting Guidance, Giving Banks a Narrower SAR Trigger",
+      "body": "FinCEN revised its cannabis-banking guidance to clarify that serving a cannabis business does not always warrant a suspicious activity report, alongside a limited enforcement policy. The change gives banks a basis to distinguish reportable activity rather than treating every cannabis relationship alike. Compliance teams can reassess reporting triggers against the guidance\u2019s eligibility limits; payment acceptance remains a separate decision for banks and networks.",
+      "source": {
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/banking-cannabis-doesnt-always-warrant-a-sar-fincen-says/877112/"
+      }
+    },
+    {
+      "title": "Plaid Targets 2027 IPO, Putting Financial Data Infrastructure Economics in Focus",
+      "body": "Plaid is targeting an IPO as soon as early 2027 at a valuation above $15 billion, according to Wall Street Journal reporting cited by PYMNTS. A listing would give investors a public-market test of a major account-connectivity provider. In a future registration statement, investors could examine revenue mix, margins, customer concentration and disclosures concerning financial-data-access exposure.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/bank-regulation/2026/fdic-clears-affirm-to-build-its-own-bank/"
+        "url": "https://www.pymnts.com/news/investment-tracker/ipo/2026/plaid-targets-ipo-as-soon-as-early-2027-at-15-billion-plus-valuation/"
       }
     },
     {
-      "title": "Digital Euro Political Agreement Advances Legislation, Not an ECB Issuance Decision",
-      "body": "EU states and Parliament reached a political agreement on the digital euro, outlining a path toward a possible 2029 launch. The agreement advances the legislative framework, but it does not constitute an ECB decision to issue the currency. Banks and payment providers can use the agreed text, once published, to assess acceptance requirements, intermediary economics, privacy provisions and holding limits.",
-      "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48883/eu-states-and-parliament-reach-digital-euro-agreement"
-      }
-    },
-    {
-      "title": "US Capital Rule Changes Put Bank Balance Sheet Economics in Focus",
-      "body": "US regulators finalized lower bank capital requirements through a joint-agency rule and a separate Federal Reserve systemic-risk surcharge rule. Lower requirements can give affected banks more balance-sheet flexibility, although they do not guarantee cheaper credit or larger commitments to fintech and merchant clients. Those clients should track bank-specific implementation and actual changes to credit terms; three Fed governors dissented over the cumulative reduction in buffers.",
+      "title": "Rocket Money Settles FTC Subscription Case, Keeping Fintech Conduct in Focus",
+      "body": "Rocket Money settled deceptive-subscription-practice charges brought by the FTC and five states. The case puts the subscription practices of a consumer-finance app under enforcement scrutiny, not just its financial functionality. Subscription fintechs have a concrete reason to review consent records, fee disclosures and cancellation journeys together rather than treating cancellation solely as a customer-support issue.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/bank-regulation/2026/us-regulators-cut-bank-capital-requirements/"
+        "url": "https://www.pymnts.com/legal/2026/rocket-money-settles-ftc-charges-of-deceptive-subscription-practices/"
       }
     },
     {
-      "title": "Google Makes YouTube Ads a Checkout Destination for Eligible US Purchases",
-      "body": "Google made Universal Commerce Protocol-powered purchases generally available in the US through eligible YouTube advertisements. Merchants gain another checkout surface within advertising, rather than relying solely on shoppers reaching their own storefronts. Adoption decisions now turn on eligibility, conversion and the work of reconciling orders and refunds across advertising and commerce systems; this is consumer-operated checkout, not evidence of autonomous agent purchasing.",
+      "title": "ING Plans Payment-Executing AI Assistant, Bringing Bank Authorization Into the Conversation",
+      "body": "An ING executive outlined plans to launch an AI assistant that executes customer payments in the Netherlands in the first quarter of 2027. That would extend conversational banking beyond answering questions into initiating money movement, although the rollout remains planned rather than live. The launch design matters more than the interface: permitted payment types, customer confirmation, delegated authority and error resolution determine how much responsibility customers can safely hand over.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/commerce/ecommerce/2026/google-brings-direct-checkout-to-youtube-ads-through-commerce-protocol/"
-      }
-    },
-    {
-      "title": "PayPal Extends Installment Distribution Into Apple Pay Online and In Stores",
-      "body": "PayPal brought installment options to US Apple Pay checkout for online and in-store purchases. The integration expands distribution beyond PayPal\u2019s own checkout surface, giving its credit products another route to shoppers. The commercial test is whether that access generates incremental originations rather than moving existing PayPal borrowing into a different wallet, with repeat usage and credit losses determining the value.",
-      "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48885/paypal-brings-bnpl-options-to-apple-pay"
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/"
       }
     }
   ],
-  "perspective": "Affirm\u2019s conditional approval and the digital euro agreement advance institutional permissions, while capital rules and checkout integrations change funding and distribution options.",
+  "perspective": "The FDIC formalizes stablecoin requirements while ING plans payment-executing AI, putting reserve controls, customer authorization and regulatory boundaries at the center of product development.",
   "curiosity": {
-    "text": "In 1976, the U.S. Federal Reserve began operating its Automated Clearing House service, helping banks exchange electronic payments in batches rather than process each instruction individually. That batch design still underpins many recurring payments, including payroll deposits and bill payments. Source: Federal Reserve Financial Services, \u201cFedACH Services\u201d \u2014 https://www.frbservices.org/financial-services/ach"
+    "text": "In 1997, the U.S. Treasury began using the Treasury Automated Auction Processing System to handle bids for government securities electronically, replacing a largely paper-based process. It\u2019s a reminder that fintech\u2019s early automation transformed not only consumer payments but also the back-office infrastructure of public finance. Source: U.S. Treasury, \u201cTreasuryDirect: Historical Perspective\u201d \u2014 https://www.treasurydirect.gov/about/historical-perspective/"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
-      "type": "M&A",
-      "company": "ClearBank",
-      "description": "Agrees to acquire Inmar Services to support US expansion; financial terms undisclosed.",
-      "source_url": "https://www.finextra.com/newsarticle/48882/clearbank-agrees-inmar-services-acquisition-for-us-push"
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "fundraising",
+      "company": "Rogo",
+      "description": "Raises $400 million at $3.75 billion valuation for financial-services AI operating system.",
+      "source_url": "https://www.finextra.com/newsarticle/48886/rogo-raises-400m-for-financial-services-ai-os"
     },
     {
-      "flag": "\ud83c\uddee\ud83c\uddf3",
-      "type": "fundraising",
-      "company": "Slice",
-      "description": "Secures $100 million for AI capabilities and cybersecurity infrastructure.",
-      "source_url": "https://www.finextra.com/newsarticle/48875/indias-slice-raises-100m"
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Mesh",
+      "description": "Acquires Aurex Capital to connect stablecoins with Brazil\u2019s Pix; terms undisclosed.",
+      "source_url": "https://www.finextra.com/newsarticle/48888/mesh-buys-aurex-to-connect-stablecoins-and-pix-in-brazil"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "PayPal",
+      "description": "Adds US buy-now-pay-later options to online and in-store Apple Pay checkout.",
+      "source_url": "https://www.finextra.com/newsarticle/48885/paypal-brings-bnpl-options-to-apple-pay"
+    },
+    {
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "type": "product",
+      "company": "TrueLayer",
+      "description": "Launches agent-oriented financial planning using customers\u2019 real bank transactions.",
+      "source_url": "https://www.finextra.com/pressarticle/111924/truelayer-brings-open-banking-to-ai-agents-in-the-uk"
     },
     {
       "flag": "\ud83c\uddea\ud83c\uddea",
       "type": "product",
       "company": "LHV",
-      "description": "Adds AI-prepared payments with final customer confirmation in existing banking channels.",
-      "source_url": "https://www.lhv.ee/en/news"
+      "description": "Adds payment and investment-order preparation through compatible customer AI assistants.",
+      "source_url": "https://www.finextra.com/pressarticle/111928/lhv-bank-launches-agentic-payments-and-investing"
     },
     {
-      "flag": "\ud83c\uddf3\ud83c\uddf1",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "Mollie",
-      "description": "Unveils Chopper foundation model, claiming 27% higher card-fraud detection.",
-      "source_url": "https://www.finextra.com/newsarticle/48876/mollie-builds-ai-model-that-detects-27-more-payment-fraud"
+      "company": "MoonPay",
+      "description": "Connects Ethena Pay balances with bank-transfer deposits and local bank-account withdrawals.",
+      "source_url": "https://www.finextra.com/pressarticle/111947/moonpay-connects-ethena-pays-usde-balances-to-banks"
     }
   ]
 }
