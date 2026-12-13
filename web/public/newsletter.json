@@ -1,92 +1,71 @@
 {
   "news": [
     {
-      "title": "FDIC Finalizes Stablecoin Rules Covering One-to-One Reserves and Two-Day Redemption Windows",
-      "body": "The FDIC board approved a final rule implementing the GENIUS Act for payment stablecoins, with reported requirements for one-to-one reserves and redemption within two days. Those requirements make reserve liquidity and redemption processing central compliance tasks for covered issuers. Banks and stablecoin providers assessing issuance partnerships can use those requirements to test reserve arrangements and redemption workflows.",
+      "title": "Digital Euro Agreement Pairs New Payment Framework With Cash Acceptance Mandate",
+      "body": "EU lawmakers backed a digital euro agreement that includes fee provisions and mandatory cash acceptance, with further approvals outstanding. Banks and merchants must distinguish the proposed acceptance and compensation framework from an operational digital euro: the reporting points to a pilot expected in 2027. The final legal text, wallet holding limits and acceptance exemptions will determine the scope of implementation work.",
       "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/cbdc/2026/eu-lawmakers-back-digital-euro-and-mandate-cash-acceptance/"
       }
     },
     {
-      "title": "FinCEN Revises Cannabis Reporting Guidance, Giving Banks a Narrower SAR Trigger",
-      "body": "FinCEN revised its cannabis-banking guidance to clarify that serving a cannabis business does not always warrant a suspicious activity report, alongside a limited enforcement policy. The change gives banks a basis to distinguish reportable activity rather than treating every cannabis relationship alike. Compliance teams can reassess reporting triggers against the guidance\u2019s eligibility limits; payment acceptance remains a separate decision for banks and networks.",
+      "title": "JPMorgan and Wells Fargo Detail Cyber Spending, Remediation and Encryption Priorities",
+      "body": "Executives at JPMorgan, Wells Fargo and other major banks outlined cybersecurity spending, vulnerability remediation and encryption migration priorities. Their disclosures put security maintenance alongside product development as a claim on bank technology resources, although the spending figures cover different categories and are not comparable cybersecurity budgets. Payment vendors serving these institutions should map their remediation and encryption roadmaps against each bank\u2019s requirements rather than assume one common migration timetable.",
       "source": {
         "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/banking-cannabis-doesnt-always-warrant-a-sar-fincen-says/877112/"
+        "url": "https://www.bankingdive.com/news/jpmorgan-wells-fargo-bofa-capital-one-cyber-defenses-spending-ai/877049/"
       }
     },
     {
-      "title": "Plaid Targets 2027 IPO, Putting Financial Data Infrastructure Economics in Focus",
-      "body": "Plaid is targeting an IPO as soon as early 2027 at a valuation above $15 billion, according to Wall Street Journal reporting cited by PYMNTS. A listing would give investors a public-market test of a major account-connectivity provider. In a future registration statement, investors could examine revenue mix, margins, customer concentration and disclosures concerning financial-data-access exposure.",
+      "title": "Meta\u2019s WhatsApp Cutoff Makes Distribution Continuity a Live Question for Instinct",
+      "body": "Meta announced a WhatsApp cutoff for Instinct, with geographic exceptions and replacement distribution channels outlined in the reporting. The decision makes access to the messaging platform a dependency that Instinct cannot control through its own product roadmap. For any payment-enabled customer journeys, migration planning must establish whether existing permissions carry over or customers must authorize them again.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/investment-tracker/ipo/2026/plaid-targets-ipo-as-soon-as-early-2027-at-15-billion-plus-valuation/"
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-boots-10-billion-instinct-from-whatsapp/"
       }
     },
     {
-      "title": "Rocket Money Settles FTC Subscription Case, Keeping Fintech Conduct in Focus",
-      "body": "Rocket Money settled deceptive-subscription-practice charges brought by the FTC and five states. The case puts the subscription practices of a consumer-finance app under enforcement scrutiny, not just its financial functionality. Subscription fintechs have a concrete reason to review consent records, fee disclosures and cancellation journeys together rather than treating cancellation solely as a customer-support issue.",
+      "title": "Rakuten Securities Sets Broad Breach Compensation Before Resolving Additional Loss Claims",
+      "body": "Rakuten Securities plans to pay $12 each to 2.7 million clients following a data breach, according to Bloomberg reporting relayed by PYMNTS. That implies roughly $32.4 million in initial compensation, separate from potential additional loss reimbursement. The remaining financial exposure depends on further claims, while payment execution and remediation will determine how the brokerage completes its response.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/rocket-money-settles-ftc-charges-of-deceptive-subscription-practices/"
+        "url": "https://www.pymnts.com/cybersecurity/2026/rakuten-securities-to-pay-12-each-to-2-7-million-clients-after-data-breach/"
       }
     },
     {
-      "title": "ING Plans Payment-Executing AI Assistant, Bringing Bank Authorization Into the Conversation",
-      "body": "An ING executive outlined plans to launch an AI assistant that executes customer payments in the Netherlands in the first quarter of 2027. That would extend conversational banking beyond answering questions into initiating money movement, although the rollout remains planned rather than live. The launch design matters more than the interface: permitted payment types, customer confirmation, delegated authority and error resolution determine how much responsibility customers can safely hand over.",
+      "title": "Rogo\u2019s $400 Million Raise Funds Investment Banking AI, Not Payment Execution",
+      "body": "Rogo raised $400 million to expand its AI operating system for investment banks, alongside company-reported adoption metrics. The financing supports investment-banking workflows rather than establishing a new payment-execution capability, an important distinction when assessing financial AI announcements. Banks evaluating the platform can test deployment depth, retention and revenue quality before treating fundraising as evidence of durable adoption.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/"
+        "url": "https://www.pymnts.com/news/investment-tracker/2026/rogo-raises-400-million-to-expand-ai-operating-system-for-investment-banks/"
       }
     }
   ],
-  "perspective": "The FDIC formalizes stablecoin requirements while ING plans payment-executing AI, putting reserve controls, customer authorization and regulatory boundaries at the center of product development.",
+  "perspective": "The digital euro agreement and major banks\u2019 cybersecurity priorities put acceptance rules, security controls and implementation requirements at the center of financial infrastructure planning.",
   "curiosity": {
-    "text": "In 1997, the U.S. Treasury began using the Treasury Automated Auction Processing System to handle bids for government securities electronically, replacing a largely paper-based process. It\u2019s a reminder that fintech\u2019s early automation transformed not only consumer payments but also the back-office infrastructure of public finance. Source: U.S. Treasury, \u201cTreasuryDirect: Historical Perspective\u201d \u2014 https://www.treasurydirect.gov/about/historical-perspective/"
+    "text": "In 1999, PayPal began as Confinity, a company developing software for PalmPilot handhelds to beam payments between devices using infrared; it later shifted to web-based payments after finding stronger demand there. The pivot shows how an early fintech product\u2019s original payment channel could be radically different from the one that made it famous. Source: PayPal, \u201cOur History\u201d \u2014 https://about.pypl.com/who-we-are/history/default.aspx"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "fundraising",
-      "company": "Rogo",
-      "description": "Raises $400 million at $3.75 billion valuation for financial-services AI operating system.",
-      "source_url": "https://www.finextra.com/newsarticle/48886/rogo-raises-400m-for-financial-services-ai-os"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Mesh",
-      "description": "Acquires Aurex Capital to connect stablecoins with Brazil\u2019s Pix; terms undisclosed.",
-      "source_url": "https://www.finextra.com/newsarticle/48888/mesh-buys-aurex-to-connect-stablecoins-and-pix-in-brazil"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "PayPal",
-      "description": "Adds US buy-now-pay-later options to online and in-store Apple Pay checkout.",
-      "source_url": "https://www.finextra.com/newsarticle/48885/paypal-brings-bnpl-options-to-apple-pay"
+      "company": "Google",
+      "description": "Makes UCP-powered checkout generally available through eligible US YouTube advertisements.",
+      "source_url": "https://www.pymnts.com/commerce/ecommerce/2026/google-brings-direct-checkout-to-youtube-ads-through-commerce-protocol/"
     },
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
+      "flag": "\ud83c\uddf3\ud83c\uddf1",
       "type": "product",
-      "company": "TrueLayer",
-      "description": "Launches agent-oriented financial planning using customers\u2019 real bank transactions.",
-      "source_url": "https://www.finextra.com/pressarticle/111924/truelayer-brings-open-banking-to-ai-agents-in-the-uk"
-    },
-    {
-      "flag": "\ud83c\uddea\ud83c\uddea",
-      "type": "product",
-      "company": "LHV",
-      "description": "Adds payment and investment-order preparation through compatible customer AI assistants.",
-      "source_url": "https://www.finextra.com/pressarticle/111928/lhv-bank-launches-agentic-payments-and-investing"
+      "company": "ING",
+      "description": "Plans Dutch AI assistant capable of executing customer payments in Q1 2027.",
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "MoonPay",
-      "description": "Connects Ethena Pay balances with bank-transfer deposits and local bank-account withdrawals.",
-      "source_url": "https://www.finextra.com/pressarticle/111947/moonpay-connects-ethena-pays-usde-balances-to-banks"
+      "company": "Bilt",
+      "description": "Adds Lufthansa points transfers and direct Hertz and SIXT rental-car bookings.",
+      "source_url": "https://www.pymnts.com/transportation/travel-payments/2026/bilt-adds-lufthansa-rental-car-bookings-to-travel-platform/"
     }
   ]
 }
