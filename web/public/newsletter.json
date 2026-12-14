@@ -1,71 +1,78 @@
 {
   "news": [
     {
-      "title": "Digital Euro Agreement Pairs New Payment Framework With Cash Acceptance Mandate",
-      "body": "EU lawmakers backed a digital euro agreement that includes fee provisions and mandatory cash acceptance, with further approvals outstanding. Banks and merchants must distinguish the proposed acceptance and compensation framework from an operational digital euro: the reporting points to a pilot expected in 2027. The final legal text, wallet holding limits and acceptance exemptions will determine the scope of implementation work.",
+      "title": "FDIC Stablecoin Rule Brings Reserve Deposits And Redemption Into Focus",
+      "body": "PYMNTS\u2019 follow-up coverage of the FDIC\u2019s final GENIUS Act rule details its treatment of reserve deposits, redemption and tokenized deposits. Beyond the rule\u2019s formal adoption, those distinctions matter for banks comparing stablecoin services with deposit-based payment products. Treasury teams evaluating either model must distinguish round-the-clock token transfers from access to redeemed bank funds.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cbdc/2026/eu-lawmakers-back-digital-euro-and-mandate-cash-acceptance/"
+        "url": "https://www.pymnts.com/legal/2026/fdic-stablecoin-rule-clarifies-the-scope-of-deposit-insurance/"
       }
     },
     {
-      "title": "JPMorgan and Wells Fargo Detail Cyber Spending, Remediation and Encryption Priorities",
-      "body": "Executives at JPMorgan, Wells Fargo and other major banks outlined cybersecurity spending, vulnerability remediation and encryption migration priorities. Their disclosures put security maintenance alongside product development as a claim on bank technology resources, although the spending figures cover different categories and are not comparable cybersecurity budgets. Payment vendors serving these institutions should map their remediation and encryption roadmaps against each bank\u2019s requirements rather than assume one common migration timetable.",
+      "title": "Banks Lobby Against Proposed Card Interest Cap As Legislative Discussions Continue",
+      "body": "Banks are lobbying against a proposed 10% credit-card interest cap as lawmakers discuss possible bipartisan legislation, according to PYMNTS\u2019 account of AP reporting. A binding ceiling would constrain interest pricing, making the proposal\u2019s duration and product coverage central to issuer economics. Card issuers and co-brand partners can model those scenarios now, while separating lobbying estimates from actual changes in underwriting or commercial terms.",
       "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/jpmorgan-wells-fargo-bofa-capital-one-cyber-defenses-spending-ai/877049/"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/credit-cards/2026/banks-lobby-to-prevent-10-percent-cap-on-credit-card-interest/"
       }
     },
     {
-      "title": "Meta\u2019s WhatsApp Cutoff Makes Distribution Continuity a Live Question for Instinct",
-      "body": "Meta announced a WhatsApp cutoff for Instinct, with geographic exceptions and replacement distribution channels outlined in the reporting. The decision makes access to the messaging platform a dependency that Instinct cannot control through its own product roadmap. For any payment-enabled customer journeys, migration planning must establish whether existing permissions carry over or customers must authorize them again.",
+      "title": "Visa Reports Higher Black Friday Fraud Attempts, Not Realized Losses",
+      "body": "Visa reported a 15% increase in Black Friday fraud attempts, according to PYMNTS\u2019 account of a New York Times holiday-fraud report. The figure measures attempts rather than realized losses, so it does not establish that merchants or issuers lost proportionately more money. Merchant fraud teams and acquirers can use their own approval rates, false positives and chargebacks to determine whether tighter screening would prevent losses or reject legitimate holiday spending.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-boots-10-billion-instinct-from-whatsapp/"
+        "url": "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/visa-reports-15-percent-jump-in-black-friday-fraud-attempts/"
       }
     },
     {
-      "title": "Rakuten Securities Sets Broad Breach Compensation Before Resolving Additional Loss Claims",
-      "body": "Rakuten Securities plans to pay $12 each to 2.7 million clients following a data breach, according to Bloomberg reporting relayed by PYMNTS. That implies roughly $32.4 million in initial compensation, separate from potential additional loss reimbursement. The remaining financial exposure depends on further claims, while payment execution and remediation will determine how the brokerage completes its response.",
+      "title": "Kbank And SBI Target Stablecoin Remittances, With Delivery Economics Still Decisive",
+      "body": "South Korea\u2019s Kbank has partnered with SBI Holdings on a stablecoin remittance system intended to reduce transfer times and fees, The Block reports. The partnership brings a bank and a major financial-services group into the same cross-border initiative, but the announcement does not establish a live service. The commercial test is the complete journey: licensed corridors, fiat entry and exit, redemption arrangements and the time until recipients can spend their money.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/2026/rakuten-securities-to-pay-12-each-to-2-7-million-clients-after-data-breach/"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/business/2026-12-14-kbank-partners-sbi-stablecoin-remittance-455087"
       }
     },
     {
-      "title": "Rogo\u2019s $400 Million Raise Funds Investment Banking AI, Not Payment Execution",
-      "body": "Rogo raised $400 million to expand its AI operating system for investment banks, alongside company-reported adoption metrics. The financing supports investment-banking workflows rather than establishing a new payment-execution capability, an important distinction when assessing financial AI announcements. Banks evaluating the platform can test deployment depth, retention and revenue quality before treating fundraising as evidence of durable adoption.",
+      "title": "Navi Seeks $323 Million IPO, Putting Funding And Credit Performance Under Scrutiny",
+      "body": "Indian fintech Navi filed draft IPO papers on December 10 seeking to raise $323 million, according to Reuters reporting relayed by PYMNTS. The proposed offering puts its funding plans and payments-to-financial-services business model before public-market investors, rather than delivering capital immediately. Regulatory review, the final offering size and disclosures on credit performance will determine how much expansion the fundraising can support.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/investment-tracker/2026/rogo-raises-400-million-to-expand-ai-operating-system-for-investment-banks/"
+        "url": "https://www.pymnts.com/news/investment-tracker/ipo/2026/indian-fintech-navi-aims-to-rise-323-million-with-ipo/"
       }
     }
   ],
-  "perspective": "The digital euro agreement and major banks\u2019 cybersecurity priorities put acceptance rules, security controls and implementation requirements at the center of financial infrastructure planning.",
+  "perspective": "The FDIC\u2019s stablecoin framework and proposed card-interest cap put payment funding economics alongside fresh evidence of fraud and cross-border investment.",
   "curiosity": {
-    "text": "In 1999, PayPal began as Confinity, a company developing software for PalmPilot handhelds to beam payments between devices using infrared; it later shifted to web-based payments after finding stronger demand there. The pivot shows how an early fintech product\u2019s original payment channel could be radically different from the one that made it famous. Source: PayPal, \u201cOur History\u201d \u2014 https://about.pypl.com/who-we-are/history/default.aspx"
+    "text": "In 1983, French banks introduced the Carte \u00e0 M\u00e9moire, an early smart card with a microprocessor that could store and update a payment balance without contacting a central computer for each transaction. That offline approach helped inspire later chip-card designs, showing how payment systems have long traded constant connectivity for local processing. Source: European Central Bank, \u201cElectronic Money\u201d \u2014 https://www.ecb.europa.eu/pub/pdf/other/emoneyen.pdf"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
       "company": "Google",
-      "description": "Makes UCP-powered checkout generally available through eligible US YouTube advertisements.",
+      "description": "Launches U.S. Google Pay checkout within eligible YouTube advertisements using Universal Commerce Protocol.",
       "source_url": "https://www.pymnts.com/commerce/ecommerce/2026/google-brings-direct-checkout-to-youtube-ads-through-commerce-protocol/"
     },
     {
       "flag": "\ud83c\uddf3\ud83c\uddf1",
       "type": "product",
       "company": "ING",
-      "description": "Plans Dutch AI assistant capable of executing customer payments in Q1 2027.",
+      "description": "Plans Netherlands AI assistant capable of executing customer payments, targeting Q1 2027.",
       "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
       "company": "Bilt",
-      "description": "Adds Lufthansa points transfers and direct Hertz and SIXT rental-car bookings.",
+      "description": "Adds Lufthansa points transfers and direct Hertz and SIXT rental bookings.",
       "source_url": "https://www.pymnts.com/transportation/travel-payments/2026/bilt-adds-lufthansa-rental-car-bookings-to-travel-platform/"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Instinct",
+      "description": "Releases Android app, early iOS access and U.S. RCS support before WhatsApp cutoff.",
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-boots-10-billion-instinct-from-whatsapp/"
     }
   ]
 }
