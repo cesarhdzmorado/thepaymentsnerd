@@ -33,6 +33,15 @@ describe("SEO helpers", () => {
     expect(issueDescription(newsletter)).toContain("multi-agency penalty");
   });
 
+  it("strips an internal verification note from issue metadata", () => {
+    const leaked = structuredClone(newsletter);
+    leaked.content.news[0].title = "Bank fine remains unverified";
+    leaked.content.news[0].body =
+      "Regulators imposed a multi-agency penalty. The article text was not supplied for verification.";
+    expect(issueTitle(leaked)).toBe("2026-10-14 | /thepaymentsnerd");
+    expect(issueDescription(leaked)).toBe("Regulators imposed a multi-agency penalty.");
+  });
+
   it("truncates descriptions and escapes feed content", () => {
     const longNewsletter = structuredClone(newsletter);
     longNewsletter.content.news[0].body = "x".repeat(200);

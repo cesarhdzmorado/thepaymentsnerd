@@ -1,5 +1,6 @@
 import { render } from "@react-email/render";
 import DailyNewsletter from "../emails/DailyNewsletter";
+import { stripInternalNotes } from "./internalNotes";
 import { ensureHttps } from "./publicationNames";
 import OpenAI from "openai";
 
@@ -85,8 +86,12 @@ export async function generateEmailSubject(news: NewsItem[]): Promise<string> {
     return "🤓 Today's Payment Intelligence";
   }
 
-  // Get the lead story
-  const leadStory = news[0];
+  // Get the lead story, without any internal verification note in the subject.
+  const leadStory = {
+    ...news[0],
+    title: stripInternalNotes(news[0].title),
+    body: stripInternalNotes(news[0].body),
+  };
 
   try {
     // Initialize OpenAI client
@@ -173,6 +178,20 @@ export async function generateDailyNewsletterEmail({
   referralCode,
   sponsor,
 }: DailyNewsletterParams): Promise<string> {
+  const cleanPerspective = perspective ? stripInternalNotes(perspective) : perspective;
+  const cleanNews = news.map((item) => ({
+    ...item,
+    title: stripInternalNotes(item.title),
+    body: stripInternalNotes(item.body),
+  }));
+  const cleanCuriosity = {
+    ...curiosity,
+    text: stripInternalNotes(curiosity.text),
+  };
+  const cleanWhatsHot = whatsHot
+    ?.map((item) => ({ ...item, description: stripInternalNotes(item.description) }))
+    .filter((item) => item.description.trim().length > 0);
+
   const formattedDate = new Date(`${publicationDate}T00:00:00`).toLocaleDateString("en-US", {
     weekday: "long",
     year: "numeric",
@@ -181,7 +200,7 @@ export async function generateDailyNewsletterEmail({
   });
 
   // Ensure sources have https
-  const processedNews = news.map((item, index) => {
+  const processedNews = cleanNews.map((item, index) => {
     // Debug logging
     if (typeof item.source !== 'object' || !item.source) {
       console.error(`Invalid source at news item ${index}:`, item.source);
@@ -201,16 +220,16 @@ export async function generateDailyNewsletterEmail({
     };
   });
 
-  const processedCuriosity = normalizeCuriosity(curiosity);
+  const processedCuriosity = normalizeCuriosity(cleanCuriosity);
 
   // Render React Email component to HTML string
   const html = await render(
     DailyNewsletter({
       formattedDate,
-      perspective,
+      perspective: cleanPerspective,
       news: processedNews,
       curiosity: processedCuriosity,
-      whatsHot,
+      whatsHot: cleanWhatsHot,
       unsubscribeUrl,
       referralCode,
       sponsor,

@@ -5,6 +5,7 @@ import { AnimateOnScroll } from "@/components/AnimateOnScroll";
 import { HeroAnimations } from "@/components/home/HeroAnimations";
 import { ShareButtons } from "@/components/ShareButtons";
 import { SubscribeForm } from "@/components/SubscribeForm";
+import { stripInternalNotes } from "@/lib/internalNotes";
 import { ensureHttps } from "@/lib/publicationNames";
 import { groupWhatsHotByRegion } from "@/lib/regions";
 
@@ -210,12 +211,12 @@ export function LeadStorySection({ heroStory }: { heroStory: NewsItem | null }) 
           <div>
             <p className="label-mono label-mono--accent mb-5">Story 01</p>
             <h2 className="text-[32px] sm:text-[44px] lg:text-[56px] font-extrabold leading-[1.02] tracking-[-0.025em] text-[var(--ink)]">
-              {heroStory.title}
+              {stripInternalNotes(heroStory.title)}
             </h2>
           </div>
           <div className="lg:pt-2">
             <div className="drop-cap text-[16px] leading-[1.7] text-[var(--ink-3)] dark:text-[var(--ink-3)]">
-              <p className="mb-4">{heroStory.body}</p>
+              <p className="mb-4">{stripInternalNotes(heroStory.body)}</p>
             </div>
             <div className="mt-5">
               <SourceLink name={heroStory.source.name} url={heroStory.source.url} />
@@ -261,10 +262,10 @@ export function QuickHitsSection({ quickHits }: { quickHits: NewsItem[] }) {
                   </div>
                 </div>
                 <h3 className="mb-3 max-w-[22ch] text-[22px] sm:text-[24px] font-bold leading-[1.15] tracking-[-0.015em] text-[var(--ink)]">
-                  {item.title}
+                  {stripInternalNotes(item.title)}
                 </h3>
                 <p className="mb-5 max-w-[46ch] text-[15px] leading-[1.6] text-[var(--ink-3)]">
-                  {item.body}
+                  {stripInternalNotes(item.body)}
                 </p>
                 <SourceLink name={item.source.name} url={item.source.url} />
               </article>
@@ -307,7 +308,7 @@ export function CuriositySection({ curiosity }: { curiosity: Curiosity }) {
             <span className="mr-2 inline-block align-[-0.15em] text-[1.2em] font-extrabold leading-[0] text-[var(--accent)]">
               &ldquo;
             </span>
-            {curiosity.text}
+            {stripInternalNotes(curiosity.text)}
           </blockquote>
 
           {curiosity.source ? (
@@ -337,9 +338,12 @@ export function CuriositySection({ curiosity }: { curiosity: Curiosity }) {
  * ———————————————————————————————————————————————————————————————— */
 
 export function WhatsHotSection({ whatsHot }: { whatsHot: WhatsHotItem[] }) {
-  if (whatsHot.length === 0) return null;
+  const visible = whatsHot
+    .map((item) => ({ ...item, description: stripInternalNotes(item.description) }))
+    .filter((item) => item.description.trim().length > 0);
+  if (visible.length === 0) return null;
 
-  const grouped = groupWhatsHotByRegion(whatsHot);
+  const grouped = groupWhatsHotByRegion(visible);
 
   return (
     <AnimateOnScroll>
