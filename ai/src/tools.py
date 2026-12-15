@@ -1177,12 +1177,142 @@ def consolidate_story_sources(stories: list, ranking: Optional[dict] = None) -> 
 
 
 def source_conflict_errors(decisions: list) -> List[str]:
-    """Convert unresolved same-tier source conflicts into release-blocking errors."""
+    """Describe unresolved same-tier source conflicts on clustered stories.
+
+    A conflict drops that story cluster. It blocks the release only when the
+    stories that remain fall below the minimum usable count.
+    """
     errors = []
     for decision in decisions or []:
         for conflict in decision.get("blocking_conflicts", []) or []:
             errors.append(f"{decision.get('title', 'Untitled')}: {conflict}")
     return errors
+
+
+class InsufficientStoryCandidates(RuntimeError):
+    """Raised when fewer than the minimum usable stories remain."""
+
+    def __init__(self, available: int, summary: Optional[dict] = None):
+        self.available = available
+        self.summary = dict(summary or {})
+        self.summary["usable_count"] = available
+        lines = [
+            "Release blocked: fewer than five fresh canonical story candidates "
+            f"remain after deterministic filtering ({available} available)"
+        ]
+        dropped = self.summary.get("dropped_stories") or []
+        if dropped:
+            lines.append("Dropped for unresolved same-tier source conflicts:")
+            lines.extend(
+                f"- {item.get('title', 'Untitled')}: {item.get('reason', '')}"
+                for item in dropped
+            )
+        super().__init__("\n".join(lines))
+
+
+def _source_decision_key(decision: dict) -> str:
+    selected = decision.get("selected") or {}
+    url = _normalize_url(selected.get("url", ""))
+    if url:
+        return f"url:{url}"
+    title = (decision.get("title") or "Untitled").strip().lower()
+    return f"title:{title}"
+
+
+def _story_decision_key(story: dict) -> str:
+    url = _normalize_url(_story_source_url(story))
+    if url:
+        return f"url:{url}"
+    title = (story.get("title") or "Untitled").strip().lower()
+    return f"title:{title}"
+
+
+def exclude_blocking_source_conflicts(
+    stories: list,
+    decisions: list,
+) -> Tuple[list, list]:
+    """Drop canonical stories whose same-tier sources materially conflict.
+
+    Returns ``(kept_stories, dropped)``. Each dropped record has ``title``,
+    ``reason``, and ``url``. Lower-tier disagreements stay in ``kept_stories``.
+    """
+    reasons_by_key = {}
+    for decision in decisions or []:
+        conflicts = [
+            conflict
+            for conflict in (decision.get("blocking_conflicts") or [])
+            if conflict
+        ]
+        if not conflicts:
+            continue
+        selected = decision.get("selected") or {}
+        reasons_by_key[_source_decision_key(decision)] = {
+            "title": decision.get("title") or "Untitled",
+            "reason": "; ".join(conflicts),
+            "url": selected.get("url", ""),
+        }
+
+    kept = []
+    dropped = []
+    for story in stories or []:
+        record = reasons_by_key.get(_story_decision_key(story))
+        if record is None:
+            kept.append(story)
+            continue
+        dropped.append({
+            "title": story.get("title") or record["title"],
+            "reason": record["reason"],
+            "url": _story_source_url(story) or record["url"],
+        })
+    return kept, dropped
+
+
+def apply_source_conflict_policy(
+    stories: list,
+    decisions: list,
+    minimum_stories: int = 5,
+) -> Tuple[list, dict]:
+    """Drop conflicting story clusters and keep a releasable candidate pool.
+
+    Returns ``(kept_stories, summary)``. ``summary["dropped_stories"]`` lists
+    each dropped title and the conflict reason. Raises
+    ``InsufficientStoryCandidates`` when fewer than ``minimum_stories`` remain.
+    That is the same floor the pipeline applies again after freshness and
+    deduplication filtering, so one unresolved conflict cannot publish an
+    edition that no longer has five usable stories.
+    """
+    kept, dropped = exclude_blocking_source_conflicts(stories, decisions)
+    summary = {
+        "dropped_stories": [
+            {"title": item["title"], "reason": item["reason"]}
+            for item in dropped
+        ],
+        "usable_count": len(kept),
+    }
+    if len(kept) < minimum_stories:
+        raise InsufficientStoryCandidates(len(kept), summary)
+    return kept, summary
+
+
+def format_run_summary(summary: Optional[dict], blocked: bool = False) -> str:
+    """Render dropped stories and the usable-candidate count for the run log."""
+    summary = summary or {}
+    dropped = list(summary.get("dropped_stories") or [])
+    lines = ["--- Run summary ---"]
+    if dropped:
+        noun = "story" if len(dropped) == 1 else "stories"
+        lines.append(
+            f"Dropped {len(dropped)} {noun} for unresolved same-tier source conflicts:"
+        )
+        for item in dropped:
+            lines.append(f"- {item.get('title', 'Untitled')}: {item.get('reason', '')}")
+    else:
+        lines.append("Dropped stories: none")
+    if summary.get("usable_count") is not None:
+        lines.append(f"Usable story candidates: {summary.get('usable_count')}")
+    if blocked:
+        lines.append("Release blocked: fewer than five usable story candidates remain")
+    return "\n".join(lines)
 
 
 def validate_canonical_sources(news_items: list, canonical_stories: list) -> List[str]:

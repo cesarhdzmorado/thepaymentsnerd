@@ -39,19 +39,41 @@ from .tools import (
     scrape_tool,
     rss_tool,
     SOURCE_FETCH_RULES,
+    apply_source_conflict_policy,
     consolidate_story_sources,
     deduplicate_stories,
     filter_against_history,
     filter_fresh_story_candidates,
+    format_run_summary,
     freshness_output_errors,
+    InsufficientStoryCandidates,
     rank_stories_for_selection,
     required_selection_errors,
     revision_output_errors,
-    source_conflict_errors,
     validate_canonical_sources,
     unverified_output_errors,
     _normalize_url,
 )
+
+
+def _write_run_summary_file(summary, blocked=False) -> str:
+    """Persist the run summary so the workflow summary can print dropped stories."""
+    text = format_run_summary(summary, blocked=blocked)
+    output_dir = Path("ai/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "run_summary.txt").write_text(text + "\n", encoding="utf-8")
+    return text
+
+
+def _publish_run_summary(summary, blocked=False):
+    """Print the run summary and attach it to the GitHub Actions run summary."""
+    text = _write_run_summary_file(summary, blocked=blocked)
+    print(f"\n{text}")
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not step_summary:
+        return
+    with open(step_summary, "a", encoding="utf-8") as handle:
+        handle.write(f"\n```\n{text}\n```\n")
 
 
 def normalize_text(text: str) -> str:
@@ -1148,6 +1170,7 @@ Revision rules:
     parsed_stories = None
     canonical_stories = []
     whats_hot_items = []
+    conflict_summary = {"dropped_stories": [], "usable_count": 0}
     try:
         parsed_text = parser_result.content.strip().replace("```json", "").replace("```", "").strip()
         parsed_data = json.loads(parsed_text)
@@ -1171,14 +1194,22 @@ Revision rules:
                 parsed_stories,
                 ranking=config.get('source_ranking'),
             )
-            parsed_stories = rank_stories_for_selection(parsed_stories)
-            conflict_errors = source_conflict_errors(source_decisions)
-            if conflict_errors:
-                raise RuntimeError(
-                    "Release blocked by unresolved same-tier source conflicts:\n- "
-                    + "\n- ".join(conflict_errors)
+            try:
+                parsed_stories, conflict_summary = apply_source_conflict_policy(
+                    parsed_stories,
+                    source_decisions,
                 )
+            except InsufficientStoryCandidates as exc:
+                _publish_run_summary(exc.summary, blocked=True)
+                raise
+            for dropped in conflict_summary["dropped_stories"]:
+                print(f"⚠️ Dropped conflicting story: {dropped['title']}")
+                print(f"   Reason: {dropped['reason']}")
+            _write_run_summary_file(conflict_summary)
+            parsed_stories = rank_stories_for_selection(parsed_stories)
             for decision in source_decisions:
+                if decision.get("blocking_conflicts"):
+                    continue
                 selected = decision['selected']
                 print(
                     f"✅ Canonical source for '{decision['title'][:55]}': "
@@ -1215,7 +1246,9 @@ Revision rules:
         print(f"🟠 Excluded stale candidate before Writer: {title[:70]}")
         for error in rejected["errors"]:
             print(f"   {error}")
+    conflict_summary["usable_count"] = len(parsed_stories)
     if len(parsed_stories) < 5:
+        _publish_run_summary(conflict_summary, blocked=True)
         raise RuntimeError(
             "Release blocked: fewer than five fresh canonical story candidates "
             f"remain after deterministic filtering ({len(parsed_stories)} available)"
@@ -1246,6 +1279,8 @@ Revision rules:
                 print(f"     Reason: {item['reason']}")
 
         if len(filtered_stories) < 5:
+            conflict_summary["usable_count"] = len(filtered_stories)
+            _publish_run_summary(conflict_summary, blocked=True)
             raise RuntimeError(
                 "Release blocked: fewer than five fresh, non-duplicate story "
                 f"candidates remain ({len(filtered_stories)} available)"
@@ -1551,6 +1586,9 @@ Revision rules:
             f"THEME_EVIDENCE captured={len(evidence_records)} "
             f"persisted={persisted} artifact={evidence_path}"
         )
+
+        conflict_summary["usable_count"] = len(writer_candidates)
+        _publish_run_summary(conflict_summary, blocked=False)
 
         print(f"\n--- Newsletter successfully saved to {output_path} ---")
         print("Final JSON output:")
