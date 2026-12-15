@@ -53,16 +53,22 @@ async function getLocalNewsletter(): Promise<Newsletter | null> {
 }
 
 async function getSubscriberCount(): Promise<number> {
-  const { count, error } = await supabaseAdmin
-    .from("subscribers")
-    .select("*", { count: "exact", head: true });
+  try {
+    const { count, error } = await supabaseAdmin
+      .from("subscribers")
+      .select("*", { count: "exact", head: true });
 
-  if (error) {
-    console.error("Error fetching subscriber count:", error.message);
+    if (error) {
+      console.error("Error fetching subscriber count:", error.message);
+      return 0;
+    }
+
+    return count || 0;
+  } catch (error) {
+    // Previews have no service key; show the page without the count.
+    console.error("Subscriber count unavailable:", error);
     return 0;
   }
-
-  return count || 0;
 }
 
 export default async function HomePage({
