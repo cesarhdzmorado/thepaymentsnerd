@@ -8,15 +8,6 @@ import { Button, Card, buttonClasses } from "@/components/ui";
 function ConfirmShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-screen px-4 py-8 sm:py-12">
-      <div
-        className="pointer-events-none fixed inset-0 -z-20 bg-grid-pattern opacity-35 dark:opacity-20"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none fixed inset-0 -z-30 glow-bg"
-        aria-hidden="true"
-      />
-
       <div className="mx-auto flex min-h-[70vh] w-full max-w-xl items-center justify-center">
         {children}
       </div>
