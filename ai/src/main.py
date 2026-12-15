@@ -38,6 +38,7 @@ from .tools import (
     search_tool,
     scrape_tool,
     rss_tool,
+    SOURCE_FETCH_RULES,
     consolidate_story_sources,
     deduplicate_stories,
     filter_against_history,
@@ -403,6 +404,14 @@ def format_recent_curiosities(curiosities: list, limit: int = 60):
 
     return "\n".join(lines)
 
+def format_news_source_line(source: dict) -> str:
+    """Render one configured feed, including a continue-on-failure note."""
+    line = f"- {source['url']} ({source.get('topic', '')})"
+    if str(source.get("on_failure", "")).lower() == "continue":
+        line += " [if this feed is blocked or returns 404, continue without it]"
+    return line
+
+
 def format_trends_for_prompt(trends):
     """
     Formats the trends from config.yml into a readable string for agent prompts.
@@ -511,7 +520,7 @@ def main():
     recent_curiosities_context = format_recent_curiosities(curiosity_history)
 
     # Create a string of news sources for the prompt
-    news_sources_str = "\n".join([f"- {s['url']} ({s['topic']})" for s in config['newsletters']])
+    news_sources_str = "\n".join(format_news_source_line(s) for s in config['newsletters'])
 
     # Load and format current industry trends
     current_trends = config.get('current_trends', [])
@@ -570,7 +579,7 @@ RESEARCH FRAMEWORK:
 
 1. **Source Gathering** (Breadth):
    - Use rss_tool for all RSS feeds, prioritizing content from last 24-48 hours
-   - If a feed fails, note it and continue with other sources
+{SOURCE_FETCH_RULES}
    - Aim to gather 20-30 candidate stories across all sources
 
 2. **Story Evaluation** (Signal Scoring):
@@ -685,6 +694,7 @@ RESEARCH FRAMEWORK:
    Source: [canonical publication name] - [URL]
    Event date: [YYYY-MM-DD]
    Source published: [YYYY-MM-DD]
+   When the article page returned HTTP 403 and the only evidence is the RSS headline and summary, Event date is the RSS published date unless the summary states a different event date. Always emit a real YYYY-MM-DD. Never write "Unconfirmed" only because the HTML page was blocked.
    Source candidates:
    - [Publication name] | [URL] | [YYYY-MM-DD] | [article headline] | [one-sentence factual summary]
    - [Alternative publication] | [URL] | [YYYY-MM-DD] | [article headline] | [one-sentence factual summary]
@@ -777,6 +787,10 @@ SELECTION RULES
    caveats such as "article text was not supplied", "unverified", or "unconfirmed".
    A publication homepage, press index, or generic news landing page is not a
    valid source; require the specific article, filing, or release URL.
+   When the article page returned HTTP 403 and the research packet supplies the
+   RSS headline and summary, those feed fields are the verified source content.
+   Do not reject the story only because the full HTML page was blocked.
+
 WRITING RULES (PER STORY)
 - Title: 10-14 words, insight-first, specific.
 - Body: 3-4 sentences in active voice:
@@ -914,7 +928,7 @@ For each STORY, extract:
 - "body": Combine WHAT HAPPENED + WHO'S AFFECTED + COMPETITIVE DYNAMICS into a coherent summary (2-3 sentences)
 - "source_name": The publication name from "Source: [Name] - [URL]"
 - "source_url": The URL from "Source: [Name] - [URL]"
-- "event_date": The normalized YYYY-MM-DD date from "Event date"
+- "event_date": The normalized YYYY-MM-DD date from "Event date". If Event date is missing or unconfirmed and an "Event date evidence:" line gives a YYYY-MM-DD date, use that date. If the summary states a different event date, use the summary's date.
 - "source_published_at": The normalized YYYY-MM-DD date from "Source published"
 - "source_candidates": Every publication, URL, publication date, article headline, and factual summary
   from "Source candidates"; include the canonical source too. Preserve the order

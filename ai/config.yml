@@ -14,6 +14,13 @@ newsletters:
   # Banking & Regulatory
   - url: "https://www.bankingdive.com/feeds/news/"
     topic: "Digital Banking Strategy & Innovation"
+  # Official OCC news. Guessed /news-issuances index URLs 404.
+  - url: "https://www.occ.gov/rss/occ_news.xml"
+    topic: "OCC News Releases & Banking Supervision"
+  # FTC blocks some datacenter IPs with 403/404. A blocked fetch is skipped.
+  - url: "https://www.ftc.gov/feeds/press-release.xml"
+    topic: "FTC Press Releases"
+    on_failure: continue
 
   # Fintech & Innovation
   - url: "https://techcrunch.com/tag/fintech/feed/"
