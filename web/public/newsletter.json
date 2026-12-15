@@ -1,78 +1,85 @@
 {
   "news": [
     {
-      "title": "FDIC Stablecoin Rule Brings Reserve Deposits And Redemption Into Focus",
-      "body": "PYMNTS\u2019 follow-up coverage of the FDIC\u2019s final GENIUS Act rule details its treatment of reserve deposits, redemption and tokenized deposits. Beyond the rule\u2019s formal adoption, those distinctions matter for banks comparing stablecoin services with deposit-based payment products. Treasury teams evaluating either model must distinguish round-the-clock token transfers from access to redeemed bank funds.",
+      "title": "Rocket Money\u2019s $27.5 Million Settlement Puts Subscription Consent and Cancellation Under Scrutiny",
+      "body": "Rocket Money agreed to pay $27.5 million to settle unwanted-subscription allegations brought by the FTC and authorities representing five states. The case makes subscription consent and cancellation flows a concrete remediation issue for consumer fintechs, not just a checkout-design choice. Fintech compliance teams can use it to review consent records, cancellation journeys and savings claims; Rocket Money says it has already made changes and describes the issues as legacy Truebill matters.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/fdic-stablecoin-rule-clarifies-the-scope-of-deposit-insurance/"
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/rocket-money-pay-27-million-unwanted-subscription-allegations-ftc/877204/"
       }
     },
     {
-      "title": "Banks Lobby Against Proposed Card Interest Cap As Legislative Discussions Continue",
-      "body": "Banks are lobbying against a proposed 10% credit-card interest cap as lawmakers discuss possible bipartisan legislation, according to PYMNTS\u2019 account of AP reporting. A binding ceiling would constrain interest pricing, making the proposal\u2019s duration and product coverage central to issuer economics. Card issuers and co-brand partners can model those scenarios now, while separating lobbying estimates from actual changes in underwriting or commercial terms.",
-      "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/credit-cards/2026/banks-lobby-to-prevent-10-percent-cap-on-credit-card-interest/"
-      }
-    },
-    {
-      "title": "Visa Reports Higher Black Friday Fraud Attempts, Not Realized Losses",
-      "body": "Visa reported a 15% increase in Black Friday fraud attempts, according to PYMNTS\u2019 account of a New York Times holiday-fraud report. The figure measures attempts rather than realized losses, so it does not establish that merchants or issuers lost proportionately more money. Merchant fraud teams and acquirers can use their own approval rates, false positives and chargebacks to determine whether tighter screening would prevent losses or reject legitimate holiday spending.",
-      "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/fraud-prevention/2026/visa-reports-15-percent-jump-in-black-friday-fraud-attempts/"
-      }
-    },
-    {
-      "title": "Kbank And SBI Target Stablecoin Remittances, With Delivery Economics Still Decisive",
-      "body": "South Korea\u2019s Kbank has partnered with SBI Holdings on a stablecoin remittance system intended to reduce transfer times and fees, The Block reports. The partnership brings a bank and a major financial-services group into the same cross-border initiative, but the announcement does not establish a live service. The commercial test is the complete journey: licensed corridors, fiat entry and exit, redemption arrangements and the time until recipients can spend their money.",
+      "title": "OCC Seeks Stablecoin Applications as Issuers Approach Federal Licensing Under GENIUS",
+      "body": "The OCC is encouraging applications for federal stablecoin licensing in the coming weeks, according to The Block. Unlike the FDIC framework covered earlier this week, this development concerns issuers moving toward the federal application process. Prospective applicants\u2019 next checkpoint is the official package covering eligibility, transition arrangements, reserve requirements and supervisory expectations\u2014not an assumption that filing grants permission to launch.",
       "source": {
         "name": "The Block",
-        "url": "https://www.theblock.co/news/business/2026-12-14-kbank-partners-sbi-stablecoin-remittance-455087"
+        "url": "https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
       }
     },
     {
-      "title": "Navi Seeks $323 Million IPO, Putting Funding And Credit Performance Under Scrutiny",
-      "body": "Indian fintech Navi filed draft IPO papers on December 10 seeking to raise $323 million, according to Reuters reporting relayed by PYMNTS. The proposed offering puts its funding plans and payments-to-financial-services business model before public-market investors, rather than delivering capital immediately. Regulatory review, the final offering size and disclosures on credit performance will determine how much expansion the fundraising can support.",
+      "title": "Court Keeps Western Union\u2013Intermex Merger Agreement in Force During Legal Dispute",
+      "body": "Intermex says the Delaware Court of Chancery granted a temporary restraining order requiring Western Union to treat their merger agreement as remaining in effect. The order preserves the agreement for now; it does not resolve the litigation or establish that the transaction will close. Both remittance companies\u2019 integration and commercial planning remain contingent on subsequent hearings, termination arguments and updated closing disclosures.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/investment-tracker/ipo/2026/indian-fintech-navi-aims-to-rise-323-million-with-ipo/"
+        "name": "Finextra / Intermex",
+        "url": "https://www.finextra.com/pressarticle/111960/intermex-granted-temporary-restraining-order-in-western-union-merger-transaction-suit"
+      }
+    },
+    {
+      "title": "Tether\u2019s 2026 Wallet Freezes Put Stablecoin Access Controls Into Treasury Planning",
+      "body": "Tether froze more than 3,800 wallets during 2026, bringing its cumulative frozen USDT total to $7.2 billion, The Block reports. That makes issuer-controlled access to funds a practical treasury consideration for PSPs and businesses using USDT, alongside settlement speed and cost. Treasury and compliance teams should establish how their providers handle blocked transfers and balances, while distinguishing frozen funds from assets authorities have seized or returned.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-14-tether-froze-3800-wallets-2026-7-2-billion-usdt-455309"
+      }
+    },
+    {
+      "title": "Amazon and Santander Bring Bank-Provided Installment Credit to Irish Checkout Customers",
+      "body": "Amazon and Santander launched installment payment options in Ireland through Santander\u2019s Openbank Pay platform. The launch gives Santander checkout distribution through Amazon, although availability alone does not establish customer adoption or financed purchase volume. The commercial test now rests on eligibility, financing duration, uptake and repayment performance\u2014not simply the presence of another payment button.",
+      "source": {
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48895/amazon-and-santander-launch-bnpl-options-in-ireland"
       }
     }
   ],
-  "perspective": "The FDIC\u2019s stablecoin framework and proposed card-interest cap put payment funding economics alongside fresh evidence of fraud and cross-border investment.",
+  "perspective": "Rocket Money\u2019s settlement and the OCC\u2019s stablecoin licensing push put customer consent, market access and control over funds at the center of payments.",
   "curiosity": {
-    "text": "In 1983, French banks introduced the Carte \u00e0 M\u00e9moire, an early smart card with a microprocessor that could store and update a payment balance without contacting a central computer for each transaction. That offline approach helped inspire later chip-card designs, showing how payment systems have long traded constant connectivity for local processing. Source: European Central Bank, \u201cElectronic Money\u201d \u2014 https://www.ecb.europa.eu/pub/pdf/other/emoneyen.pdf"
+    "text": "In 2002, South Korea launched its national mobile-payment service, KTF\u2019s K-merce, letting customers use mobile phones to pay at stores with contactless readers before smartphones existed. The service relied on a chip embedded in the handset, an early example of phones acting as payment credentials rather than merely displaying payment details. Source: Bank for International Settlements, \u201cSurvey of Developments in Electronic Money and Internet and Mobile Payments\u201d \u2014 https://www.bis.org/cpmi/publ/d62.pdf"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Google",
-      "description": "Launches U.S. Google Pay checkout within eligible YouTube advertisements using Universal Commerce Protocol.",
-      "source_url": "https://www.pymnts.com/commerce/ecommerce/2026/google-brings-direct-checkout-to-youtube-ads-through-commerce-protocol/"
+      "flag": "\ud83c\uddec\ud83c\udde7",
+      "type": "fundraising",
+      "company": "Monzo",
+      "description": "Raises $500 million at a reported $9.4 billion valuation.",
+      "source_url": "https://sifted.eu/articles/monzo-funding-round-500/"
     },
     {
-      "flag": "\ud83c\uddf3\ud83c\uddf1",
-      "type": "product",
-      "company": "ING",
-      "description": "Plans Netherlands AI assistant capable of executing customer payments, targeting Q1 2027.",
-      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Bilt",
-      "description": "Adds Lufthansa points transfers and direct Hertz and SIXT rental bookings.",
-      "source_url": "https://www.pymnts.com/transportation/travel-payments/2026/bilt-adds-lufthansa-rental-car-bookings-to-travel-platform/"
+      "flag": "\ud83c\udde8\ud83c\udde6",
+      "type": "M&A",
+      "company": "Identos",
+      "description": "Acquires Interac\u2019s 2Keys digital-identity business for undisclosed terms.",
+      "source_url": "https://www.finextra.com/newsarticle/48894/interac-sells-2keys-business-to-identos"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Equifax",
+      "description": "Completes $750 million enterprise-value acquisition of Mexico\u2019s C\u00edrculo de Cr\u00e9dito.",
+      "source_url": "https://www.finextra.com/pressarticle/111958/equifax-closes-750m-acquisition-o-mexican-credit-bureau"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "Instinct",
-      "description": "Releases Android app, early iOS access and U.S. RCS support before WhatsApp cutoff.",
-      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/meta-boots-10-billion-instinct-from-whatsapp/"
+      "company": "Kraken",
+      "description": "Launches Onchain Borrow, offering bitcoin-backed USDC loans.",
+      "source_url": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241"
+    },
+    {
+      "flag": "\ud83c\uddf0\ud83c\uddf7",
+      "type": "product",
+      "company": "Kbank",
+      "description": "Partners with SBI Holdings on a planned stablecoin remittance system.",
+      "source_url": "https://www.theblock.co/news/business/2026-12-14-kbank-partners-sbi-stablecoin-remittance-455087"
     }
   ]
 }
