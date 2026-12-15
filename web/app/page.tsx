@@ -141,13 +141,8 @@ export default async function HomePage({
   }
 
   const subscriberCount = useLocalData ? 0 : await getSubscriberCount();
-  // Same source as the archive: one row per issue in `newsletters`.
-  // Local preview and a failed read omit the figure rather than show a guess.
-  const issuesShipped = useLocalData
-    ? null
-    : await getPublishedIssueCount(() =>
-        supabase.from("newsletters").select("publication_date", { count: "exact", head: true }),
-      );
+  // Same helper as the archive. Local preview and a failed read omit the figure.
+  const issuesShipped = useLocalData ? null : await getPublishedIssueCount(supabase);
   const issuesShippedStat =
     issuesShipped == null ? null : (
       <StatBlock value={String(issuesShipped)} label="Issues shipped" />
