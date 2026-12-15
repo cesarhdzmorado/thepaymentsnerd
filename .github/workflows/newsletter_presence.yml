@@ -1,0 +1,54 @@
+name: Newsletter presence check
+
+on:
+  # 09:15 Europe/London. GitHub cron is UTC, and London is GMT (+00:00) or
+  # BST (+01:00), so both slots are scheduled and the script runs only the one
+  # that is 09:15 locally. A delayed run still belongs to the cron that fired.
+  schedule:
+    - cron: "15 8 * * *"
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check only. Do not open an issue or send email."
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: newsletter-presence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Confirm today's issue is published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event_name == 'schedule' && github.event.schedule || '' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/pipeline_alerts.py presence-check
