@@ -1,5 +1,6 @@
 import { render } from "@react-email/render";
 import DailyNewsletter from "../emails/DailyNewsletter";
+import { DailyNewsletterConsole } from "../emails/DailyNewsletterConsole";
 import { stripInternalNotes } from "./internalNotes";
 import { ensureHttps } from "./publicationNames";
 import OpenAI from "openai";
@@ -75,6 +76,7 @@ interface DailyNewsletterParams {
   unsubscribeUrl: string;
   referralCode: string;
   sponsor?: Sponsor;
+  layout?: "classic" | "console";  // Overrides DAILY_EMAIL_LAYOUT (used by previews/tests)
 }
 
 /**
@@ -177,6 +179,7 @@ export async function generateDailyNewsletterEmail({
   unsubscribeUrl,
   referralCode,
   sponsor,
+  layout,
 }: DailyNewsletterParams): Promise<string> {
   const cleanPerspective = perspective ? stripInternalNotes(perspective) : perspective;
   const cleanNews = news.map((item) => ({
@@ -223,8 +226,12 @@ export async function generateDailyNewsletterEmail({
   const processedCuriosity = normalizeCuriosity(cleanCuriosity);
 
   // Render React Email component to HTML string
+  // DAILY_EMAIL_LAYOUT=console switches to the Console brand layout; anything
+  // else (or unset) keeps the classic layout. Callers may also force one.
+  const useConsole = (layout ?? process.env.DAILY_EMAIL_LAYOUT) === "console";
+  const Template = useConsole ? DailyNewsletterConsole : DailyNewsletter;
   const html = await render(
-    DailyNewsletter({
+    Template({
       formattedDate,
       perspective: cleanPerspective,
       news: processedNews,
