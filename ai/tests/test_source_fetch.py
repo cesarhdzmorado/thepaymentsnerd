@@ -193,6 +193,7 @@ class SourceFetchTests(unittest.TestCase):
         self.assertEqual(get.call_count, 1)
         sleep.assert_not_called()
         self.assertIn("Using the RSS headline and summary as evidence.", output)
+        self.assertIn("do not mention this fallback", output)
         self.assertIn("Monzo hits $9.4bn valuation on $500m raise", output)
         self.assertIn("raised $500 million", output)
         self.assertIn("Event date evidence: 2026-12-14", output)
@@ -279,6 +280,8 @@ class SourceFetchTests(unittest.TestCase):
         self.assertIn("FTC", SOURCE_FETCH_RULES)
         self.assertIn("intermexonline.com", SOURCE_FETCH_RULES)
         self.assertIn("Unconfirmed", SOURCE_FETCH_RULES)
+        self.assertIn("feed-only verification", SOURCE_FETCH_RULES)
+        self.assertIn("must not appear in published copy", SOURCE_FETCH_RULES)
 
     def test_serper_is_used_when_configured(self):
         response = _http_response(200)

@@ -18,9 +18,17 @@ import type {
 import { NewsletterNavigation } from "@/components/NewsletterNavigation";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SubscribeForm } from "@/components/SubscribeForm";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { getPublishedIssueCount } from "@/lib/issueCount";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { supabase } from "@/lib/supabaseClient";
+
+function presentNewsletter(newsletter: Newsletter): Newsletter {
+  return {
+    ...newsletter,
+    content: sanitizeNewsletterContent(newsletter.content),
+  };
+}
 
 async function getLocalNewsletter(): Promise<Newsletter | null> {
   try {
@@ -29,10 +37,10 @@ async function getLocalNewsletter(): Promise<Newsletter | null> {
     const content = JSON.parse(fileContent) as NewsletterContent;
     const today = new Date().toISOString().split("T")[0];
 
-    return {
+    return presentNewsletter({
       publication_date: today,
       content,
-    };
+    });
   } catch (error) {
     console.error("Error loading local newsletter:", error);
     return null;
@@ -52,7 +60,7 @@ export const getLatestNewsletter = cache(async (): Promise<Newsletter | null> =>
     return null;
   }
 
-  return data as Newsletter;
+  return presentNewsletter(data as Newsletter);
 });
 
 export const getNewsletterByDate = cache(async (date: string): Promise<Newsletter | null> => {
@@ -67,7 +75,7 @@ export const getNewsletterByDate = cache(async (date: string): Promise<Newslette
     return null;
   }
 
-  return data as Newsletter;
+  return presentNewsletter(data as Newsletter);
 });
 
 async function getAdjacentDates(

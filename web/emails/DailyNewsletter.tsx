@@ -11,6 +11,7 @@ import {
   Heading,
   Hr,
 } from "@react-email/components";
+import { stripInternalNotes } from "../lib/internalNotes";
 import { groupWhatsHotByRegion, type WhatsHotItem } from "../lib/regions";
 import { emailDarkModeCss } from "./darkMode";
 
@@ -57,8 +58,21 @@ export function DailyNewsletter({
   referralCode,
   sponsor,
 }: DailyNewsletterProps) {
-  const heroStory = news[0];
-  const quickHits = news.slice(1);
+  const cleanNews = news.map((item) => ({
+    ...item,
+    title: stripInternalNotes(item.title),
+    body: stripInternalNotes(item.body),
+  }));
+  const cleanPerspective = perspective ? stripInternalNotes(perspective) : perspective;
+  const cleanCuriosity = {
+    ...curiosity,
+    text: stripInternalNotes(curiosity.text),
+  };
+  const cleanWhatsHot = (whatsHot ?? [])
+    .map((item) => ({ ...item, description: stripInternalNotes(item.description) }))
+    .filter((item) => item.description.trim().length > 0);
+  const heroStory = cleanNews[0];
+  const quickHits = cleanNews.slice(1);
 
   return (
     <Html lang="en">
@@ -107,11 +121,11 @@ export function DailyNewsletter({
           )}
 
           {/* What Matters Today */}
-          {perspective && (
+          {cleanPerspective && (
             <>
               <Section style={section}>
                 <Text style={sectionLabel} className="text-muted">WHAT MATTERS TODAY</Text>
-                <Text style={perspectiveText} className="text-body-strong">{perspective}</Text>
+                <Text style={perspectiveText} className="text-body-strong">{cleanPerspective}</Text>
               </Section>
               <Hr style={divider} className="email-divider" />
             </>
@@ -158,24 +172,24 @@ export function DailyNewsletter({
           <Hr style={divider} className="email-divider" />
           <Section style={section}>
             <Text style={sectionLabel} className="text-muted">💡 DID YOU KNOW?</Text>
-            <Text style={curiosityText} className="text-body-strong">{curiosity.text}</Text>
-            {curiosity.source && (
+            <Text style={curiosityText} className="text-body-strong">{cleanCuriosity.text}</Text>
+            {cleanCuriosity.source && (
               <Text style={sourceText}>
-                <Link href={curiosity.source.url} style={sourceLink} className="link-primary">
-                  → {curiosity.source.name}
+                <Link href={cleanCuriosity.source.url} style={sourceLink} className="link-primary">
+                  → {cleanCuriosity.source.name}
                 </Link>
               </Text>
             )}
           </Section>
 
           {/* What's Hot */}
-          {whatsHot && whatsHot.length > 0 && (
+          {cleanWhatsHot.length > 0 && (
             <>
               <Hr style={divider} className="email-divider" />
               <Section style={section}>
                 <Text style={sectionLabel} className="text-muted">🔥 WHAT'S HOT</Text>
                 <Text style={whatsHotSubtitle} className="text-muted">Funding, M&A & Product Launches</Text>
-                {groupWhatsHotByRegion(whatsHot).map((group) => (
+                {groupWhatsHotByRegion(cleanWhatsHot).map((group) => (
                   <React.Fragment key={group.region}>
                     <Text style={regionHeader} className="text-body">
                       {group.info.emoji} {group.info.name}

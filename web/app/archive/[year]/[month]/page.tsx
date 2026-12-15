@@ -6,6 +6,7 @@ import { ArchiveIssueList } from "@/components/ArchiveIssueList";
 import { StructuredData } from "@/components/StructuredData";
 import type { NewsletterContent } from "@/components/home/HomeSections";
 import { isArchiveMonth, monthBounds } from "@/lib/archive";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { supabase } from "@/lib/supabaseClient";
 import { collectionPageJsonLd } from "@/lib/structuredData";
 
@@ -38,7 +39,10 @@ export default async function ArchiveMonthPage({ params }: MonthPageProps) {
   const { start, end } = monthBounds(year, month);
   const { data, error } = await supabase.from("newsletters").select("publication_date, content").gte("publication_date", start).lt("publication_date", end).order("publication_date", { ascending: false });
   if (error) throw new Error(`Unable to fetch monthly archive: ${error.message}`);
-  const entries = (data ?? []) as { publication_date: string; content: NewsletterContent }[];
+  const entries = ((data ?? []) as { publication_date: string; content: NewsletterContent }[]).map((entry) => ({
+    ...entry,
+    content: sanitizeNewsletterContent(entry.content),
+  }));
   if (entries.length === 0) notFound();
   const label = monthLabel(year, month);
   return (
