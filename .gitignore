@@ -18,6 +18,9 @@ __pycache__/
 # environment variables
 .env
 .env.local
+
+# local backups from ai/scripts/cleanup_verification_notes.py
+verification-notes-backup-*.json
 web/email-preview.html
 .gstack/
 ai/evals/editorial_selection/results/

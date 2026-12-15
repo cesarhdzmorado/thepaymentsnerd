@@ -10,6 +10,7 @@ import {
   Section,
   Text,
 } from "@react-email/components";
+import { stripInternalNotes } from "../lib/internalNotes";
 import { groupWhatsHotByRegion, type WhatsHotItem } from "../lib/regions";
 import {
   EmailButton,
@@ -75,9 +76,22 @@ export function DailyNewsletter({
   referralCode,
   sponsor,
 }: DailyNewsletterProps) {
-  const heroStory = news[0];
-  const quickHits = news.slice(1);
-  const storyCount = news.length;
+  const cleanNews = news.map((item) => ({
+    ...item,
+    title: stripInternalNotes(item.title),
+    body: stripInternalNotes(item.body),
+  }));
+  const cleanPerspective = perspective ? stripInternalNotes(perspective) : perspective;
+  const cleanCuriosity = {
+    ...curiosity,
+    text: stripInternalNotes(curiosity.text),
+  };
+  const cleanWhatsHot = (whatsHot ?? [])
+    .map((item) => ({ ...item, description: stripInternalNotes(item.description) }))
+    .filter((item) => item.description.trim().length > 0);
+  const heroStory = cleanNews[0];
+  const quickHits = cleanNews.slice(1);
+  const storyCount = cleanNews.length;
   const viewUrl = publicationDate ? `${SITE}/issues/${publicationDate}` : SITE;
   const referralUrl = `${SITE}?ref=${referralCode}`;
   const preview = heroStory
@@ -108,13 +122,13 @@ export function DailyNewsletter({
                   </Link>
                 </Text>
               ) : null}
-              {perspective ? (
+              {cleanPerspective ? (
                 <>
                   <Text className="t-muted" style={labelStyle}>
                     what matters today
                   </Text>
                   <Text className="t-body" style={{ ...textStyle, fontSize: "16px", lineHeight: "26px", padding: "8px 0 18px 0" }}>
-                    {perspective}
+                    {cleanPerspective}
                   </Text>
                 </>
               ) : null}
@@ -184,30 +198,30 @@ export function DailyNewsletter({
               </Section>
             ) : null}
 
-            {curiosity?.text ? (
+            {cleanCuriosity?.text ? (
               <Section className="bg-body px rule" style={{ ...bodyBand, padding: "22px 36px 8px 36px", borderTop: "1px solid #CFDBD4" }}>
                 <Text className="t-muted" style={labelStyle}>
                   did you know
                 </Text>
                 <Text className="t-body" style={{ ...textStyle, fontSize: "16px", lineHeight: "26px", paddingTop: "8px" }}>
-                  {curiosity.text}
+                  {cleanCuriosity.text}
                 </Text>
-                {curiosity.source ? (
+                {cleanCuriosity.source ? (
                   <Text style={{ ...labelStyle, paddingTop: "8px" }}>
-                    <Link href={curiosity.source.url} className="lnk" style={linkStyle}>
-                      {curiosity.source.name} ↗
+                    <Link href={cleanCuriosity.source.url} className="lnk" style={linkStyle}>
+                      {cleanCuriosity.source.name} ↗
                     </Link>
                   </Text>
                 ) : null}
               </Section>
             ) : null}
 
-            {whatsHot && whatsHot.length > 0 ? (
+            {cleanWhatsHot.length > 0 ? (
               <Section className="bg-body px rule" style={{ ...bodyBand, padding: "22px 36px 8px 36px", borderTop: "1px solid #CFDBD4" }}>
                 <Text className="t-muted" style={labelStyle}>
                   what&apos;s hot
                 </Text>
-                {groupWhatsHotByRegion(whatsHot).map((group) => (
+                {groupWhatsHotByRegion(cleanWhatsHot).map((group) => (
                   <React.Fragment key={group.region}>
                     <Text className="t-head" style={{ ...headStyle, fontSize: "14px", lineHeight: "22px", paddingTop: "14px" }}>
                       {group.info.name}

@@ -8,6 +8,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { supabase } from "@/lib/supabaseClient";
 import type { NewsletterContent } from "@/components/home/HomeSections";
 import { formatIssueDate } from "@/lib/archive";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { getPublishedIssueCount } from "@/lib/issueCount";
 import { collectionPageJsonLd } from "@/lib/structuredData";
 
@@ -36,7 +37,10 @@ async function getArchiveIndex() {
   if (recentError) throw new Error(`Unable to fetch recent archive: ${recentError.message}`);
   return {
     dates: (dates ?? []) as { publication_date: string }[],
-    recent: (recent ?? []) as ArchiveEntry[],
+    recent: ((recent ?? []) as ArchiveEntry[]).map((entry) => ({
+      ...entry,
+      content: sanitizeNewsletterContent(entry.content),
+    })),
   };
 }
 

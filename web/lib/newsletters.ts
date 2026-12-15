@@ -1,6 +1,14 @@
 import { cache } from "react";
 import type { Newsletter } from "@/components/home/HomeSections";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { supabase } from "@/lib/supabaseClient";
+
+function presentNewsletter(newsletter: Newsletter): Newsletter {
+  return {
+    ...newsletter,
+    content: sanitizeNewsletterContent(newsletter.content),
+  };
+}
 
 export const getLatestNewsletter = cache(async (): Promise<Newsletter | null> => {
   const { data, error } = await supabase
@@ -15,7 +23,7 @@ export const getLatestNewsletter = cache(async (): Promise<Newsletter | null> =>
     return null;
   }
 
-  return data as Newsletter;
+  return presentNewsletter(data as Newsletter);
 });
 
 export const getNewsletterByDate = cache(async (date: string): Promise<Newsletter | null> => {
@@ -30,7 +38,7 @@ export const getNewsletterByDate = cache(async (date: string): Promise<Newslette
     return null;
   }
 
-  return data as Newsletter;
+  return presentNewsletter(data as Newsletter);
 });
 
 export async function getAdjacentDates(
