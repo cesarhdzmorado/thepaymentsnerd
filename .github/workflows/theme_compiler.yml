@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 7 * * 0"
   workflow_dispatch:
+    inputs:
+      with_model:
+        description: 'Call OpenAI for taxonomy proposals and critique (paid)'
+        type: boolean
+        default: false
+        required: false
 
 permissions:
   contents: write
@@ -53,19 +59,28 @@ jobs:
               done
           echo "Evidence batches: $(find ai/output/evidence-history -name '*.json' | wc -l)"
 
-      - name: Compile and critique proposed taxonomy
+      # A manual run that leaves with_model false is a deterministic dynamic-state
+      # refresh: momentum, confidence, and effective_priority from
+      # compile_theme_audit, with zero OpenAI spend. The Sunday schedule still
+      # passes --with-model, as does a manual run when with_model is true.
+      - name: Compile proposed taxonomy (model critique on schedule or when requested)
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ (github.event_name == 'schedule' || inputs.with_model) && secrets.OPENAI_API_KEY || '' }}
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODEL_FLAG: ${{ (github.event_name == 'schedule' || inputs.with_model) && '--with-model' || '' }}
         run: |
           mapfile -t evidence_files < <(find ai/output/evidence-history -name '*.json' -type f | sort)
           evidence_args=()
           for evidence_file in "${evidence_files[@]}"; do
             evidence_args+=(--evidence-file "$evidence_file")
           done
+          compiler_args=()
+          if [[ "${MODEL_FLAG}" == "--with-model" ]]; then
+            compiler_args+=("--with-model")
+          fi
           python -m ai.scripts.theme_compiler \
-            --with-model \
+            "${compiler_args[@]}" \
             "${evidence_args[@]}" \
             --write-config ai/output/theme-compiler/proposed-config.yml
 
