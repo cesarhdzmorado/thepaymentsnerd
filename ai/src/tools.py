@@ -784,7 +784,8 @@ def _headline_money_mentions(story: dict) -> List[Tuple[float, Set[str], float]]
     title = story.get("title", "") or ""
     ignored = {"a", "an", "and", "at", "for", "from", "in", "of", "on", "over", "plus", "the", "to", "with"}
     mentions = []
-    for match in _MONEY_RE.finditer(title):
+    matches = list(_MONEY_RE.finditer(title))
+    for index, match in enumerate(matches):
         amount = float(match.group(1))
         suffix = (match.group(2) or "").lower()
         multiplier = {
@@ -799,7 +800,10 @@ def _headline_money_mentions(story: dict) -> List[Tuple[float, Set[str], float]]
             "m": 1_000_000,
             "": 1,
         }[suffix]
-        following_words = re.findall(r"[a-z0-9]+", title[match.end():].lower())[:5]
+        # Stop at the next amount so its metric words are not attributed to this
+        # one: in "$9.4bn valuation on $500m raise", "raise" describes $500m only.
+        window_end = matches[index + 1].start() if index + 1 < len(matches) else len(title)
+        following_words = re.findall(r"[a-z0-9]+", title[match.end():window_end].lower())[:5]
         context = {word for word in following_words if word not in ignored}
         decimal_places = len(match.group(1).partition(".")[2])
         resolution = multiplier * (10 ** -decimal_places)
