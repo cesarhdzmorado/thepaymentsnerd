@@ -30,7 +30,8 @@ manually. It:
 - asks the inexpensive utility model for at most three proposals;
 - asks the editor model to challenge those proposals;
 - applies only critic-approved proposals with at least two valid evidence IDs;
-- validates schema and weight caps;
+- leaves `trend_radar.as_of` and each trend's `last_reviewed` on the last human review;
+- validates schema and weight caps, and warns (rather than fails) when that human review is older than 45 days;
 - backtests current versus proposed matching over both the evidence ledger and
   90 days of newsletter history;
 - opens or updates a draft PR labelled `human-approval-required`.
@@ -50,7 +51,8 @@ Human approval required:
 
 - structural importance changes;
 - new, merged, split, archived or materially re-scoped themes;
-- retrieval-signal changes that alter what future agents notice.
+- retrieval-signal changes that alter what future agents notice;
+- `trend_radar.as_of` and `last_reviewed`, which record that review and are not moved by a compile.
 
 ## Local dry run
 

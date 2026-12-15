@@ -1,6 +1,8 @@
 """Unit tests for source fetching: blocked pages, official feeds, and search."""
 
 import os
+import sys
+import types
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +21,36 @@ from ai.src.tools import (
     scrape_tool,
     search_tool,
 )
+
+def _install_duckduckgo_stub_if_missing() -> None:
+    """The weekly compiler omits duckduckgo-search. Search tests still patch it.
+
+    The import inside ``_search_duckduckgo`` is lazy so that job can run
+    without the package. ``patch("duckduckgo_search.DDGS")`` imports the
+    real module, so give the tests the exception types they catch when the
+    package is not installed. Leave a real install untouched.
+    """
+    try:
+        import duckduckgo_search.exceptions  # noqa: F401
+    except ImportError:
+        exceptions = types.ModuleType("duckduckgo_search.exceptions")
+
+        class RatelimitException(Exception):
+            pass
+
+        class DuckDuckGoSearchException(Exception):
+            pass
+
+        exceptions.RatelimitException = RatelimitException
+        exceptions.DuckDuckGoSearchException = DuckDuckGoSearchException
+        package = types.ModuleType("duckduckgo_search")
+        package.DDGS = object
+        package.exceptions = exceptions
+        sys.modules["duckduckgo_search"] = package
+        sys.modules["duckduckgo_search.exceptions"] = exceptions
+
+
+_install_duckduckgo_stub_if_missing()
 
 FEEDS = Path(__file__).resolve().parent / "fixtures" / "feeds"
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "ai" / "config.yml"

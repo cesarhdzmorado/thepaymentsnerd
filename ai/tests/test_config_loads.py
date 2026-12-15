@@ -1,10 +1,15 @@
+import os
 import unittest
 from collections import Counter
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
 import yaml
 
+from ai.scripts.theme_compiler import (
+    blocking_review_findings,
+    human_review_findings,
+)
 from ai.src.main import format_trends_for_prompt
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "ai" / "config.yml"
@@ -39,24 +44,17 @@ class TestConfigLoads(unittest.TestCase):
             radar.get("weight_semantics"),
             "structural editorial importance, not story quotas",
         )
-        reviewed = datetime.strptime(radar["as_of"], "%Y-%m-%d").date()
-        self.assertLessEqual(reviewed, date.today(), "Trend radar as_of is in the future")
-        self.assertLessEqual(
-            (date.today() - reviewed).days,
-            45,
-            "Trend radar is stale: monthly review is overdue",
-        )
-        for trend in self.trends:
-            trend_reviewed = datetime.strptime(
-                trend["last_reviewed"], "%Y-%m-%d"
-            ).date()
-            self.assertLessEqual(trend_reviewed, reviewed, trend["name"])
-            if trend["status"] == "active":
-                self.assertLessEqual(
-                    (reviewed - trend_reviewed).days,
-                    45,
-                    f"Active trend review is stale: {trend['name']}",
-                )
+        # Ageing past the monthly window is a human reminder. The weekly
+        # theme compiler sets THEME_COMPILER_FRESHNESS=warn so that reminder
+        # does not abort a dynamic-state proposal. Every other caller,
+        # including the daily pipeline, still fails closed.
+        findings = human_review_findings(self.config, today=date.today())
+        mode = "warn" if os.environ.get("THEME_COMPILER_FRESHNESS") == "warn" else "fail"
+        blocking = blocking_review_findings(findings, mode=mode)
+        for finding in findings:
+            if finding not in blocking:
+                print(f"WARNING: {finding}")
+        self.assertEqual(blocking, [])
 
     def test_source_ranking_is_well_formed(self):
         ranking = self.config.get("source_ranking")
