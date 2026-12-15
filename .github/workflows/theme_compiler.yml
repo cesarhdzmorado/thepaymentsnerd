@@ -70,6 +70,16 @@ jobs:
             --write-config ai/output/theme-compiler/proposed-config.yml
 
       - name: Install proposed config and validate
+        # Human review age is a reminder for a person. The 13 Dec 2026 run
+        # compiled a dynamic-state proposal with no structural edits, then
+        # this suite aborted because the compiler had moved trend_radar.as_of
+        # to the run date while last_reviewed stayed on the previous review.
+        # Age findings warn here so the draft can still open. A future radar
+        # date, a last_reviewed after as_of, and schema, weight and signal
+        # failures still fail the job. The daily pipeline and the pull-request
+        # canary keep the hard freshness gate.
+        env:
+          THEME_COMPILER_FRESHNESS: warn
         run: |
           cp ai/output/theme-compiler/proposed-config.yml ai/config.yml
           python -m unittest discover -s ai/tests -v
