@@ -1,0 +1,51 @@
+name: Pipeline alert checks
+
+on:
+  pull_request:
+    paths:
+      - "scripts/pipeline_alerts.py"
+      - "scripts/test_pipeline_alerts.py"
+      - ".github/workflows/generate_news.yml"
+      - ".github/workflows/theme_compiler.yml"
+      - ".github/workflows/newsletter_presence.yml"
+      - ".github/workflows/pipeline_alert_ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/pipeline_alerts.py"
+      - "scripts/test_pipeline_alerts.py"
+      - ".github/workflows/generate_news.yml"
+      - ".github/workflows/theme_compiler.yml"
+      - ".github/workflows/newsletter_presence.yml"
+      - ".github/workflows/pipeline_alert_ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Install actionlint
+        run: |
+          curl -sSL -o /tmp/actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          sudo mv /tmp/actionlint /usr/local/bin/actionlint
+
+      - name: Lint pipeline workflows
+        run: |
+          actionlint \
+            .github/workflows/generate_news.yml \
+            .github/workflows/theme_compiler.yml \
+            .github/workflows/newsletter_presence.yml \
+            .github/workflows/pipeline_alert_ci.yml

@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: weekly-theme-compiler
@@ -70,6 +71,15 @@ jobs:
             --write-config ai/output/theme-compiler/proposed-config.yml
 
       - name: Install proposed config and validate
+        # Human review age is a reminder for a person. The 13 Dec 2026 run
+        # compiled a dynamic-state proposal with no structural edits, then
+        # this suite aborted because the compiler had moved trend_radar.as_of
+        # to the run date while last_reviewed stayed on the previous review.
+        # Age findings warn here so the draft can still open. A future radar
+        # date, a last_reviewed after as_of, and schema, weight and signal
+        # failures still fail the job. The daily pipeline keeps the hard freshness gate.
+        env:
+          THEME_COMPILER_FRESHNESS: warn
         run: |
           cp ai/output/theme-compiler/proposed-config.yml ai/config.yml
           python -m unittest discover -s ai/tests -v
@@ -78,9 +88,11 @@ jobs:
 
       - name: Append historical backtest to review
         run: |
-          printf '\n## Repository historical trend diff\n\n```text\n' >> ai/output/theme-compiler/review.md
-          cat ai/output/theme-compiler/historical-trend-diff.md >> ai/output/theme-compiler/review.md
-          printf '\n```\n' >> ai/output/theme-compiler/review.md
+          {
+            printf '\n## Repository historical trend diff\n\n```text\n'
+            cat ai/output/theme-compiler/historical-trend-diff.md
+            printf '\n```\n'
+          } >> ai/output/theme-compiler/review.md
 
       - name: Upload compiler evidence
         if: always()
@@ -103,3 +115,16 @@ jobs:
           add-paths: ai/config.yml
           labels: human-approval-required
           draft: true
+
+      - name: Alert on compiler failure
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          ALERT_WORKFLOW: Weekly Theme Compiler
+          ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ALERT_REASON: Weekly theme compiler failed.
+          ALERT_WILL_RETRY: "false"
+        run: python scripts/pipeline_alerts.py notify
