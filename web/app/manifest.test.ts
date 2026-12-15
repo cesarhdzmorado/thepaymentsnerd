@@ -22,7 +22,7 @@ describe("web app manifest", () => {
           type: "image/png",
         },
         {
-          src: "/web-app-manifest-512x512.png",
+          src: "/web-app-manifest-512x512-maskable.png",
           sizes: "512x512",
           type: "image/png",
           purpose: "maskable",
