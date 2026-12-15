@@ -173,12 +173,15 @@ export async function generateDailyNewsletterEmail({
   referralCode,
   sponsor,
 }: DailyNewsletterParams): Promise<string> {
-  const formattedDate = new Date(`${publicationDate}T00:00:00`).toLocaleDateString("en-US", {
-    weekday: "long",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const formattedDate = new Date(`${publicationDate}T00:00:00`)
+    .toLocaleDateString("en-GB", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
+    .replace(/,/g, "")
+    .toLowerCase();
 
   // Ensure sources have https
   const processedNews = news.map((item, index) => {
@@ -207,6 +210,7 @@ export async function generateDailyNewsletterEmail({
   const html = await render(
     DailyNewsletter({
       formattedDate,
+      publicationDate,
       perspective,
       news: processedNews,
       curiosity: processedCuriosity,

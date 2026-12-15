@@ -42,7 +42,14 @@ describe("generateDailyNewsletterEmail", () => {
     });
 
     expect(html).toContain("https://www.nacha.org/content/ach-network-brief-history");
-    expect(html).toMatch(/→\s*(?:<!-- -->)?Nacha/);
+    expect(html).toContain("Nacha");
+    expect(html).toMatch(/Nacha[\s\S]{0,80}↗/);
     expect(html).not.toContain("Source: Nacha");
+    expect(html).not.toContain("#2563eb");
+    expect(html).not.toContain("#60a5fa");
+    expect(html).not.toContain("💡");
+    expect(html).not.toContain("🔥");
+    expect(html).toContain("https://www.thepaymentsnerd.co/email/wordmark-header-dark@2x.png");
   });
 });
+

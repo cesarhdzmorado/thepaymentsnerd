@@ -1,18 +1,34 @@
 import * as React from "react";
 import {
-  Html,
-  Head,
-  Preview,
   Body,
   Container,
+  Head,
+  Heading,
+  Html,
+  Link,
+  Preview,
   Section,
   Text,
-  Link,
-  Heading,
-  Hr,
 } from "@react-email/components";
 import { groupWhatsHotByRegion, type WhatsHotItem } from "../lib/regions";
-import { emailDarkModeCss } from "./darkMode";
+import {
+  EmailButton,
+  EmailFooter,
+  EmailHeader,
+  MONO,
+  SANS,
+  SITE,
+  bodyBand,
+  emailHeadCss,
+  frameStyle,
+  headStyle,
+  labelStyle,
+  linkStyle,
+  pageStyle,
+  shellStyle,
+  softStyle,
+  textStyle,
+} from "./chrome";
 
 interface Source {
   name: string;
@@ -27,7 +43,7 @@ interface NewsItem {
 
 interface Curiosity {
   text: string;
-  source?: Source;  // Source is now optional for creative curiosity facts
+  source?: Source;
 }
 
 interface Sponsor {
@@ -38,6 +54,7 @@ interface Sponsor {
 
 interface DailyNewsletterProps {
   formattedDate: string;
+  publicationDate?: string;
   perspective?: string;
   news: NewsItem[];
   curiosity: Curiosity;
@@ -49,6 +66,7 @@ interface DailyNewsletterProps {
 
 export function DailyNewsletter({
   formattedDate,
+  publicationDate,
   perspective,
   news,
   curiosity,
@@ -59,539 +77,172 @@ export function DailyNewsletter({
 }: DailyNewsletterProps) {
   const heroStory = news[0];
   const quickHits = news.slice(1);
+  const storyCount = news.length;
+  const viewUrl = publicationDate ? `${SITE}/issues/${publicationDate}` : SITE;
+  const referralUrl = `${SITE}?ref=${referralCode}`;
+  const preview = heroStory
+    ? `${heroStory.title}${quickHits.length ? ` ${quickHits.length} more ${quickHits.length === 1 ? "story" : "stories"} inside.` : ""}`
+    : "Five critical payments insights. Zero noise. Daily.";
 
   return (
     <Html lang="en">
       <Head>
         <meta name="color-scheme" content="light dark" />
         <meta name="supported-color-schemes" content="light dark" />
-        <style>{emailDarkModeCss}</style>
+        <style>{emailHeadCss}</style>
       </Head>
-      <Preview>
-        Five critical payments insights. Zero noise. Daily.
-      </Preview>
-      <Body style={main} className="email-body">
-        <Container style={container} className="email-container">
-          {/* Header */}
-          <Section style={header}>
-            <Heading style={logoHeading} className="text-heading">/thepaymentsnerd</Heading>
-            <Text style={dateText} className="text-muted">{formattedDate}</Text>
-            <Text style={{ margin: "8px 0 0 0" }}>
-              <Link href="https://www.thepaymentsnerd.co" style={viewOnlineLink} className="link-primary">
-                View Online
-              </Link>
-            </Text>
-          </Section>
+      <Preview>{preview}</Preview>
+      <Body className="bg-page" style={pageStyle}>
+        <Container className="bg-page" style={frameStyle}>
+          <Container className="container" style={shellStyle}>
+            <EmailHeader
+              meta={`${formattedDate} · ${storyCount} ${storyCount === 1 ? "story" : "stories"} · sources linked`}
+            />
 
-          {/* Presented by Sponsor */}
-          {sponsor && (
-            <>
-              <Section style={sponsorSection}>
-                <Text style={sponsorLabel} className="text-subtle">PRESENTED BY</Text>
-                {sponsor.logoUrl ? (
-                  <Link href={sponsor.url} style={sponsorLogoLink}>
-                    <img
-                      src={sponsor.logoUrl}
-                      alt={sponsor.name}
-                      style={sponsorLogo}
-                    />
-                  </Link>
-                ) : (
-                  <Link href={sponsor.url} style={sponsorNameLink} className="text-heading">
+            <Section className="bg-body px" style={{ ...bodyBand, padding: "30px 36px 8px 36px" }}>
+              {sponsor ? (
+                <Text className="t-muted" style={{ ...labelStyle, paddingBottom: "16px" }}>
+                  presented by{" "}
+                  <Link href={sponsor.url} className="lnk" style={linkStyle}>
                     {sponsor.name}
                   </Link>
-                )}
-              </Section>
-              <Hr style={divider} className="email-divider" />
-            </>
-          )}
-
-          {/* What Matters Today */}
-          {perspective && (
-            <>
-              <Section style={section}>
-                <Text style={sectionLabel} className="text-muted">WHAT MATTERS TODAY</Text>
-                <Text style={perspectiveText} className="text-body-strong">{perspective}</Text>
-              </Section>
-              <Hr style={divider} className="email-divider" />
-            </>
-          )}
-
-          {/* Hero Story */}
-          <Section style={section}>
-            <Text style={sectionLabel} className="text-muted">TODAY'S LEAD STORY</Text>
-            <Heading as="h2" style={heroTitle} className="text-heading">
-              {heroStory.title}
-            </Heading>
-            <Text style={bodyText} className="text-body">{heroStory.body}</Text>
-            <Text style={sourceText}>
-              <Link href={heroStory.source.url} style={sourceLink} className="link-primary">
-                → {heroStory.source.name}
-              </Link>
-            </Text>
-          </Section>
-
-          {/* Quick Hits */}
-          {quickHits.length > 0 && (
-            <>
-              <Hr style={divider} className="email-divider" />
-              <Section style={section}>
-                <Text style={sectionLabel} className="text-muted">ALSO WORTH KNOWING</Text>
-              </Section>
-              {quickHits.map((item, index) => (
-                <Section key={index} style={quickHitSection}>
-                  <Heading as="h3" style={quickHitTitle} className="text-body-strong">
-                    {item.title}
+                </Text>
+              ) : null}
+              {perspective ? (
+                <>
+                  <Text className="t-muted" style={labelStyle}>
+                    what matters today
+                  </Text>
+                  <Text className="t-body" style={{ ...textStyle, fontSize: "16px", lineHeight: "26px", padding: "8px 0 18px 0" }}>
+                    {perspective}
+                  </Text>
+                </>
+              ) : null}
+              {heroStory ? (
+                <>
+                  <Text className="t-muted" style={labelStyle}>
+                    story 01/{String(storyCount).padStart(2, "0")} · lead
+                  </Text>
+                  <Heading as="h1" className="h1 t-head" style={{ ...headStyle, fontSize: "25px", lineHeight: "32px", margin: "10px 0 14px 0" }}>
+                    {heroStory.title}
                   </Heading>
-                  <Text style={quickHitBody} className="text-body">{item.body}</Text>
-                  <Text style={sourceText}>
-                    <Link href={item.source.url} style={sourceLink} className="link-primary">
-                      → {item.source.name}
+                  <Text className="t-body" style={{ ...textStyle, fontSize: "16px", lineHeight: "26px" }}>
+                    {heroStory.body}
+                  </Text>
+                  <Text style={{ ...labelStyle, fontSize: "14px", lineHeight: "20px", paddingTop: "14px" }}>
+                    <Link href={heroStory.source.url} className="lnk" style={linkStyle}>
+                      read the source: {heroStory.source.name} ↗
                     </Link>
                   </Text>
-                </Section>
-              ))}
-            </>
-          )}
+                </>
+              ) : null}
+            </Section>
 
-          {/* Did You Know */}
-          <Hr style={divider} className="email-divider" />
-          <Section style={section}>
-            <Text style={sectionLabel} className="text-muted">💡 DID YOU KNOW?</Text>
-            <Text style={curiosityText} className="text-body-strong">{curiosity.text}</Text>
-            {curiosity.source && (
-              <Text style={sourceText}>
-                <Link href={curiosity.source.url} style={sourceLink} className="link-primary">
-                  → {curiosity.source.name}
-                </Link>
-              </Text>
-            )}
-          </Section>
+            {quickHits.length > 0 ? (
+              <Section className="bg-body" style={bodyBand}>
+                <Text className="px t-muted rule" style={{ ...labelStyle, padding: "18px 36px 14px 36px", borderTop: "1px solid #CFDBD4" }}>
+                  also worth knowing · 02–{String(storyCount).padStart(2, "0")}
+                </Text>
+                {quickHits.map((item, index) => (
+                  <Section key={item.title} className="rule" style={{ padding: "0 36px", borderTop: "1px solid #CFDBD4" }}>
+                    <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} border={0}>
+                      <tbody>
+                        <tr>
+                          <td
+                            width="36"
+                            valign="top"
+                            className="lnk"
+                            style={{
+                              padding: "20px 0 0 0",
+                              fontFamily: MONO,
+                              fontSize: "13px",
+                              lineHeight: "20px",
+                              fontWeight: "bold",
+                              color: "#0A7A47",
+                            }}
+                          >
+                            {String(index + 2).padStart(2, "0")}
+                          </td>
+                          <td valign="top" style={{ padding: "18px 0 20px 0" }}>
+                            <Text className="t-head" style={{ ...headStyle, fontSize: "17px", lineHeight: "24px" }}>
+                              {item.title}
+                            </Text>
+                            <Text className="t-soft" style={{ ...softStyle, fontSize: "15px", lineHeight: "23px", paddingTop: "6px" }}>
+                              {item.body}
+                            </Text>
+                            <Text style={{ ...labelStyle, paddingTop: "8px" }}>
+                              <Link href={item.source.url} className="lnk" style={linkStyle}>
+                                {item.source.name} ↗
+                              </Link>
+                            </Text>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </Section>
+                ))}
+              </Section>
+            ) : null}
 
-          {/* What's Hot */}
-          {whatsHot && whatsHot.length > 0 && (
-            <>
-              <Hr style={divider} className="email-divider" />
-              <Section style={section}>
-                <Text style={sectionLabel} className="text-muted">🔥 WHAT'S HOT</Text>
-                <Text style={whatsHotSubtitle} className="text-muted">Funding, M&A & Product Launches</Text>
+            {curiosity?.text ? (
+              <Section className="bg-body px rule" style={{ ...bodyBand, padding: "22px 36px 8px 36px", borderTop: "1px solid #CFDBD4" }}>
+                <Text className="t-muted" style={labelStyle}>
+                  did you know
+                </Text>
+                <Text className="t-body" style={{ ...textStyle, fontSize: "16px", lineHeight: "26px", paddingTop: "8px" }}>
+                  {curiosity.text}
+                </Text>
+                {curiosity.source ? (
+                  <Text style={{ ...labelStyle, paddingTop: "8px" }}>
+                    <Link href={curiosity.source.url} className="lnk" style={linkStyle}>
+                      {curiosity.source.name} ↗
+                    </Link>
+                  </Text>
+                ) : null}
+              </Section>
+            ) : null}
+
+            {whatsHot && whatsHot.length > 0 ? (
+              <Section className="bg-body px rule" style={{ ...bodyBand, padding: "22px 36px 8px 36px", borderTop: "1px solid #CFDBD4" }}>
+                <Text className="t-muted" style={labelStyle}>
+                  what&apos;s hot
+                </Text>
                 {groupWhatsHotByRegion(whatsHot).map((group) => (
                   <React.Fragment key={group.region}>
-                    <Text style={regionHeader} className="text-body">
-                      {group.info.emoji} {group.info.name}
+                    <Text className="t-head" style={{ ...headStyle, fontSize: "14px", lineHeight: "22px", paddingTop: "14px" }}>
+                      {group.info.name}
                     </Text>
-                    {group.items.map((item, index) => (
-                      <Text key={index} style={whatsHotItem} className="text-body">
-                        {item.flag}{" "}
-                        <span style={whatsHotType} className="text-muted">({item.type})</span>{" "}
-                        <span style={whatsHotCompany} className="text-body-strong">{item.company}</span>{" "}
-                        {item.description}
-                        {item.source_url && (
+                    {group.items.map((item) => (
+                      <Text key={`${item.company}-${item.description}`} className="t-soft" style={{ ...softStyle, fontSize: "15px", lineHeight: "23px", paddingTop: "6px" }}>
+                        {item.flag} {item.company} ({item.type}) {item.description}
+                        {item.source_url ? (
                           <>
-                            {"… "}
-                            <Link href={item.source_url} style={whatsHotLink} className="link-primary">
-                              Read more
+                            {" "}
+                            <Link href={item.source_url} className="lnk" style={linkStyle}>
+                              read more ↗
                             </Link>
                           </>
-                        )}
+                        ) : null}
                       </Text>
                     ))}
                   </React.Fragment>
                 ))}
               </Section>
-            </>
-          )}
+            ) : null}
 
-          {/* Signature */}
-          <Hr style={divider} className="email-divider" />
-          <Section style={signatureSection}>
-            <Text style={signatureText} className="text-body-strong">
-              Made with ❤️ for the payments community
-            </Text>
-            <Text style={signatureAuthor} className="text-body">
-              by <Link href="https://www.linkedin.com/in/cesarhernandezm" style={signatureLink} className="link-primary">Cesar Hernandez</Link>
-            </Text>
-          </Section>
+            <Section className="bg-body px rule" style={{ ...bodyBand, padding: "26px 36px 32px 36px", borderTop: "1px solid #CFDBD4" }}>
+              <Text className="t-head" style={{ ...headStyle, fontFamily: SANS, fontSize: "17px", lineHeight: "24px", paddingBottom: "12px" }}>
+                Know a payments nerd?
+              </Text>
+              <EmailButton href={referralUrl} label="share today’s issue →" />
+            </Section>
 
-          {/* Share Section */}
-          <Hr style={divider} className="email-divider" />
-          <Section style={shareSection}>
-            <Text style={shareHeading} className="text-body-strong">
-              Share the Nerd's take
-            </Text>
-            <Text style={shareSubtext} className="text-body">
-              Your payments friends get smarter, you get rewarded. Win-win.
-            </Text>
-            <Text style={shareIncentive} className="text-body">
-              Share your unique link and unlock exclusive content as you refer more readers.
-            </Text>
-            <Link href={`https://www.thepaymentsnerd.co?ref=${referralCode}`} style={referralLinkStyle} className="bg-card link-primary">
-              https://www.thepaymentsnerd.co?ref={referralCode}
-            </Link>
-
-            <table
-              role="presentation"
-              cellSpacing="0"
-              cellPadding="0"
-              style={{ margin: "24px auto 0", textAlign: "center" as const }}
-            >
-              <tbody>
-                <tr>
-                  <td style={{ padding: "0 12px" }}>
-                    <Link href={getXShareUrl(referralCode)}>
-                      <img src="https://www.thepaymentsnerd.co/images/x-logo.png" alt="Share on X" width="28" height="28" style={{ display: "block" }} />
-                    </Link>
-                  </td>
-                  <td style={{ padding: "0 12px" }}>
-                    <Link href={getLinkedInShareUrl(referralCode)}>
-                      <img src="https://www.thepaymentsnerd.co/images/linkedin-logo.png" alt="Share on LinkedIn" width="28" height="28" style={{ display: "block" }} />
-                    </Link>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </Section>
-
-          {/* Footer */}
-          <Section style={footer} className="email-footer">
-            <Text style={footerLinksRow} className="text-muted">
-              <Link
-                href="mailto:cesar@thepaymentsnerd.co?subject=Sponsorship%20Inquiry%20%E2%80%94%20The%20Payments%20Nerd"
-                style={footerLinkBold}
-                className="text-body"
-              >
-                ADVERTISE
-              </Link>
-              {"  //  "}
-              <Link href={unsubscribeUrl} style={footerLink} className="text-muted">
-                Unsubscribe
-              </Link>
-              {"  //  "}
-              <Link href="https://www.thepaymentsnerd.co" style={footerLink} className="text-muted">
-                View Online
-              </Link>
-            </Text>
-            <Text style={footerTagline} className="text-subtle">
-              Five critical payments insights. Zero noise. Daily.
-            </Text>
-          </Section>
+            <EmailFooter unsubscribeUrl={unsubscribeUrl} viewUrl={viewUrl} />
+          </Container>
         </Container>
       </Body>
     </Html>
   );
 }
-
-// Helper functions
-function getXShareUrl(referralCode: string): string {
-  const text = encodeURIComponent(
-    "Just discovered /thepaymentsnerd - a daily AI-curated briefing on payments industry news. Worth checking out!"
-  );
-  const url = encodeURIComponent(`https://www.thepaymentsnerd.co?ref=${referralCode}`);
-  return `https://twitter.com/intent/tweet?text=${text}&url=${url}`;
-}
-
-function getLinkedInShareUrl(referralCode: string): string {
-  const url = encodeURIComponent(`https://www.thepaymentsnerd.co?ref=${referralCode}`);
-  return `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-}
-
-// Styles with dark mode support
-const main = {
-  backgroundColor: "#fafaf9",
-  fontFamily:
-    '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif',
-  WebkitFontSmoothing: "antialiased",
-  MozOsxFontSmoothing: "grayscale",
-};
-
-const container = {
-  maxWidth: "600px",
-  margin: "0 auto",
-  backgroundColor: "#ffffff",
-};
-
-const header = {
-  padding: "40px 40px 32px 40px",
-};
-
-const logoHeading = {
-  margin: "0 0 8px 0",
-  fontSize: "26px",
-  fontWeight: "700",
-  color: "#0a0a0a",
-  letterSpacing: "-0.5px",
-};
-
-const dateText = {
-  margin: "0",
-  fontSize: "14px",
-  color: "#737373",
-  fontWeight: "400",
-};
-
-const viewOnlineLink = {
-  fontSize: "11px",
-  color: "#2563eb",
-  textDecoration: "none",
-  fontWeight: "500",
-  whiteSpace: "nowrap" as const,
-  display: "inline-block",
-  lineHeight: "16px",
-};
-
-const section = {
-  padding: "0 40px 32px 40px",
-};
-
-const signatureSection = {
-  padding: "24px 40px 32px 40px",
-};
-
-const sectionLabel = {
-  margin: "0 0 12px 0",
-  fontSize: "11px",
-  fontWeight: "700",
-  color: "#737373",
-  textTransform: "uppercase" as const,
-  letterSpacing: "0.8px",
-};
-
-const perspectiveText = {
-  margin: "0",
-  fontSize: "17px",
-  color: "#171717",
-  lineHeight: "1.7",
-  fontWeight: "500",
-};
-
-const heroTitle = {
-  margin: "0 0 16px 0",
-  fontSize: "24px",
-  fontWeight: "700",
-  color: "#0a0a0a",
-  lineHeight: "1.3",
-};
-
-const bodyText = {
-  margin: "0 0 12px 0",
-  fontSize: "17px",
-  color: "#404040",
-  lineHeight: "1.7",
-};
-
-const sourceText = {
-  margin: "0",
-  fontSize: "15px",
-};
-
-const sourceLink = {
-  color: "#2563eb",
-  textDecoration: "none",
-  fontWeight: "500",
-};
-
-const quickHitSection = {
-  padding: "0 40px 28px 40px",
-};
-
-const quickHitTitle = {
-  margin: "0 0 8px 0",
-  fontSize: "18px",
-  fontWeight: "600",
-  color: "#171717",
-  lineHeight: "1.4",
-};
-
-const quickHitBody = {
-  margin: "0 0 8px 0",
-  fontSize: "16px",
-  color: "#525252",
-  lineHeight: "1.6",
-};
-
-const curiosityText = {
-  margin: "0 0 8px 0",
-  fontSize: "16px",
-  color: "#262626",
-  lineHeight: "1.6",
-};
-
-const divider = {
-  borderTop: "1px solid #e5e5e5",
-  margin: "0",
-};
-
-const signatureText = {
-  margin: "0 0 8px 0",
-  fontSize: "15px",
-  color: "#171717",
-  fontWeight: "400",
-  textAlign: "center" as const,
-};
-
-const signatureAuthor = {
-  margin: "0",
-  fontSize: "14px",
-  color: "#525252",
-  textAlign: "center" as const,
-};
-
-const signatureLink = {
-  color: "#2563eb",
-  textDecoration: "none",
-  fontWeight: "500",
-};
-
-const shareSection = {
-  padding: "32px 40px",
-  textAlign: "center" as const,
-};
-
-const shareHeading = {
-  margin: "0 0 12px 0",
-  fontSize: "18px",
-  color: "#171717",
-  fontWeight: "700",
-};
-
-const shareSubtext = {
-  margin: "0 0 16px 0",
-  fontSize: "15px",
-  color: "#404040",
-  lineHeight: "1.6",
-};
-
-const shareIncentive = {
-  margin: "0 0 12px 0",
-  fontSize: "14px",
-  color: "#525252",
-  lineHeight: "1.5",
-};
-
-const referralLinkStyle = {
-  display: "block",
-  margin: "0",
-  padding: "12px 16px",
-  backgroundColor: "#f4f4f5",
-  color: "#2563eb",
-  textDecoration: "none",
-  borderRadius: "8px",
-  fontSize: "13px",
-  fontWeight: "500",
-  border: "1px solid #e5e5e5",
-  wordBreak: "break-all" as const,
-};
-
-const sponsorSection = {
-  padding: "24px 40px",
-  textAlign: "center" as const,
-};
-
-const sponsorLabel = {
-  margin: "0 0 8px 0",
-  fontSize: "10px",
-  fontWeight: "700",
-  color: "#a3a3a3",
-  textTransform: "uppercase" as const,
-  letterSpacing: "1.5px",
-};
-
-const sponsorLogoLink = {
-  textDecoration: "none",
-};
-
-const sponsorLogo = {
-  maxWidth: "180px",
-  maxHeight: "40px",
-  display: "block" as const,
-  margin: "0 auto",
-};
-
-const sponsorNameLink = {
-  fontSize: "20px",
-  fontWeight: "700",
-  color: "#171717",
-  textDecoration: "none",
-  letterSpacing: "-0.3px",
-};
-
-const footerLinksRow = {
-  margin: "0 0 12px 0",
-  fontSize: "13px",
-  color: "#737373",
-  textAlign: "center" as const,
-};
-
-const footerLinkBold = {
-  color: "#525252",
-  textDecoration: "none",
-  fontWeight: "700",
-  letterSpacing: "0.5px",
-};
-
-const footer = {
-  padding: "32px 40px",
-  textAlign: "center" as const,
-  borderTop: "1px solid #e5e5e5",
-};
-
-const footerText = {
-  margin: "0 0 8px 0",
-  fontSize: "13px",
-  color: "#737373",
-};
-
-const footerLink = {
-  color: "#737373",
-  textDecoration: "none",
-};
-
-const footerTagline = {
-  margin: "12px 0 0 0",
-  fontSize: "12px",
-  color: "#a3a3a3",
-};
-
-const whatsHotSubtitle = {
-  margin: "0 0 16px 0",
-  fontSize: "13px",
-  color: "#737373",
-  fontStyle: "italic",
-};
-
-const regionHeader = {
-  margin: "16px 0 8px 0",
-  fontSize: "13px",
-  fontWeight: "700",
-  color: "#525252",
-  textTransform: "uppercase" as const,
-  letterSpacing: "0.5px",
-};
-
-const whatsHotItem = {
-  margin: "0 0 10px 0",
-  fontSize: "15px",
-  color: "#404040",
-  lineHeight: "1.6",
-  paddingLeft: "8px",
-};
-
-const whatsHotType = {
-  fontSize: "13px",
-  color: "#737373",
-  fontWeight: "400",
-};
-
-const whatsHotCompany = {
-  fontWeight: "700",
-  color: "#171717",
-};
-
-const whatsHotLink = {
-  color: "#2563eb",
-  textDecoration: "none",
-  fontWeight: "500",
-  fontSize: "14px",
-};
 
 export default DailyNewsletter;
