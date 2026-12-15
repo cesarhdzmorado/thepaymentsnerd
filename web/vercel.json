@@ -1,10 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
-    "deploymentEnabled": {
-      "**": false,
-      "feat/console-brand-kit": true
-    }
+    "deploymentEnabled": false
   },
   "crons": [
     { "path": "/api/trigger-newsletter", "schedule": "0 7 * * *" },

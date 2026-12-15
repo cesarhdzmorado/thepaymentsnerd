@@ -1,8 +1,5 @@
 {
   "git": {
-    "deploymentEnabled": {
-      "**": false,
-      "feat/console-brand-kit": true
-    }
+    "deploymentEnabled": false
   }
 }
