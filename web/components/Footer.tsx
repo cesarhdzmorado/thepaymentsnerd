@@ -1,11 +1,5 @@
-// web/components/Footer.tsx
-// Swiss footer — 4-col grid on desktop, two rails on mobile.
-// Keeps the heart click easter-egg but swaps the gradient link styling
-// for straight ink + vermillion-underline-on-hover.
-"use client";
-
-import { Heart } from "lucide-react";
-import { useState } from "react";
+import Link from "next/link";
+import { Logo } from "@/components/Logo";
 
 interface FooterLink {
   name: string;
@@ -13,39 +7,38 @@ interface FooterLink {
 }
 
 const READ_LINKS: FooterLink[] = [
-  { name: "Latest issue", href: "/" },
-  { name: "Archive", href: "/archive" },
-  { name: "Subscribe", href: "/#subscribe" },
+  { name: "latest issue", href: "/" },
+  { name: "archive", href: "/archive" },
+  { name: "subscribe", href: "/#subscribe" },
 ];
 
 const COMPANY_LINKS: FooterLink[] = [
-  { name: "About", href: "/about" },
-  { name: "The System", href: "/system" },
+  { name: "about", href: "/about" },
+  { name: "the system", href: "/system" },
   {
-    name: "Advertise",
+    name: "advertise",
     href: "mailto:cesar@thepaymentsnerd.co?subject=Sponsorship%20Inquiry%20%E2%80%94%20The%20Payments%20Nerd",
   },
 ];
 
 const LEGAL_LINKS: FooterLink[] = [
-  { name: "Privacy", href: "/privacy" },
-  { name: "Terms", href: "/legal" },
-  { name: "Cookies", href: "/cookies" },
+  { name: "privacy", href: "/privacy" },
+  { name: "terms", href: "/legal" },
+  { name: "cookies", href: "/cookies" },
 ];
 
 function FooterColumn({ heading, links }: { heading: string; links: FooterLink[] }) {
   return (
     <div>
-      <h4 className="label-mono mb-4">{heading}</h4>
-      <ul className="grid gap-2 text-[13px]">
+      <h4 className="mb-1.5 font-mono text-[12px] font-medium leading-snug text-[var(--text)]">
+        {heading}
+      </h4>
+      <ul>
         {links.map((link) => (
           <li key={link.name}>
-            <a
-              href={link.href}
-              className="text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
-            >
+            <Link href={link.href} className="inline-flex min-h-11 items-center hover:text-[var(--text)]">
               {link.name}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -54,47 +47,21 @@ function FooterColumn({ heading, links }: { heading: string; links: FooterLink[]
 }
 
 export function Footer() {
-  const [heartClicks, setHeartClicks] = useState(0);
-
   return (
-    <footer className="relative -mx-4 sm:-mx-8 lg:-mx-16 mt-16 border-t border-[var(--rule)] bg-[var(--paper-2)] px-4 sm:px-8 lg:px-16 pb-12 pt-14">
-      <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:gap-12">
+    <footer className="relative mt-14 w-full border-t border-[var(--border)]">
+      <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-7 px-[18px] py-8 font-mono text-[length:var(--fs-label)] leading-[2] text-[var(--muted)] sm:px-10 sm:py-[34px] md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
-          <div className="text-[15px] font-extrabold tracking-[-0.01em] text-[var(--ink)]">
-            <span className="text-[var(--accent)]">/</span>thepaymentsnerd
-          </div>
-          <p className="mt-2 max-w-[30ch] text-[13px] leading-relaxed text-[var(--muted)]">
-            Five critical payments insights. Zero noise. Daily. Made for the payments
-            community.
+          <Logo className="w-[190px]" />
+          <p className="mt-3 max-w-[300px] font-sans text-[14px] leading-[1.6]">
+            Five critical payments insights. Zero noise. Daily. Made for the payments community.
           </p>
         </div>
-        <FooterColumn heading="Read" links={READ_LINKS} />
-        <FooterColumn heading="Company" links={COMPANY_LINKS} />
-        <FooterColumn heading="Legal" links={LEGAL_LINKS} />
+        <FooterColumn heading="read" links={READ_LINKS} />
+        <FooterColumn heading="company" links={COMPANY_LINKS} />
+        <FooterColumn heading="legal" links={LEGAL_LINKS} />
       </div>
-
-      <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[var(--rule)] pt-6 sm:flex-row sm:items-center">
-        <span className="label-mono">© {new Date().getFullYear()} /thepaymentsnerd</span>
-        <span className="label-mono inline-flex items-center gap-1.5">
-          Made with
-          <button
-            onClick={() => setHeartClicks((p) => p + 1)}
-            aria-label="Show some love"
-            className="group relative rounded-full p-0.5 transition-transform duration-200 hover:scale-125 active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-          >
-            <Heart
-              className={`h-3 w-3 fill-current text-[var(--accent)] transition-all duration-300 ${
-                heartClicks > 0 ? "animate-pulse" : ""
-              }`}
-            />
-            {heartClicks > 0 && (
-              <span className="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[var(--accent)] animate-fade-in">
-                +{heartClicks}
-              </span>
-            )}
-          </button>
-          for payments nerds
-        </span>
+      <div className="mx-auto max-w-[1180px] px-[18px] pb-12 font-mono text-[12px] leading-snug text-[var(--muted)] sm:px-10">
+        © {new Date().getFullYear()} thepaymentsnerd
       </div>
     </footer>
   );

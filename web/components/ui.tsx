@@ -15,17 +15,14 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
 
 const buttonVariantMap: Record<ButtonVariant, string> = {
-  // Swiss primary — solid ink, sharp corners, vermillion on hover.
   primary:
-    "bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--accent)]",
-  // Secondary — outline only, inverts on hover.
+    "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] font-mono",
   secondary:
-    "border border-[var(--ink)] bg-transparent text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]",
-  // Ghost — quiet outline, accent on hover.
+    "border border-[var(--border-strong)] bg-transparent text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-mono",
   ghost:
-    "border border-[var(--rule)] bg-transparent text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]",
+    "border border-[var(--border)] bg-transparent text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] font-mono",
   danger:
-    "bg-[var(--accent)] text-[var(--paper)] hover:bg-[var(--accent-hover)] disabled:hover:bg-[var(--accent)]",
+    "bg-[var(--error)] text-white hover:opacity-90",
 };
 
 const buttonSizeMap: Record<ButtonSize, string> = {
@@ -45,9 +42,9 @@ export function buttonClasses({
 }) {
   return cx(
     // Sharp corners + Swiss-neutral tracking.
-    "inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold tracking-[0.02em]",
+    "inline-flex items-center justify-center gap-2 rounded-[3px] font-semibold",
     "transition-colors duration-150",
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--paper)]",
+    "focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)]",
     "disabled:cursor-not-allowed disabled:opacity-50",
     buttonVariantMap[variant],
     buttonSizeMap[size],
@@ -89,14 +86,12 @@ export function LinkButton({
 function inputClasses({ className }: { className?: string } = {}) {
   return cx(
     // Swiss input — sharp corners, ink border, paper fill.
-    "w-full rounded-[2px] px-4 py-3.5 text-base",
-    "bg-[var(--paper)]",
-    "border-[1.5px] border-[var(--ink)]",
-    "text-[var(--ink)]",
-    "placeholder:text-[var(--muted-2)]",
+    "w-full rounded-[3px] border border-[var(--border-input)] bg-[var(--bg)] px-3.5 py-3.5",
+    "font-mono text-[16px] leading-none text-[var(--text)]",
+    "placeholder:text-[var(--muted)]",
     "outline-none",
     "transition-colors duration-150",
-    "focus:border-[var(--accent)]",
+    "focus:border-[var(--focus)]",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     className
   );

@@ -15,7 +15,7 @@ export function ArchiveIssueList({ entries }: { entries: ArchiveEntry[] }) {
           <li key={entry.publication_date}>
             <Link href={`/issues/${entry.publication_date}`} className="group grid grid-cols-[72px_1fr] gap-6 border-t border-[var(--rule)] py-5 transition-colors hover:bg-[var(--paper-2)]">
               <div className="label-mono pt-1 text-[var(--muted)]">
-                <div className="text-[11px]">{weekday} · {monthShort}</div>
+                <div className="text-[12px]">{weekday} · {monthShort}</div>
                 <div className="font-mono text-[24px] font-medium leading-none tracking-[-0.02em] text-[var(--ink)]">{day}</div>
               </div>
               <div>

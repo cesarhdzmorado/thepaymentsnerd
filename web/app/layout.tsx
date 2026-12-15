@@ -1,5 +1,5 @@
 // web/app/layout.tsx
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { NavigationBar } from "@/components/NavigationBar";
 import { Analytics } from "@vercel/analytics/react";
@@ -7,21 +7,25 @@ import { StructuredData } from "@/components/StructuredData";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/structuredData";
 import "./globals.css";
 
-// Primary typeface — body + display, weights 400–900.
-// Swiss minimal: one family does most of the lifting, weight drives hierarchy.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
 });
 
-// Mono — labels, numerals, datelines, tags.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F7F5" },
+    { color: "#0A0F0D" },
+  ],
+};
 
 const verification: Metadata["verification"] = {
   google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
     ],
     apple: [
@@ -86,7 +90,7 @@ export default function RootLayout({
           jetbrainsMono.variable,
           "min-h-screen antialiased font-sans",
           // force the entire app to respect your CSS variables in globals.css
-          "bg-[var(--background)] text-[var(--foreground)]",
+          "bg-[var(--bg)] text-[var(--text)]",
         ].join(" ")}
       >
         <StructuredData data={[organizationJsonLd(), websiteJsonLd()]} />
@@ -99,7 +103,7 @@ export default function RootLayout({
         <div className="min-h-screen">
           <NavigationBar />
 
-          <main id="main-content" tabIndex={-1} className="relative min-h-screen pt-[73px] sm:pt-[60px]">
+          <main id="main-content" tabIndex={-1} className="relative min-h-screen">
             {children}
           </main>
         </div>

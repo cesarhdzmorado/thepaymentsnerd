@@ -1,113 +1,181 @@
-/* web/app/globals.css */
-
-/* MUST be first (Tailwind v4) */
 @import "tailwindcss";
 
-/* --- Theme tokens (Swiss minimal, v3.0) ---
- * Two systems live here side-by-side:
- *   1. The Swiss token set (paper/ink/rule/accent) drives the redesigned home.
- *   2. Legacy tokens (background/foreground/card-surface/glow) still exist so
- *      /legal, /privacy, /cookies, /unsubscribe keep their current look until
- *      we port them in a follow-up.
- */
+/* Console brand tokens. Dark is the default; light follows prefers-color-scheme. */
+
+/* Dark is the default surface. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0F0D;
+  --surface: #101915;
+  --surface-raised: #16221C;
+  --border: #1E2C25;
+  --border-strong: #2C4237;
+  --border-input: #5B776A;
+  --text-strong: #F1F8F4;
+  --text: #D6E3DB;
+  --text-soft: #B3C4BA;
+  --muted: #7C968A;
+  --accent: #3DF28F;
+  --accent-hover: #7DF9B5;
+  --accent-ink: #04110A;
+  --link: #3DF28F;
+  --link-hover: #7DF9B5;
+  --focus: #3DF28F;
+  --success: #3DF28F;
+  --warning: #FFB224;
+  --error: #FF6B6B;
+  --selection: rgba(61, 242, 143, 0.28);
+}
+
+/* Light-surface variant: follows the system when the visitor prefers light,
+   or can be forced with data-theme="light" (e.g. email previews, print). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #F4F7F5;
+    --surface: #FFFFFF;
+    --surface-raised: #EAF0EC;
+    --border: #DCE5E0;
+    --border-strong: #AFC0B6;
+    --border-input: #6C8176;
+    --text-strong: #0A0F0D;
+    --text: #1A2620;
+    --text-soft: #3A4A42;
+    --muted: #55695F;
+    --accent: #0A7A47;
+    --accent-hover: #086339;
+    --accent-ink: #FFFFFF;
+    --link: #0A7A47;
+    --link-hover: #086339;
+    --focus: #0A7A47;
+    --success: #0A7A47;
+    --warning: #8A5A00;
+    --error: #B42318;
+    --selection: rgba(10, 122, 71, 0.2);
+  }
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F7F5;
+  --surface: #FFFFFF;
+  --surface-raised: #EAF0EC;
+  --border: #DCE5E0;
+  --border-strong: #AFC0B6;
+  --border-input: #6C8176;
+  --text-strong: #0A0F0D;
+  --text: #1A2620;
+  --text-soft: #3A4A42;
+  --muted: #55695F;
+  --accent: #0A7A47;
+  --accent-hover: #086339;
+  --accent-ink: #FFFFFF;
+  --link: #0A7A47;
+  --link-hover: #086339;
+  --focus: #0A7A47;
+  --success: #0A7A47;
+  --warning: #8A5A00;
+  --error: #B42318;
+  --selection: rgba(10, 122, 71, 0.2);
+}
+
+/* Type */
 :root {
-  /* ——— Swiss palette (light) ——— */
-  --paper: #FAFAF7;          /* warm off-white, the "stock" color */
-  --paper-2: #F2F2EC;         /* slightly darker for footer/alt surfaces */
-  --ink: #0A0A0A;             /* near-black */
-  --ink-2: #1A1A1A;           /* body text one tick lighter than headlines */
-  --ink-3: #444444;           /* paragraph body */
-  --muted: #6E6E6E;           /* metadata, captions */
-  --muted-2: #9A9A92;          /* placeholders, faint labels */
-  --rule: #E3E3DC;            /* hairlines */
-  --accent: #E5361C;          /* vermillion — single accent, use sparingly */
-  --accent-hover: #FF4826;    /* accent on hover (slightly hotter) */
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
-  /* Map Swiss paper/ink to existing background/foreground so the rest of the
-   * app (pages that still use these tokens) flows along nicely. */
-  --background: var(--paper);
-  --foreground: var(--ink);
-
-  /* Legacy tokens — kept for non-home pages until they're ported. */
-  --muted-foreground: #475569;
-  --card: rgba(255, 255, 255, 0.85);
-  --card-strong: rgba(255, 255, 255, 0.95);
-  --card-border: rgba(15, 23, 42, 0.08);
-  --grid-line: rgba(226, 232, 240, 0.60);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 20px 45px rgba(2, 6, 23, 0.08);
-  --shadow-strong: 0 4px 12px rgba(0, 0, 0, 0.08), 0 30px 70px rgba(2, 6, 23, 0.12);
-  --glow-1: rgba(59, 130, 246, 0.15);
-  --glow-2: rgba(99, 102, 241, 0.12);
-  --glow-3: rgba(14, 165, 233, 0.10);
+  /* desktop scale */
+  --fs-display: 44px;  --lh-display: 1.12; --ls-display: -0.04em;
+  --fs-h1: 30px;       --lh-h1: 1.2;       --ls-h1: -0.03em;
+  --fs-h2: 18px;       --lh-h2: 1.35;      --ls-h2: -0.02em;
+  --fs-dek: 18px;      --lh-dek: 1.6;
+  --fs-body: 17px;     --lh-body: 1.65;
+  --fs-label: 13px;    --lh-label: 1.4;    --ls-label: 0.01em;
+  --fs-meta: 12px;     --lh-meta: 1.4;
+  --fs-ui: 14px;       --lh-ui: 1;
 }
-
-/* Theme inline mapping — expose variables to Tailwind and register the fonts. */
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-/* System dark mode — Swiss but inverted. Ink becomes paper, paper becomes ink.
- * Accent stays the same (vermillion reads well on both). */
-@media (prefers-color-scheme: dark) {
+@media (max-width: 640px) {
   :root {
-    --paper: #0A0A0A;
-    --paper-2: #151515;
-    --ink: #FAFAF7;
-    --ink-2: #E5E5E0;
-    --ink-3: #C5C5BD;
-    --muted: #9A9A92;
-    --muted-2: #6E6E6E;
-    --rule: #262626;
-    --accent: #FF4826;         /* slightly punchier on dark backgrounds */
-    --accent-hover: #FF6240;
-
-    --background: var(--paper);
-    --foreground: var(--ink);
-
-    /* Legacy tokens for other pages. */
-    --muted-foreground: #94a3b8;
-    --card: rgba(15, 23, 42, 0.60);
-    --card-strong: rgba(15, 23, 42, 0.85);
-    --card-border: rgba(148, 163, 184, 0.15);
-    --grid-line: rgba(148, 163, 184, 0.08);
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.25), 0 18px 40px rgba(0, 0, 0, 0.35);
-    --shadow-strong: 0 8px 24px rgba(0, 0, 0, 0.35), 0 26px 70px rgba(0, 0, 0, 0.45);
-    --glow-1: rgba(59, 130, 246, 0.10);
-    --glow-2: rgba(99, 102, 241, 0.08);
-    --glow-3: rgba(14, 165, 233, 0.06);
+    --fs-display: 30px; --lh-display: 1.15;
+    --fs-h1: 22px;      --lh-h1: 1.25;
+    --fs-h2: 17px;      --lh-h2: 1.35;
+    --fs-dek: 16px;     --lh-dek: 1.6;
+    --fs-body: 16px;    --lh-body: 1.65;
+    --fs-label: 12px;   /* never below 12px */
+    --fs-meta: 12px;
+    --fs-ui: 15px;      /* 44px tap targets */
   }
 }
 
-/* --- Base page defaults --- */
+/* Shape and focus */
+:root {
+  --radius: 3px;
+  --focus-ring: 2px solid var(--focus);
+  --focus-offset: 2px;
+}
+::selection { background: var(--selection); }
+:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+
+
+/* Names still used by pages outside the home and issue layouts. */
+:root {
+  --paper: var(--bg);
+  --paper-2: var(--surface);
+  --ink: var(--text-strong);
+  --ink-2: var(--text);
+  --ink-3: var(--text-soft);
+  --muted-2: var(--muted);
+  --rule: var(--border);
+  --background: var(--bg);
+  --foreground: var(--text);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-input: var(--border-input);
+  --color-text-strong: var(--text-strong);
+  --color-text: var(--text);
+  --color-text-soft: var(--text-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-link: var(--link);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius-sm: 3px;
+}
+
 html,
 body {
   height: 100%;
 }
 
 html {
-  color-scheme: light dark; /* makes form controls match theme */
-  scroll-behavior: smooth; /* Smooth scrolling for anchors */
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Sensible defaults */
 * {
   box-sizing: border-box;
 }
 
-/* Base anchor reset — in @layer base so Tailwind text-* utilities can override
- * it. Unlayered rules beat layered utilities, which previously made every
- * `<a class="text-[var(--paper)]">` silently inherit black from body. */
 @layer base {
   a {
     color: inherit;
@@ -115,23 +183,6 @@ body {
   }
 }
 
-::selection {
-  background: rgba(59, 130, 246, 0.25);
-}
-
-/* Accessibility: Improved focus styles */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible,
-[role="button"]:focus-visible {
-  outline: 2px solid rgba(99, 102, 241, 0.6);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Skip-to-content link: visually hidden until focused */
 .sr-only-focusable {
   position: absolute;
   width: 1px;
@@ -156,26 +207,15 @@ select:focus-visible,
   overflow: visible;
   clip: auto;
   white-space: normal;
-  background: var(--card-strong);
-  border: 2px solid rgba(99, 102, 241, 0.6);
-  border-radius: 0.5rem;
-  box-shadow: var(--shadow-strong);
-  color: var(--foreground);
+  background: var(--surface);
+  border: var(--focus-ring);
+  border-radius: var(--radius);
+  color: var(--text);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-/* Gradient text fallback for non-WebKit browsers */
-@supports not (background-clip: text) {
-  .bg-clip-text {
-    -webkit-text-fill-color: unset;
-    background: none !important;
-    color: var(--foreground);
-  }
-}
-
-/* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -187,101 +227,37 @@ select:focus-visible,
   }
 }
 
-/* --- Small utility helpers (use in components) --- */
 .text-muted {
-  color: var(--muted-foreground);
+  color: var(--muted);
 }
 
-/* Card surface: consistent in both modes */
-.card-surface {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 1rem; /* 16px */
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
-}
-
-/* Slightly stronger card for hero/curiosity sections */
+.card-surface,
 .card-surface-strong {
-  background: var(--card-strong);
-  border: 1px solid var(--card-border);
-  border-radius: 1.5rem; /* 24px */
-  box-shadow: var(--shadow-strong);
-  backdrop-filter: blur(16px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
-/* Glow background block you can reuse */
-.glow-bg {
-  background: radial-gradient(
-    circle at 50% 20%,
-    var(--glow-1),
-    transparent 55%
-  ),
-  radial-gradient(
-    circle at 75% 30%,
-    var(--glow-2),
-    transparent 55%
-  );
-}
-
-/* --- Grid background pattern (works in both modes) --- */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-}
-
-/* --- Animation utilities --- */
 @keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes shake {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  10%, 30%, 50%, 70%, 90% {
-    transform: translateX(-4px);
-  }
-  20%, 40%, 60%, 80% {
-    transform: translateX(4px);
-  }
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+  20%, 40%, 60%, 80% { transform: translateX(4px); }
 }
 
 .animate-fade-in {
   opacity: 0;
   animation: fade-in 0.5s ease-out forwards;
   animation-fill-mode: both;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 8s ease-in-out infinite;
 }
 
 .animate-scale-in {
@@ -294,7 +270,6 @@ select:focus-visible,
   animation: shake 0.4s ease-in-out;
 }
 
-/* --- Scroll to top button --- */
 .scroll-to-top {
   position: fixed;
   bottom: 2rem;
@@ -305,37 +280,32 @@ select:focus-visible,
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: var(--card-strong);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
   cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(12px);
 }
 
 .scroll-to-top:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-strong);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-.scroll-to-top:active {
-  transform: translateY(-2px);
-}
-
-/* --- Legal page prose styling (Swiss tokens) --- */
 .prose-legal h2 {
-  font-size: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-h2);
   font-weight: 700;
+  letter-spacing: var(--ls-h2);
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  color: var(--ink);
+  color: var(--text-strong);
 }
 
 .prose-legal p {
   margin-bottom: 1.5rem;
   line-height: 1.75;
-  color: var(--ink-3);
+  color: var(--text-soft);
 }
 
 .prose-legal ul {
@@ -343,7 +313,7 @@ select:focus-visible,
   list-style-position: outside;
   margin-left: 1.25rem;
   margin-bottom: 1.5rem;
-  color: var(--ink-3);
+  color: var(--text-soft);
 }
 
 .prose-legal ul li {
@@ -351,24 +321,19 @@ select:focus-visible,
 }
 
 .prose-legal a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: color 0.2s ease;
 }
 
 .prose-legal a:hover {
-  color: var(--accent-hover);
-}
-
-.prose-legal a:visited {
-  color: var(--muted);
+  color: var(--link-hover);
 }
 
 .prose-legal hr {
   border: none;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--border);
   margin: 2rem 0;
 }
 
@@ -378,107 +343,35 @@ select:focus-visible,
 }
 
 .prose-legal strong {
-  color: var(--ink);
+  color: var(--text-strong);
   font-weight: 700;
 }
 
-/* ——————————————————————————————————————————————
- * Swiss system — utility classes for the redesigned home.
- * Used in components/home/HomeSections.tsx and surrounding chrome.
- * —————————————————————————————————————————————— */
-
-/* Mono label — uppercase, tracked, used for kickers, datelines, sources. */
 .label-mono {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: none;
   color: var(--muted);
 }
-.label-mono--ink { color: var(--ink); }
+.label-mono--ink { color: var(--text); }
 .label-mono--accent { color: var(--accent); }
 
-.rule-ink { border-color: var(--ink); }
-.rule-hairline { border-color: var(--rule); }
-
-/* Pulsing live dot — used next to "LIVE · TODAY'S EDITION" in the hero. */
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(229, 54, 28, 0.18);
-  animation: live-pulse 1.8s ease-in-out infinite;
-  display: inline-block;
-}
-@keyframes live-pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(229, 54, 28, 0.18); }
-  50%      { box-shadow: 0 0 0 7px rgba(229, 54, 28, 0.08); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .live-dot { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark-cursor {
+    animation: wordmark-blink 1.06s steps(1, end) infinite;
+  }
 }
 
-/* Drop cap — first-letter treatment on the lead story body. */
-.drop-cap::first-letter {
-  font-weight: 800;
-  font-size: 3.5em;
-  line-height: 0.9;
-  float: left;
-  padding: 6px 10px 0 0;
-  color: var(--accent);
-  letter-spacing: -0.04em;
+@keyframes wordmark-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
-/* Inline subscribe input — sharp corners, border, vermillion hover on submit. */
-.swiss-subscribe {
-  display: flex;
-  gap: 0;
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
-  background: var(--paper);
-  overflow: hidden;
-}
-.swiss-subscribe input {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  padding: 16px 18px;
-  font: 500 15px/1.2 var(--font-inter, system-ui), sans-serif;
-  color: var(--ink);
-  outline: none;
-  min-width: 0;
-}
-.swiss-subscribe input::placeholder { color: var(--muted-2); }
-.swiss-subscribe button,
-.swiss-subscribe [type="submit"] {
-  border: 0;
-  background: var(--ink);
-  color: var(--paper);
-  font: 600 14px/1 var(--font-inter, system-ui), sans-serif;
-  letter-spacing: 0.02em;
-  padding: 0 24px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: background .15s ease;
-  white-space: nowrap;
-}
-.swiss-subscribe button:hover,
-.swiss-subscribe [type="submit"]:hover {
-  background: var(--accent);
-}
-.swiss-subscribe--dark {
-  background: transparent;
-  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
-}
-.swiss-subscribe--dark button,
-.swiss-subscribe--dark [type="submit"] {
-  background: var(--accent);
-}
-.swiss-subscribe--dark button:hover,
-.swiss-subscribe--dark [type="submit"]:hover {
-  background: var(--accent-hover);
+/* next/font variables win over the token font stacks. */
+:root {
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }

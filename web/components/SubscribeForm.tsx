@@ -38,7 +38,15 @@ function ShareLink({
   );
 }
 
-export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: { source?: string; idPrefix?: string }) {
+export function SubscribeForm({
+  source = "homepage",
+  idPrefix = "subscribe",
+  variant = "panel",
+}: {
+  source?: string;
+  idPrefix?: string;
+  variant?: "panel" | "bar";
+}) {
   const searchParams = useSearchParams();
 
   const subscribedFlag = searchParams.get("subscribed");
@@ -46,10 +54,10 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
   const referralCode = searchParams.get("ref"); // Capture referral code from URL
 
   const bannerMessage = useMemo(() => {
-    if (subscribedFlag === "1") return "✅ Confirmed. You're subscribed.";
-    if (subscribedFlag === "0") return "⚠️ That confirmation link didn't work. Try subscribing again.";
-    if (unsubscribedFlag === "1") return "✅ You've been unsubscribed.";
-    if (unsubscribedFlag === "0") return "⚠️ Unsubscribe link didn't work.";
+    if (subscribedFlag === "1") return "Confirmed. You're subscribed.";
+    if (subscribedFlag === "0") return "That confirmation link didn't work. Try subscribing again.";
+    if (unsubscribedFlag === "1") return "You've been unsubscribed.";
+    if (unsubscribedFlag === "0") return "Unsubscribe link didn't work.";
     return null;
   }, [subscribedFlag, unsubscribedFlag]);
 
@@ -162,10 +170,7 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
     <div className="w-full">
       {bannerMessage && (
         <div
-          className="mb-5 rounded-[2px] px-4 py-3 text-sm font-medium
-                        border border-[var(--ink)]
-                        text-[var(--ink)]
-                        animate-fade-in"
+          className="mb-5 animate-fade-in rounded-[3px] border border-[var(--border-strong)] px-4 py-3 text-sm font-medium text-[var(--text)]"
           role="status"
           aria-live="polite"
         >
@@ -181,7 +186,7 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
         >
           Email address
         </label>
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className={variant === "bar" ? "flex flex-col gap-2.5 sm:flex-row sm:items-center" : "flex flex-col gap-2.5"}>
           <div className={`relative flex-1 ${status === "error" ? "animate-shake" : ""}`}>
             <Input
               id={`${idPrefix}-email`}
@@ -212,7 +217,7 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
             type="submit"
             disabled={status === "loading"}
             size="lg"
-            className="min-w-[140px] sm:min-w-[120px]"
+            className={variant === "bar" ? "w-full shrink-0 sm:w-auto" : "w-full"}
           >
             {status === "loading" ? (
               <>
@@ -233,7 +238,7 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
           id={`${idPrefix}-feedback`}
           role="alert"
           aria-live="assertive"
-          className={`${cardClasses()} mt-5 px-4 py-3 text-sm font-medium flex items-center justify-center gap-2 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800 animate-shake`}
+          className={`${cardClasses()} mt-5 flex animate-shake items-center justify-center gap-2 border-[var(--error)] px-4 py-3 text-sm font-medium text-[var(--error)]`}
         >
           <AlertCircle className="h-4 w-4 flex-shrink-0 animate-pulse" />
           <span>{message}</span>
@@ -248,14 +253,14 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
           aria-live="polite"
           className={`${cardClasses()} mt-5 p-4 text-left animate-fade-in`}
         >
-          <div className="flex items-center gap-2 text-sm font-medium text-green-700 dark:text-green-300">
+          <div className="flex items-center gap-2 text-sm font-medium text-[var(--success)]">
             <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
             <span>{message}</span>
           </div>
 
           {referralUrl && (
             <>
-              <p className="mt-3 text-sm font-semibold text-[var(--ink)]">
+              <p className="mt-3 text-sm font-semibold text-[var(--text-strong)]">
                 Share The Payments Nerd
               </p>
               <p className="mt-1 text-xs text-[var(--muted)]">
@@ -268,7 +273,7 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
                 readOnly
                 value={referralUrl}
                 onClick={() => referralInputRef.current?.select()}
-                className="mt-3 w-full rounded-[2px] border border-[var(--rule)] bg-[var(--paper-2)] px-3 py-2 text-xs text-[var(--ink-3)] select-all cursor-text"
+                className="mt-3 w-full cursor-text select-all rounded-[3px] border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--text-soft)]"
               />
 
               <div className="mt-3 flex flex-wrap gap-2">
@@ -301,9 +306,11 @@ export function SubscribeForm({ source = "homepage", idPrefix = "subscribe" }: {
       )}
 
       {/* Footer text */}
-      <p className="label-mono mt-4">
-        Free · Weekday mornings · Unsubscribe in one click
-      </p>
+      {variant === "panel" ? (
+        <p className="mt-3 font-mono text-[12px] leading-[1.5] text-[var(--muted)]">
+          free · unsubscribe in one click
+        </p>
+      ) : null}
     </div>
   );
 }
