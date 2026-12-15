@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { stripInternalNotes } from "@/lib/internalNotes";
 import { ensureHttps } from "@/lib/publicationNames";
 
 export interface Source {
@@ -73,6 +74,14 @@ function pad(index: number) {
   return String(index).padStart(2, "0");
 }
 
+function cleanStory(story: NewsItem): NewsItem {
+  return {
+    ...story,
+    title: stripInternalNotes(story.title),
+    body: stripInternalNotes(story.body),
+  };
+}
+
 function PanelMeta({
   index,
   total,
@@ -96,7 +105,7 @@ function PanelMeta({
         href={ensureHttps(sourceUrl)}
         target="_blank"
         rel="noopener noreferrer"
-        className="shrink-0 text-right hover:text-[var(--link)]"
+        className="inline-flex shrink-0 items-center py-3 text-right hover:text-[var(--link)]"
       >
         src: {sourceName} ↗
       </a>
@@ -134,27 +143,28 @@ export function LeadPanel({
   story: NewsItem;
   total: number;
 }) {
+  const clean = cleanStory(story);
   return (
     <article className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
       <PanelMeta
         index={1}
         total={total}
-        sourceName={story.source.name}
-        sourceUrl={story.source.url}
+        sourceName={clean.source.name}
+        sourceUrl={clean.source.url}
         lead
       />
       <div className="px-[18px] py-5 sm:px-6 sm:py-[26px]">
         <h1 className="font-mono text-[length:var(--fs-h1)] font-bold leading-[var(--lh-h1)] tracking-[var(--ls-h1)] text-[var(--text-strong)]">
-          {story.title}
+          {clean.title}
         </h1>
         <p className="mt-4 font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
-          {story.body}
+          {clean.body}
         </p>
         <a
-          href={ensureHttps(story.source.url)}
+          href={ensureHttps(clean.source.url)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-block font-mono text-[length:var(--fs-label)] font-medium leading-none text-[var(--link)] underline decoration-1 underline-offset-4"
+          className="mt-5 inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] font-medium leading-none text-[var(--link)] underline decoration-1 underline-offset-4"
         >
           read the source ↗
         </a>
@@ -203,19 +213,20 @@ function StoryPanel({
   index: number;
   total: number;
 }) {
+  const clean = cleanStory(story);
   return (
     <article className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
       <PanelMeta
         index={index}
         total={total}
-        sourceName={story.source.name}
-        sourceUrl={story.source.url}
+        sourceName={clean.source.name}
+        sourceUrl={clean.source.url}
       />
       <div className="px-[18px] py-5 sm:px-6 sm:py-[26px]">
         <h2 className="mb-2.5 mt-2 font-mono text-[length:var(--fs-h2)] font-semibold leading-[var(--lh-h2)] tracking-[var(--ls-h2)] text-[var(--text-strong)]">
-          {story.title}
+          {clean.title}
         </h2>
-        <p className="font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">{story.body}</p>
+        <p className="font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">{clean.body}</p>
       </div>
     </article>
   );
@@ -228,6 +239,7 @@ function StoryRow({
   story: NewsItem;
   index: number;
 }) {
+  const clean = cleanStory(story);
   return (
     <div className="grid grid-cols-[34px_1fr] gap-1.5 border-b border-[var(--border)] px-5 py-[18px] last:border-b-0">
       <div className="font-mono text-[length:var(--fs-label)] font-medium text-[var(--accent)]">
@@ -235,15 +247,15 @@ function StoryRow({
       </div>
       <div>
         <h2 className="mb-2 font-mono text-[17px] font-semibold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)]">
-          {story.title}
+          {clean.title}
         </h2>
         <a
-          href={ensureHttps(story.source.url)}
+          href={ensureHttps(clean.source.url)}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[12px] leading-snug text-[var(--muted)] hover:text-[var(--link)]"
+          className="inline-flex items-center py-3 font-mono text-[12px] leading-snug text-[var(--muted)] hover:text-[var(--link)]"
         >
-          src: {story.source.name} ↗
+          src: {clean.source.name} ↗
         </a>
       </div>
     </div>
@@ -310,6 +322,82 @@ export function StoryList({
       <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
         {stories.map((story, index) => (
           <StoryRow key={story.title} story={story} index={start + index} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function PerspectiveLine({ text }: { text?: string | null }) {
+  const clean = text ? stripInternalNotes(text).trim() : "";
+  if (!clean) return null;
+  return (
+    <p className="mb-4 font-sans text-[17px] leading-[1.55] text-[var(--text-soft)]">{clean}</p>
+  );
+}
+
+export function CuriosityPanel({ curiosity }: { curiosity?: Curiosity | null }) {
+  const text = curiosity?.text ? stripInternalNotes(curiosity.text).trim() : "";
+  if (!text) return null;
+
+  return (
+    <section className="mt-[30px] rounded-[3px] border border-dashed border-[var(--border-strong)] px-6 py-[22px] sm:mt-11">
+      <p className="font-mono text-[12px] leading-snug text-[var(--muted)]">did you know</p>
+      <p className="mt-2.5 font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">{text}</p>
+      {curiosity?.source?.url ? (
+        <a
+          href={ensureHttps(curiosity.source.url)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex min-h-11 items-center font-mono text-[12px] text-[var(--link)]"
+        >
+          {curiosity.source.name} ↗
+        </a>
+      ) : null}
+    </section>
+  );
+}
+
+export function WhatsHotPanel({ items }: { items?: WhatsHotItem[] | null }) {
+  const visible = (items ?? [])
+    .map((item) => ({ ...item, description: stripInternalNotes(item.description).trim() }))
+    .filter((item) => item.description.length > 0);
+  if (visible.length === 0) return null;
+
+  return (
+    <section className="mt-[30px] sm:mt-11">
+      <h2 className="mb-3 font-mono text-[12px] font-medium leading-snug text-[var(--muted)]">
+        what&apos;s hot
+      </h2>
+      <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
+        {visible.map((item) => (
+          <div
+            key={`${item.company}-${item.type}-${item.description}`}
+            className="grid grid-cols-[34px_1fr] gap-1.5 border-b border-[var(--border)] px-5 py-[18px] last:border-b-0"
+          >
+            <div className="text-[20px] leading-none" aria-hidden="true">
+              {item.flag}
+            </div>
+            <div>
+              <p className="font-mono text-[17px] font-semibold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)]">
+                {item.company}{" "}
+                <span className="text-[12px] font-medium text-[var(--muted)]">({item.type})</span>
+              </p>
+              <p className="mt-1.5 font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">
+                {item.description}
+              </p>
+              {item.source_url ? (
+                <a
+                  href={ensureHttps(item.source_url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-11 items-center font-mono text-[12px] text-[var(--link)]"
+                >
+                  read more ↗
+                </a>
+              ) : null}
+            </div>
+          </div>
         ))}
       </div>
     </section>

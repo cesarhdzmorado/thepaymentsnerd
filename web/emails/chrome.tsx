@@ -13,11 +13,11 @@ export const emailHeadCss = `${emailResponsiveCss}\n${emailDarkModeCss}`;
 export const pageStyle = {
   margin: "0",
   padding: "0",
-  backgroundColor: "#E6ECE8",
 };
 
 export const frameStyle = {
   width: "100%",
+  maxWidth: "none",
   backgroundColor: "#E6ECE8",
   padding: "28px 12px",
 };
@@ -75,7 +75,7 @@ export function EmailHeader({ meta }: { meta?: string }) {
         borderBottom: "3px solid #3DF28F",
       }}
     >
-      <Link href={SITE} style={{ textDecoration: "none" }}>
+      <Link href={SITE} style={{ color: "#F1F8F4", textDecoration: "none" }}>
         <Img
           className="hdr-img"
           src={WORDMARK_DARK}

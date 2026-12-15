@@ -12,7 +12,7 @@ function shortDate(iso: string) {
 }
 
 const ghost =
-  "inline-flex shrink-0 items-center whitespace-nowrap rounded-[3px] border border-[var(--border-strong)] bg-transparent px-3 py-2.5 font-mono text-[13px] font-medium leading-none text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]";
+  "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[3px] border border-[var(--border-strong)] bg-transparent px-3 py-2.5 font-mono text-[13px] font-medium leading-none text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]";
 
 export function IssuePager({
   prevDate,

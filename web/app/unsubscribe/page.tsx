@@ -68,10 +68,10 @@ function UnsubscribeContent() {
     return (
       <UnsubscribeShell>
         <Card strong className="w-full p-8 text-center sm:p-10">
-          <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="mb-4 text-2xl font-bold text-[var(--text-strong)]">
             Invalid Link
           </h1>
-          <p className="mb-6 text-slate-600 dark:text-slate-300">
+          <p className="mb-6 text-[var(--text-soft)]">
             This unsubscribe link is invalid or has expired.
           </p>
           <Link
@@ -104,13 +104,13 @@ function UnsubscribeContent() {
               />
             </svg>
           </div>
-          <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h1 className="mb-4 text-2xl font-bold text-[var(--text-strong)]">
             You&apos;ve Been Unsubscribed
           </h1>
-          <p className="mb-6 text-slate-600 dark:text-slate-300">
+          <p className="mb-6 text-[var(--text-soft)]">
             You will no longer receive emails from The Payments Nerd.
           </p>
-          <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mb-6 text-sm text-[var(--muted)]">
             Changed your mind? You can always resubscribe at our homepage.
           </p>
           <Link
@@ -135,10 +135,10 @@ function UnsubscribeContent() {
   return (
     <UnsubscribeShell>
       <Card strong className="w-full p-8 sm:p-10">
-        <h1 className="mb-4 text-center text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="mb-4 text-center text-2xl font-bold text-[var(--text-strong)]">
           Unsubscribe from The Payments Nerd?
         </h1>
-        <p className="mb-6 text-center text-slate-600 dark:text-slate-300">
+        <p className="mb-6 text-center text-[var(--text-soft)]">
           We&apos;re sorry to see you go! You will no longer receive our daily payments insights.
         </p>
 
@@ -150,7 +150,7 @@ function UnsubscribeContent() {
 
         {/* Optional: Help us improve section */}
         <div className="mb-6 text-left">
-          <p className="mb-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+          <p className="mb-3 text-sm font-medium text-[var(--text)]">
             Help us improve (optional):
           </p>
           <div className="space-y-2">
@@ -162,16 +162,16 @@ function UnsubscribeContent() {
                   value={r.value}
                   checked={reason === r.value}
                   onChange={(e) => setReason(e.target.value)}
-                  className="h-4 w-4 border-slate-300 text-blue-600 focus:ring-blue-500 dark:border-slate-600"
+                  className="h-4 w-4 border-[var(--border-input)] accent-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
                 />
-                <span className="text-sm text-slate-700 dark:text-slate-300">{r.label}</span>
+                <span className="text-sm text-[var(--text)]">{r.label}</span>
               </label>
             ))}
           </div>
 
           {/* Optional feedback textarea */}
           <div className="mt-4">
-            <label htmlFor="feedback" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="feedback" className="mb-2 block text-sm font-medium text-[var(--text)]">
               Any additional thoughts? (optional)
             </label>
             <textarea
@@ -179,9 +179,7 @@ function UnsubscribeContent() {
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}
               rows={3}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
-                         text-slate-900 placeholder:text-slate-500 focus:border-transparent focus:ring-2 focus:ring-blue-500
-                         dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
+              className="w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-strong)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
               placeholder="Tell us what we could do better..."
             />
           </div>
@@ -203,9 +201,9 @@ function UnsubscribeContent() {
           </Link>
         </div>
 
-        <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-6 text-center text-xs text-[var(--muted)]">
           If you&apos;re having trouble, please contact us at{" "}
-          <a href="mailto:cesar@thepaymentsnerd.co" className="text-blue-600 hover:underline dark:text-cyan-300">
+          <a href="mailto:cesar@thepaymentsnerd.co" className="text-[var(--link)] hover:underline">
             cesar@thepaymentsnerd.co
           </a>
         </p>
@@ -218,7 +216,7 @@ export default function UnsubscribePage() {
   return (
     <Suspense fallback={
       <UnsubscribeShell>
-        <Card className="w-full p-8 text-center text-slate-600 dark:text-slate-300">
+        <Card className="w-full p-8 text-center text-[var(--text-soft)]">
           Loading...
         </Card>
       </UnsubscribeShell>

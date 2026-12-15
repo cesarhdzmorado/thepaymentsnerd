@@ -130,7 +130,6 @@
   --foreground: var(--text);
 }
 
-/* Tailwind v4: add after the token block in globals.css */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

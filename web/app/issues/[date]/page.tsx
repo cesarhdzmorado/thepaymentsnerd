@@ -6,10 +6,13 @@ import { Footer } from "@/components/Footer";
 import { IssuePager } from "@/components/IssuePager";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import {
+  CuriosityPanel,
   EditionStatus,
   LeadPanel,
+  PerspectiveLine,
   StoryList,
   TomorrowNote,
+  WhatsHotPanel,
   editionTitleDate,
   nextIssueWeekday,
 } from "@/components/home/HomeSections";
@@ -94,8 +97,8 @@ export default async function IssuePage({ params }: IssuePageProps) {
           currentDate={date}
         />
         <div className="mt-7">
+          <PerspectiveLine text={newsletter.content.perspective} />
           {lead ? <LeadPanel story={lead} total={stories.length} /> : null}
-          <StoryList stories={rest} total={stories.length} />
         </div>
         <div className="mt-9 flex flex-col gap-4 rounded-[3px] border border-[var(--border)] bg-[var(--surface)] p-[18px] sm:flex-row sm:items-center sm:justify-between sm:px-[22px]">
           <div className="min-w-0">
@@ -112,6 +115,9 @@ export default async function IssuePage({ params }: IssuePageProps) {
             </Suspense>
           </div>
         </div>
+        <StoryList stories={rest} total={stories.length} />
+        <CuriosityPanel curiosity={newsletter.content.curiosity} />
+        <WhatsHotPanel items={newsletter.content.whats_hot} />
         <TomorrowNote weekday={nextIssueWeekday(date)} />
       </div>
       <Footer />

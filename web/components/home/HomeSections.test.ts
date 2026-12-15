@@ -28,5 +28,10 @@ describe("HomeSections console layout", () => {
     expect(fileContent).toContain("also worth knowing");
     expect(fileContent).toContain("sm:grid sm:grid-cols-2");
     expect(fileContent).toContain("sm:hidden");
+    expect(fileContent).toContain("export function PerspectiveLine");
+    expect(fileContent).toContain("did you know");
+    expect(fileContent).toContain("what&apos;s hot");
+    expect(fileContent).toContain("grid-cols-[34px_1fr]");
+    expect(fileContent).toContain("read more ↗");
   });
 });

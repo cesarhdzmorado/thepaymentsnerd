@@ -6,10 +6,13 @@ import path from "path";
 import { Footer } from "@/components/Footer";
 import {
   AlsoWorthKnowing,
+  CuriosityPanel,
   EditionStatus,
   LeadPanel,
+  PerspectiveLine,
   SubscribePanel,
   TomorrowNote,
+  WhatsHotPanel,
   editionStatusDate,
   nextIssueWeekday,
 } from "@/components/home/HomeSections";
@@ -140,7 +143,10 @@ export default async function HomePage({
         </p>
 
         <div className="mt-5 grid items-start gap-4 sm:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] sm:gap-6">
-          {heroStory ? <LeadPanel story={heroStory} total={stories.length} /> : <div />}
+          <div className="min-w-0">
+            <PerspectiveLine text={newsletter.content.perspective} />
+            {heroStory ? <LeadPanel story={heroStory} total={stories.length} /> : null}
+          </div>
           <SubscribePanel proof={proof}>
             <Suspense fallback={null}>
               <SubscribeForm source="homepage" />
@@ -149,6 +155,8 @@ export default async function HomePage({
         </div>
 
         <AlsoWorthKnowing stories={quickHits} total={stories.length} />
+        <CuriosityPanel curiosity={newsletter.content.curiosity} />
+        <WhatsHotPanel items={newsletter.content.whats_hot} />
         <TomorrowNote weekday={nextIssueWeekday(newsletter.publication_date)} />
       </div>
 

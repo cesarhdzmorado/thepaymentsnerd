@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 
 const NAV_LINK =
-  "hidden font-mono text-[15px] font-medium text-[var(--muted)] hover:text-[var(--text)] sm:inline sm:text-[14px]";
+  "hidden font-mono text-[15px] font-medium text-[var(--muted)] hover:text-[var(--text)] md:inline md:text-[14px]";
 
 export function NavigationBar() {
   return (
@@ -12,9 +12,9 @@ export function NavigationBar() {
     >
       <div className="mx-auto flex h-[60px] max-w-[1180px] items-center justify-between gap-4 px-[18px] sm:h-[68px] sm:px-10">
         <Link href="/" aria-label="The Payments Nerd, home" className="min-w-0">
-          <Logo className="w-[176px] sm:w-[236px]" />
+          <Logo className="w-[176px] lg:w-[236px]" />
         </Link>
-        <div className="flex shrink-0 items-center gap-7">
+        <div className="flex shrink-0 items-center gap-4 lg:gap-7">
           <Link href="/archive" className={NAV_LINK}>
             archive
           </Link>

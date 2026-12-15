@@ -36,7 +36,7 @@ function FooterColumn({ heading, links }: { heading: string; links: FooterLink[]
       <ul>
         {links.map((link) => (
           <li key={link.name}>
-            <Link href={link.href} className="hover:text-[var(--text)]">
+            <Link href={link.href} className="inline-flex min-h-11 items-center hover:text-[var(--text)]">
               {link.name}
             </Link>
           </li>
@@ -48,7 +48,7 @@ function FooterColumn({ heading, links }: { heading: string; links: FooterLink[]
 
 export function Footer() {
   return (
-    <footer className="relative left-1/2 mt-14 w-screen -translate-x-1/2 border-t border-[var(--border)]">
+    <footer className="relative mt-14 w-full border-t border-[var(--border)]">
       <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-7 px-[18px] py-8 font-mono text-[length:var(--fs-label)] leading-[2] text-[var(--muted)] sm:px-10 sm:py-[34px] md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
           <Logo className="w-[190px]" />
