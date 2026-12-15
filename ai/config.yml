@@ -266,6 +266,27 @@ current_trends:
       - "European Payments Council"
     watch_for: "Issuance decision versus political agreement; holding limits and fees; cash-acceptance rules; QR and payee-verification standards reused by the scheme; national infrastructure duties; and whether retail use, once live, displaces cards or cash."
     effective_priority: 7
+  - name: "EU/UK Payments Regulation"
+    weight: 7
+    last_reviewed: "2026-12-15"
+    added: "2026-12-15"
+    status: active
+    description: "EU and UK payments rules shape fraud liability, fees, access and competition for banks, payment firms and platforms. On 15 December 2026 the European Parliament approved the updated EU payment services rules, set out in the Payment Services Regulation (PSR) and the third Payment Services Directive (PSD3): providers that fail to apply appropriate fraud prevention will be liable for customers' losses, customers must be told all charges before paying, and shops will be able to offer cash withdrawals without a purchase. For the next edition, look for coverage of that vote and its consequences, including liability for fraud, platform responsibility and the steps to entry into force. Judge follow-up stories by the legal text and what it changes for providers and customers."
+    signals:
+      - "PSD3"
+      - "PSR"
+      - "fraud liability"
+      - "payee verification"
+      - "interchange"
+    companies_to_watch:
+      - "European Parliament"
+      - "European Commission"
+      - "European Banking Authority"
+      - "Financial Conduct Authority"
+    watch_for: "Publication of PSD3 and PSR in the Official Journal and entry into force; national transposition; fraud-liability and reimbursement duties for providers and online platforms; fee transparency; UK payments regulation from the FCA and the Payment Systems Regulator; and interchange or scheme-fee rulings."
+    momentum: 0
+    confidence: 0
+    effective_priority: 7
   - name: "Merchant Acquiring & Payment Orchestration"
     weight: 6
     last_reviewed: "2026-12-15"
@@ -347,7 +368,7 @@ current_trends:
       - "TrueLayer"
       - "Tink"
       - "Trustly"
-    watch_for: "Publication and substance of a revised US data-access rule; PSD3 and PSR; pay-by-bank adoption; enterprise API usage; pricing and margins; embedded-finance unit economics; consolidation; and measured card substitution at checkout."
+    watch_for: "Publication and substance of a revised US data-access rule; pay-by-bank adoption; enterprise API usage; pricing and margins; embedded-finance unit economics; consolidation; and measured card substitution at checkout."
 
     momentum: 24
     confidence: 70
