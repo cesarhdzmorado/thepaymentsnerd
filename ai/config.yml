@@ -119,7 +119,7 @@ news_freshness:
 #   python ai/scripts/trend_diff.py --old git:main --new ai/config.yml
 # ============================================================================
 trend_radar:
-  as_of: "2026-12-20"
+  as_of: "2026-12-15"
   review_frequency: monthly
   weight_semantics: "structural editorial importance, not story quotas"
 
@@ -135,7 +135,7 @@ theme_compiler:
 current_trends:
   - name: "Payment Fraud, Trust & Digital Identity"
     weight: 8
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-10-27"
     status: active
     description: "Detection capability, customer-data breaches, and payee verification are what currently change payment cost and liability. Banks and networks are buying detection tools, while verification of payee is being reused for new schemes. APP-scam reimbursement and passkeys stay in the background until an edition brings new loss, liability, or adoption figures. Boilerplate caveats about fraud losses are not evidence."
@@ -157,7 +157,7 @@ current_trends:
     effective_priority: 8
   - name: "Real-Time Payments & Cross-Border Infrastructure"
     weight: 8
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "Instant-payment systems are mature or scaling across major markets. Competition is shifting toward interoperability, recurring payments, request-to-pay, fraud controls, liquidity, and cross-border connectivity. Richer-data standards such as ISO 20022 did not appear in this review window, so treat them as background plumbing rather than an active story. Speed and cost claims still require corridor-level evidence, including for plain Pix rather than only Pix Automático."
@@ -179,7 +179,7 @@ current_trends:
     effective_priority: 8
   - name: "Stablecoins, Tokenized Money & Settlement"
     weight: 8
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "Stablecoins are moving beyond crypto-native activity into commercial payments, treasury, payouts, and programmable settlement. US rulemaking is under way under the GENIUS Act while MiCA shapes the European market. Judge adoption by recurring payment usage, economics, and interoperability rather than issuance or announced pilots."
@@ -201,7 +201,7 @@ current_trends:
     effective_priority: 8
   - name: "Banking Licences, Regulation & Market Access"
     weight: 7
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "Fintech expansion increasingly depends on licences, prudential and conduct requirements, and supervisory-grade controls. Banking licences can deepen deposits, lending, and primary-account relationships, while payment firms pursue direct acquiring and other infrastructure permissions. Regulatory capability can be both a moat and a growth constraint."
@@ -223,7 +223,7 @@ current_trends:
     effective_priority: 7
   - name: "Digital Wallets & Checkout Competition"
     weight: 7
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "Digital wallets lead global ecommerce by transaction value. Competition is shifting from wallet availability toward merchant conversion, authentication, repeat use, distribution, and the underlying funding rail. Card-backed wallets, account-to-account wallets, and ecosystem super-apps have different economics and adoption patterns."
@@ -244,7 +244,7 @@ current_trends:
     effective_priority: 7
   - name: "Digital Euro & Retail CBDC"
     weight: 7
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-12-20"
     status: active
     description: "The digital euro is a retail central-bank money project. It is not a stablecoin and it is not an existing instant-payment rail. Political agreement, scheme standards, and national build-out are advancing, while the ECB has not taken an issuance decision. Judge progress by the legal text, holding limits, fees, and bank distribution duties rather than by pilot dates."
@@ -261,7 +261,7 @@ current_trends:
     effective_priority: 7
   - name: "Merchant Acquiring & Payment Orchestration"
     weight: 6
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "Merchant payment providers are expanding across online acquiring, in-person acceptance, issuing, orchestration, lending, payouts, and embedded merchant banking. Unified commerce combines channels, data, and settlement while orchestration seeks better authorization performance and routing control. Economics and reliability matter more than feature breadth alone."
@@ -282,7 +282,7 @@ current_trends:
     effective_priority: 6
   - name: "Agentic Commerce & Autonomous Payments"
     weight: 6
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-10-27"
     status: active
     description: "AI agents are beginning to initiate commerce and payment workflows under delegated authority. Commerce protocols, agent authentication, and financial APIs aim to support automated checkout, invoices, transfers, and treasury. The market remains early, so announced integrations and pilots must be separated from repeatable production usage."
@@ -304,7 +304,7 @@ current_trends:
     effective_priority: 7
   - name: "BNPL & Embedded Credit"
     weight: 6
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "BNPL is becoming a regulated component of consumer credit, with broader wallet distribution and longer-duration products. Those products increase underwriting, funding, and loss sensitivity. Embedded-capital products also use payment data to connect merchant activity with financing decisions."
@@ -325,7 +325,7 @@ current_trends:
     effective_priority: 6
   - name: "Open Banking & Embedded Finance Infrastructure"
     weight: 6
-    last_reviewed: "2026-12-20"
+    last_reviewed: "2026-12-15"
     added: "2026-04-26"
     status: active
     description: "Open banking and embedded finance support account connectivity, payment initiation, verification, and financial distribution, but commercial development remains uneven. US CFPB Section 1033 compliance dates are stayed while the rule is reconsidered. Sustainable value depends on API reliability, data quality, regulatory access, adoption, and margins."

@@ -1,7 +1,7 @@
 # Raw trend_diff.py output after the 20 Dec radar edit
 # Run date: 2026-12-15
 # Old config: git:main (9 trends, last_reviewed 2026-10-27)
-# New config: working tree ai/config.yml (10 trends, as_of and last_reviewed 2026-12-20)
+# New config: working tree ai/config.yml (10 trends, as_of and last_reviewed 2026-12-15)
 # Commands: the config-header default (30 days) and the weekly compiler window (90 days).
 
 ===== python ai/scripts/trend_diff.py --old git:main --new ai/config.yml --days 30 =====
