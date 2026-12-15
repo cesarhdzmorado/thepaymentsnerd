@@ -192,15 +192,12 @@ export async function generateDailyNewsletterEmail({
     ?.map((item) => ({ ...item, description: stripInternalNotes(item.description) }))
     .filter((item) => item.description.trim().length > 0);
 
-  const formattedDate = new Date(`${publicationDate}T00:00:00`)
-    .toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    })
-    .replace(/,/g, "")
-    .toLowerCase();
+  const formattedDate = new Date(`${publicationDate}T00:00:00`).toLocaleDateString("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   // Ensure sources have https
   const processedNews = cleanNews.map((item, index) => {
@@ -229,7 +226,6 @@ export async function generateDailyNewsletterEmail({
   const html = await render(
     DailyNewsletter({
       formattedDate,
-      publicationDate,
       perspective: cleanPerspective,
       news: processedNews,
       curiosity: processedCuriosity,
