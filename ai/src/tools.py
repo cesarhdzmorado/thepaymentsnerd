@@ -22,6 +22,9 @@ MAX_RETRIES = 3
 RETRY_DELAY = 2  # seconds
 # 403 and 404 do not change on an immediate retry. 403 is a block, 404 is a missing URL.
 _TERMINAL_HTTP_STATUSES = {403, 404}
+# An HTML error page from one of these statuses is not valid XML. feedparser
+# reports that as a parse error, but the failure is transient and should be retried.
+_TRANSIENT_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
 _SEARCH_BACKOFF_SECONDS = (1, 2, 4)
 _SERPER_SEARCH_URL = "https://google.serper.dev/search"
 _BROWSER_USER_AGENT = (
@@ -245,6 +248,10 @@ def _feed_status(feed) -> Optional[int]:
     return status if isinstance(status, int) else None
 
 
+class _TransientFeedFailure(Exception):
+    """A feed host returned a retryable HTTP status, often with a non-XML body."""
+
+
 def _is_parse_error(exc: BaseException) -> bool:
     name = type(exc).__name__.lower()
     return "parse" in name or "sax" in name
@@ -296,6 +303,8 @@ def rss_tool(rss_feed_url: str) -> str:
                 )
                 _set_cached(("rss", rss_feed_url), output)
                 return output
+            if not entries and status in _TRANSIENT_HTTP_STATUSES:
+                raise _TransientFeedFailure(f"HTTP {status}")
             if not entries:
                 bozo = getattr(feed, "bozo_exception", None)
                 if bozo is not None:

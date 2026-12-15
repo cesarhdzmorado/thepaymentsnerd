@@ -127,6 +127,22 @@ class SourceFetchTests(unittest.TestCase):
         self.assertEqual(sleep.call_count, 2)
         self.assertIn("after 3 attempts", output)
 
+    def test_http_503_html_parse_error_is_retried(self):
+        """A gateway error page is not XML, but the status is transient."""
+        unavailable = _FeedResult(
+            status=503,
+            bozo_exception=type("SAXParseException", (Exception,), {})(
+                "not well-formed (invalid token)"
+            ),
+        )
+        with patch("ai.src.tools.feedparser.parse", return_value=unavailable) as parse, \
+                patch("ai.src.tools.time.sleep") as sleep:
+            output = rss_tool.invoke({"rss_feed_url": "https://www.bankingdive.com/feeds/news/"})
+        self.assertEqual(parse.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+        self.assertIn("after 3 attempts", output)
+        self.assertIn("HTTP 503", output)
+
     def test_scrape_403_uses_rss_evidence_and_does_not_retry(self):
         record_rss_entries(
             "https://www.finextra.com/rss/headlines.aspx",
