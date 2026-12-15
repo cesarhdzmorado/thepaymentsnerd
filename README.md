@@ -94,7 +94,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 ### Frontend (Next.js App)
 - **Framework:** Next.js 15.3.8 with App Router
 - **UI Library:** React 19
-- **Styling:** Tailwind CSS v4 with custom typography (Archivo, Inter)
+- **Styling:** Tailwind CSS v4 with Inter and JetBrains Mono (see DESIGN.md)
 - **Email Templates:** React Email components
 - **Icons:** Lucide React
 - **Analytics:** Vercel Analytics
