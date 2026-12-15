@@ -33,8 +33,20 @@ TPN_EDITOR_REASONING_EFFORT=none \
 python ai/scripts/editorial_selection_eval.py --strict
 ```
 
-Results are written as JSON and Markdown under `results/`. The manual GitHub
-Actions workflow uploads both files as an artifact.
+Results are written as JSON and Markdown under `results/`.
+
+## CI
+
+Every pull request runs a free offline check in
+`.github/workflows/editorial_eval_offline.yml`. It installs dependencies and
+grades the committed golden predictions with `--predictions` and `--skip-judge`.
+That job receives no `OPENAI_API_KEY` and no other paid secret.
+
+The paid selector and judge live in `.github/workflows/editorial_selection_eval.yml`.
+They run only when the `run-eval` label is added to a pull request, or when
+someone starts **Editorial selection eval** from the Actions tab
+(`workflow_dispatch`). That run uploads the JSON and Markdown reports as an
+artifact. The workflow has no push trigger, so commits to `main` do not start it.
 
 Test the grader without a model call:
 
