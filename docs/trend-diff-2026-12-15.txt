@@ -1,0 +1,61 @@
+# Raw trend_diff.py output
+# Run date: 2026-12-15
+# Old and new configs are the same file: git:main and working-tree ai/config.yml.
+# No trend wording, weights, or last_reviewed dates were changed.
+# Commands are the config-header default (30 days) and the weekly compiler window (90 days).
+
+===== python ai/scripts/trend_diff.py --old git:main --new ai/config.yml --days 30 =====
+
+Old config: 9 trends from git:main
+New config: 9 trends from ai/config.yml
+Loading newsletters from last 30 days...
+Loaded 29 newsletter snapshots
+
+
+## Trend-fire diff over 29 newsletters
+
+TREND                                                   |   OLD |   NEW |  DELTA
+----------------------------------------------------------------------------------
+Payment Fraud, Trust & Digital Identity                 |     4 |     4 |      0
+Agentic Commerce & Autonomous Payments                  |     3 |     3 |      0
+Digital Wallets & Checkout Competition                  |     2 |     2 |      0
+BNPL & Embedded Credit                                  |     1 |     1 |      0
+Stablecoins, Tokenized Money & Settlement               |    20 |    20 |      0
+Merchant Acquiring & Payment Orchestration              |     3 |     3 |      0
+Banking Licences, Regulation & Market Access            |     2 |     2 |      0
+Real-Time Payments & Cross-Border Infrastructure        |     1 |     1 |      0
+Open Banking & Embedded Finance Infrastructure          |     4 |     4 |      0
+
+## Coverage
+Newsletters with zero trend matches under OLD config: 5/29
+Newsletters with zero trend matches under NEW config: 5/29
+
+Note: case-insensitive whole-word regex. A trend fires once per newsletter if any signal matches.
+
+===== python ai/scripts/trend_diff.py --old git:main --new ai/config.yml --days 90 =====
+
+Old config: 9 trends from git:main
+New config: 9 trends from ai/config.yml
+Loading newsletters from last 90 days...
+Loaded 88 newsletter snapshots
+
+
+## Trend-fire diff over 88 newsletters
+
+TREND                                                   |   OLD |   NEW |  DELTA
+----------------------------------------------------------------------------------
+BNPL & Embedded Credit                                  |     1 |     1 |      0
+Agentic Commerce & Autonomous Payments                  |     7 |     7 |      0
+Digital Wallets & Checkout Competition                  |     7 |     7 |      0
+Stablecoins, Tokenized Money & Settlement               |    57 |    57 |      0
+Payment Fraud, Trust & Digital Identity                 |     8 |     8 |      0
+Merchant Acquiring & Payment Orchestration              |     8 |     8 |      0
+Banking Licences, Regulation & Market Access            |    12 |    12 |      0
+Real-Time Payments & Cross-Border Infrastructure        |     8 |     8 |      0
+Open Banking & Embedded Finance Infrastructure          |    10 |    10 |      0
+
+## Coverage
+Newsletters with zero trend matches under OLD config: 15/88
+Newsletters with zero trend matches under NEW config: 15/88
+
+Note: case-insensitive whole-word regex. A trend fires once per newsletter if any signal matches.
