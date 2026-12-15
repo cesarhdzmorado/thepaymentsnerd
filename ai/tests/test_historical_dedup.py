@@ -35,7 +35,6 @@ class TestGetRecentStoriesFailsClosed(unittest.TestCase):
             "NEXT_PUBLIC_SUPABASE_URL": "",
             "NEXT_PUBLIC_SUPABASE_ANON_KEY": "",
             "SUPABASE_SERVICE_ROLE_KEY": "",
-            "TPN_ALLOW_MISSING_DEDUP_HISTORY": "",
         }
         with patch.dict(os.environ, env, clear=False):
             with patch("ai.src.main.create_client") as create_client:
@@ -104,34 +103,6 @@ class TestGetRecentStoriesFailsClosed(unittest.TestCase):
         self.assertEqual(result["whats_hot"][0]["section"], "whats_hot")
         self.assertEqual(result["perspectives"][0]["text"], "Funding is back.")
         self.assertEqual(result["curiosities"][0]["text"], "A payments fact.")
-
-    def test_missing_credentials_continue_only_when_no_publish_opt_in_is_set(self):
-        env = {
-            "NEXT_PUBLIC_SUPABASE_URL": "",
-            "NEXT_PUBLIC_SUPABASE_ANON_KEY": "",
-            "SUPABASE_SERVICE_ROLE_KEY": "",
-            "TPN_ALLOW_MISSING_DEDUP_HISTORY": "true",
-        }
-        with patch.dict(os.environ, env, clear=False):
-            with patch("ai.src.main.create_client") as create_client:
-                result = get_recent_stories()
-        create_client.assert_not_called()
-        self.assertEqual(result["stories"], [])
-        self.assertEqual(result["whats_hot"], [])
-
-    def test_read_error_still_aborts_when_no_publish_opt_in_is_set(self):
-        env = {
-            "NEXT_PUBLIC_SUPABASE_URL": "https://example.supabase.co",
-            "NEXT_PUBLIC_SUPABASE_ANON_KEY": "anon-key",
-            "TPN_ALLOW_MISSING_DEDUP_HISTORY": "true",
-        }
-        client, query = _supabase_client([])
-        query.execute.side_effect = RuntimeError("connection reset")
-        with patch.dict(os.environ, env, clear=False):
-            with patch("ai.src.main.create_client", return_value=client):
-                with self.assertRaises(HistoricalDedupError) as caught:
-                    get_recent_stories()
-        self.assertIn("connection reset", str(caught.exception))
 
     def test_empty_history_is_a_successful_check(self):
         env = {

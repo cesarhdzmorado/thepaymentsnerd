@@ -69,9 +69,6 @@ jobs:
           # Read-only public key: this step runs PR code, so it must never get
           # the service-role key. Without this secret, dedup is skipped.
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-          # This step copies the edition to an artifact and does not publish it.
-          # Production does not set the flag, so a missing key there still aborts.
-          TPN_ALLOW_MISSING_DEDUP_HISTORY: "true"
           TPN_USAGE_PATH: ai/output/full_edition_usage.json
         run: |
           python -m ai.src.main

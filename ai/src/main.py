@@ -313,27 +313,13 @@ def _supabase_read_key():
     return os.getenv("NEXT_PUBLIC_SUPABASE_ANON_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
 
 
-def _empty_recent_stories():
-    return {'stories': [], 'whats_hot': [], 'perspectives': [], 'themes': [], 'curiosities': []}
-
-
-def _missing_dedup_history_is_explicitly_allowed() -> bool:
-    """True only for the no-publish canary.
-
-    Production does not set TPN_ALLOW_MISSING_DEDUP_HISTORY. A missing key there
-    still aborts the edition. A failed read aborts even when this flag is set.
-    """
-    return os.getenv("TPN_ALLOW_MISSING_DEDUP_HISTORY", "").lower() in {"1", "true", "yes"}
-
-
 def get_recent_stories(days_back: int = EVENT_DEDUPE_LOOKBACK_DAYS):
     """
     Fetch stories and editorial context from recent newsletters.
 
-    A failed read raises HistoricalDedupError. Returning an empty list would
-    skip the repeat check and could publish a story that already ran. Missing
-    credentials do the same, unless TPN_ALLOW_MISSING_DEDUP_HISTORY is set for
-    a run that does not publish.
+    A missing key or a failed read raises HistoricalDedupError. Returning an
+    empty list would skip the repeat check and could publish a story that
+    already ran.
 
     Args:
         days_back: Number of days to look back for previous stories
@@ -348,12 +334,6 @@ def get_recent_stories(days_back: int = EVENT_DEDUPE_LOOKBACK_DAYS):
     supabase_key = _supabase_read_key()
 
     if not supabase_url or not supabase_key:
-        if _missing_dedup_history_is_explicitly_allowed():
-            print(
-                "⚠️ HISTORICAL DEDUP SKIPPED: Supabase credentials are missing and "
-                "TPN_ALLOW_MISSING_DEDUP_HISTORY is set. This run must not be published."
-            )
-            return _empty_recent_stories()
         _abort_historical_dedup(
             "Supabase credentials are missing "
             "(NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY or "
