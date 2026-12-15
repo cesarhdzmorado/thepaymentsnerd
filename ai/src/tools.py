@@ -5,6 +5,7 @@ from langchain_core.tools import tool
 import time
 import os
 import re
+from decimal import Decimal, InvalidOperation
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Dict, Tuple, List, Set, Optional
@@ -1618,6 +1619,249 @@ def revision_output_errors(
     ]
 
 
+# A rewritten headline about the same deal should not come back as a fresh
+# story or a What's Hot item during the following week.
+EVENT_DEDUPE_LOOKBACK_DAYS = 7
+
+_AMOUNT_RE = re.compile(
+    r"(?:[$£€]\s?\d+(?:\.\d+)?(?:\s?(?:billion|million|bn|m|b)\b)?)"
+    r"|(?:\b\d+(?:\.\d+)?\s?(?:billion|million|bn)\b)",
+    re.IGNORECASE,
+)
+_AMOUNT_PARTS_RE = re.compile(
+    r"(\d+(?:\.\d+)?)\s*(billion|million|bn|m|b)?",
+    re.IGNORECASE,
+)
+_SALIENT_TOKEN_RE = re.compile(r"\b[a-z0-9]+\b")
+_SALIENT_STOPWORDS = {
+    "about", "after", "again", "against", "also", "amid", "bank", "banks",
+    "company", "could", "deal", "from", "have", "into", "market", "more",
+    "news", "over", "payment", "payments", "says", "said", "than", "that",
+    "their", "this", "through", "under", "with", "will", "would", "year",
+    "years", "week", "today", "report", "reports", "reported", "according",
+    "sources", "source", "million", "billion", "series", "round", "growth",
+    "checkout", "customers", "customer", "financial", "fintech", "service",
+    "services", "platform", "global", "first", "major", "plans", "planned",
+    "announced", "announces", "announcement", "new",
+}
+_EVENT_WORD_STOP = {
+    "acquire", "acquired", "acquires", "acquiring", "acquisition",
+    "announce", "buy", "buying", "buys", "bought", "purchase", "purchased",
+    "launch", "launched", "launches", "launching", "introduce", "introduced",
+    "unveil", "unveiled", "unveils", "debut", "debuts",
+    "raise", "raised", "raises", "raising", "funding", "invest", "invests",
+    "invested", "investment", "secure", "secured", "secures", "securing",
+    "merge", "merged", "merger", "merges", "partner", "partnership",
+    "expand", "expansion", "regulate", "regulation", "regulatory",
+}
+_WHATS_HOT_EVENT_TYPES = {
+    "fundraising": "funding",
+    "funding": "funding",
+    "m&a": "acquisition",
+    "acquisition": "acquisition",
+    "merger": "merger",
+    "product": "launch",
+    "launch": "launch",
+    "expansion": "expansion",
+}
+_DEAL_EVENTS = {"acquisition", "merger", "ipo", "funding"}
+
+
+def _canonical_amount(raw: str) -> str:
+    """Collapse '$500 million' and '$500m' onto one comparable value."""
+    match = _AMOUNT_PARTS_RE.search(raw or "")
+    if not match:
+        return ""
+    try:
+        number = Decimal(match.group(1))
+    except InvalidOperation:
+        return ""
+    scale = (match.group(2) or "").lower()
+    if scale in {"billion", "bn", "b"}:
+        number *= Decimal("1000000000")
+    elif scale in {"million", "m"}:
+        number *= Decimal("1000000")
+    else:
+        return ""
+    if number < Decimal("1000000"):
+        return ""
+    return str(int(number))
+
+
+def _extract_amounts(text: str) -> Set[str]:
+    amounts = set()
+    for match in _AMOUNT_RE.finditer(text or ""):
+        canonical = _canonical_amount(match.group(0))
+        if canonical:
+            amounts.add(canonical)
+    return amounts
+
+
+def _item_event_text(item) -> str:
+    """Build the text used to decide whether two items are the same event."""
+    if not isinstance(item, dict):
+        return str(item or "")
+    parts = [
+        item.get("company", ""),
+        item.get("type", ""),
+        item.get("title", ""),
+        item.get("description", ""),
+        item.get("body", ""),
+        item.get("summary", ""),
+    ]
+    return " ".join(str(part) for part in parts if part).strip()
+
+
+def _salient_tokens(text: str, companies: Set[str]) -> Set[str]:
+    company_tokens = set()
+    for company in companies:
+        company_tokens.update(_SALIENT_TOKEN_RE.findall(company.lower()))
+    tokens = set()
+    for token in _SALIENT_TOKEN_RE.findall((text or "").lower()):
+        if len(token) < 4:
+            continue
+        if token in _SALIENT_STOPWORDS or token in _EVENT_WORD_STOP or token in company_tokens:
+            continue
+        tokens.add(token)
+    return tokens
+
+
+def _event_view(item) -> Dict[str, Set[str]]:
+    record = item if isinstance(item, dict) else {"title": str(item or "")}
+    text = _item_event_text(record)
+    entities = _extract_entities(text)
+    companies = set(entities.get("companies", set()))
+    explicit_company = str(record.get("company", "") or "").strip().lower()
+    if explicit_company:
+        companies.add(explicit_company)
+    events = set(entities.get("events", set()))
+    mapped = _WHATS_HOT_EVENT_TYPES.get(str(record.get("type", "") or "").strip().lower())
+    if mapped:
+        events.add(mapped)
+    return {
+        "companies": companies,
+        "events": events,
+        "amounts": _extract_amounts(text),
+        "salient": _salient_tokens(text, companies),
+    }
+
+
+def same_underlying_event(left, right) -> Tuple[bool, str]:
+    """Return whether two items are the same event, not merely the same URL or title.
+
+    A match needs the same company and the same kind of event, plus a shared
+    amount, a multi-party deal, or distinctive shared terms. A later round with
+    a different amount, or a different action by the same company, is kept.
+    """
+    left_view = _event_view(left)
+    right_view = _event_view(right)
+    common_companies = left_view["companies"] & right_view["companies"]
+    common_events = left_view["events"] & right_view["events"]
+    if not common_companies or not common_events:
+        return False, ""
+
+    common_amounts = left_view["amounts"] & right_view["amounts"]
+    if left_view["amounts"] and right_view["amounts"] and not common_amounts:
+        return False, ""
+
+    companies = ", ".join(sorted(common_companies))
+    events = ", ".join(sorted(common_events))
+    if common_amounts:
+        amounts = ", ".join(sorted(common_amounts))
+        return True, f"Same underlying event: {companies} / {events} / amount {amounts}"
+
+    if len(common_companies) >= 2 and (common_events & _DEAL_EVENTS):
+        return True, f"Same underlying event: {companies} / {events}"
+
+    shared = left_view["salient"] & right_view["salient"]
+    distinctive = {
+        token for token in shared
+        if len(token) >= 5 or any(character.isdigit() for character in token)
+    }
+    has_digit = any(any(character.isdigit() for character in token) for token in distinctive)
+    if len(distinctive) >= 2 or (len(distinctive) >= 1 and has_digit):
+        terms = ", ".join(sorted(distinctive))
+        return True, f"Same underlying event: {companies} / {events} / terms {terms}"
+
+    return False, ""
+
+
+def within_event_lookback(
+    item,
+    max_age_days: Optional[int] = EVENT_DEDUPE_LOOKBACK_DAYS,
+    today: Optional[date] = None,
+) -> bool:
+    """Keep undated items. Drop items older than the event-dedupe window."""
+    if max_age_days is None or not isinstance(item, dict):
+        return True
+    raw = str(item.get("date") or item.get("publication_date") or "")[:10]
+    if not raw:
+        return True
+    try:
+        published = datetime.strptime(raw, "%Y-%m-%d").date()
+    except ValueError:
+        return True
+    age = ((today or date.today()) - published).days
+    if age < 0:
+        return True
+    return age <= max_age_days
+
+
+def _history_in_window(items: list, max_age_days: Optional[int], today: Optional[date]) -> list:
+    return [
+        item for item in (items or [])
+        if within_event_lookback(item, max_age_days=max_age_days, today=today)
+    ]
+
+
+def filter_whats_hot_against_history(
+    whats_hot_items: list,
+    historical_items: list,
+    max_age_days: Optional[int] = EVENT_DEDUPE_LOOKBACK_DAYS,
+    today: Optional[date] = None,
+) -> Tuple[list, list]:
+    """Drop What's Hot items that repeat an event from the lookback window.
+
+    The comparison set is recent main stories and recent What's Hot items.
+    A different URL or a rewritten description still counts as the same event.
+    """
+    if not whats_hot_items:
+        return [], []
+
+    history = _history_in_window(historical_items, max_age_days, today)
+    if not history:
+        return list(whats_hot_items), []
+
+    historical_urls = set()
+    for item in history:
+        normalized = _normalize_url(_story_source_url(item))
+        if normalized:
+            historical_urls.add(normalized)
+
+    filtered = []
+    removed = []
+    for item in whats_hot_items:
+        normalized = _normalize_url(_story_source_url(item))
+        if normalized and normalized in historical_urls:
+            removed.append({
+                "item": item,
+                "reason": f"Same source URL as a recent item ({normalized})",
+            })
+            continue
+
+        reason = ""
+        for historical in history:
+            is_same, event_reason = same_underlying_event(item, historical)
+            if is_same:
+                reason = event_reason
+                break
+        if reason:
+            removed.append({"item": item, "reason": reason})
+        else:
+            filtered.append(item)
+    return filtered, removed
+
+
 def _build_historical_index(historical_stories: list) -> Tuple[list, list, Set[str], Dict[str, str]]:
     """Pre-compute reusable historical structures for deduplication checks."""
     historical_texts = []
@@ -1661,15 +1905,24 @@ def filter_against_history(
     similarity_threshold: float = 0.6,
     use_hybrid: bool = True,
     use_embeddings: bool = True,
-    verbose: bool = False
+    verbose: bool = False,
+    max_age_days: Optional[int] = EVENT_DEDUPE_LOOKBACK_DAYS,
+    today: Optional[date] = None,
 ) -> Tuple[list, list]:
     """
-    Filter out stories that are too similar to historical coverage.
+    Filter out stories that repeat coverage from the event-dedupe window.
 
     Detection layers (checked in order):
     1. URL match - same source article URL = instant duplicate
     2. Title similarity - high title overlap (>50%) = duplicate
-    3. Hybrid detection - entity extraction + word similarity + embeddings
+    3. Event signature - same company and event, with a shared amount, a
+       multi-party deal, or distinctive shared terms. This catches the same
+       story rewritten under a different headline and URL.
+    4. Hybrid detection - entity extraction + word similarity + embeddings
+
+    Historical items dated outside ``max_age_days`` are ignored. Undated items
+    stay in the comparison set so callers that already applied a window, and
+    existing fixtures, keep their current behaviour.
 
     Args:
         new_stories: List of story dicts to filter (today's stories)
@@ -1679,6 +1932,8 @@ def filter_against_history(
         use_hybrid: Use hybrid detection (entities + words + embeddings). Default True.
         use_embeddings: Include embedding similarity in hybrid mode. Default True.
         verbose: Print detailed matching info for debugging. Default False.
+        max_age_days: Ignore history older than this many days. Default 7.
+        today: Date the window is measured from. Defaults to the local date.
 
     Returns:
         Tuple of (filtered_stories, removed_stories_with_reasons)
@@ -1688,6 +1943,7 @@ def filter_against_history(
     if not new_stories:
         return [], []
 
+    historical_stories = _history_in_window(historical_stories, max_age_days, today)
     if not historical_stories:
         return new_stories, []
 
@@ -1727,7 +1983,19 @@ def filter_against_history(
                         print(f"     Title similarity: {title_sim:.0%}")
                     break
 
-        # Layer 3: Hybrid detection (entity + word + embedding similarity)
+        # Layer 3: same underlying event, even when the URL and title differ
+        if not is_duplicate:
+            for historical in historical_stories:
+                is_same, event_reason = same_underlying_event(story, historical)
+                if is_same:
+                    is_duplicate = True
+                    duplicate_reason = event_reason
+                    if verbose:
+                        print(f"  🔴 DUPLICATE (EVENT): {story_title[:40]}...")
+                        print(f"     {event_reason}")
+                    break
+
+        # Layer 4: Hybrid detection (entity + word + embedding similarity)
         if not is_duplicate:
             for i, historical_text in enumerate(historical_texts):
                 if use_hybrid:

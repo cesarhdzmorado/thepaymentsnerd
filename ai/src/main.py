@@ -41,9 +41,11 @@ from .tools import (
     SOURCE_FETCH_RULES,
     apply_source_conflict_policy,
     consolidate_story_sources,
+    EVENT_DEDUPE_LOOKBACK_DAYS,
     deduplicate_stories,
     filter_against_history,
     filter_fresh_story_candidates,
+    filter_whats_hot_against_history,
     format_run_summary,
     freshness_output_errors,
     InsufficientStoryCandidates,
@@ -75,6 +77,32 @@ def _publish_run_summary(summary, blocked=False):
         return
     with open(step_summary, "a", encoding="utf-8") as handle:
         handle.write(f"\n```\n{text}\n```\n")
+
+
+class HistoricalDedupError(RuntimeError):
+    """Recent-story lookup failed, so the edition must not be published."""
+
+
+def _abort_historical_dedup(reason: str) -> None:
+    """Mark the run and stop before a newsletter can ship without a repeat check.
+
+    An empty history would look like a quiet week and would publish stories that
+    already ran. The daily workflow commits only after this process exits
+    successfully, so raising here is what keeps a failed read unpublished.
+    """
+    message = (
+        "HISTORICAL DEDUP ABORTED: "
+        f"{reason} The repeat check did not run, so this edition will not be published."
+    )
+    print(f"❌ {message}")
+    output_dir = Path("ai/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "run_summary.txt").write_text(message + "\n", encoding="utf-8")
+    step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if step_summary:
+        with open(step_summary, "a", encoding="utf-8") as handle:
+            handle.write(f"\n```\n{message}\n```\n")
+    raise HistoricalDedupError(message)
 
 
 def normalize_text(text: str) -> str:
@@ -178,10 +206,12 @@ def save_local_curiosity_history(curiosities: list, limit: int = 365):
                 "text": text,
             })
 
+        saved = deduped[:limit]
         with LOCAL_CURIOSITY_HISTORY_PATH.open("w", encoding="utf-8") as f:
-            json.dump(deduped[:limit], f, ensure_ascii=False, indent=2)
+            json.dump(saved, f, ensure_ascii=False, indent=2)
+        print(f"📚 Saved {len(saved)} curiosity facts to {LOCAL_CURIOSITY_HISTORY_PATH}")
     except Exception as e:
-        print(f"⚠️ Failed to save local curiosity history: {e}")
+        print(f"❌ CURIOSITY HISTORY NOT SAVED: {LOCAL_CURIOSITY_HISTORY_PATH} ({e})")
 
 
 def merge_curiosity_histories(*history_sets):
@@ -284,25 +314,34 @@ def _supabase_read_key():
     return os.getenv("NEXT_PUBLIC_SUPABASE_ANON_KEY") or os.getenv("SUPABASE_SERVICE_ROLE_KEY")
 
 
-def get_recent_stories(days_back: int = 2):
+def get_recent_stories(days_back: int = EVENT_DEDUPE_LOOKBACK_DAYS):
     """
     Fetch stories and editorial context from recent newsletters.
+
+    A missing key or a failed read raises HistoricalDedupError. Returning an
+    empty list would skip the repeat check and could publish a story that
+    already ran.
 
     Args:
         days_back: Number of days to look back for previous stories
 
     Returns:
-        Dict with 'stories' (list), 'perspectives' (list), 'themes' (list), and 'curiosities' (list)
+        Dict with 'stories', 'whats_hot', 'perspectives', 'themes', and 'curiosities'
+
+    Raises:
+        HistoricalDedupError: Supabase credentials are missing or the read failed
     """
+    supabase_url = os.getenv("NEXT_PUBLIC_SUPABASE_URL")
+    supabase_key = _supabase_read_key()
+
+    if not supabase_url or not supabase_key:
+        _abort_historical_dedup(
+            "Supabase credentials are missing "
+            "(NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY or "
+            "SUPABASE_SERVICE_ROLE_KEY)."
+        )
+
     try:
-        # Initialize Supabase client
-        supabase_url = os.getenv("NEXT_PUBLIC_SUPABASE_URL")
-        supabase_key = _supabase_read_key()
-
-        if not supabase_url or not supabase_key:
-            print("⚠️ Supabase credentials not found, skipping historical deduplication")
-            return {'stories': [], 'perspectives': [], 'themes': [], 'curiosities': []}
-
         supabase = create_client(supabase_url, supabase_key)
 
         # Calculate date range
@@ -315,13 +354,14 @@ def get_recent_stories(days_back: int = 2):
             .order("publication_date", desc=True) \
             .execute()
 
-        # Extract stories, perspectives, themes, and curiosity facts from newsletters
+        # Extract stories, What's Hot, perspectives, themes, and curiosity facts
         previous_stories = []
+        previous_hot = []
         perspectives = []
         themes = []
         curiosities = []
 
-        for newsletter in response.data:
+        for newsletter in response.data or []:
             content = newsletter.get("content", {})
             pub_date = newsletter.get("publication_date", "Unknown date")
             news = content.get("news", [])
@@ -334,7 +374,24 @@ def get_recent_stories(days_back: int = 2):
                     "title": story.get("title", ""),
                     "body": story.get("body", ""),
                     "source_url": source_url,
-                    "date": pub_date
+                    "date": pub_date,
+                    "section": "news",
+                })
+
+            for hot in content.get("whats_hot", []) or []:
+                if not isinstance(hot, dict):
+                    continue
+                company = hot.get("company", "") or ""
+                description = hot.get("description", "") or ""
+                previous_hot.append({
+                    "company": company,
+                    "type": hot.get("type", "") or "",
+                    "description": description,
+                    "title": f"{company} {description}".strip(),
+                    "body": description,
+                    "source_url": hot.get("source_url", "") or "",
+                    "date": pub_date,
+                    "section": "whats_hot",
                 })
 
             # Collect perspective with date
@@ -364,17 +421,25 @@ def get_recent_stories(days_back: int = 2):
                     if keyword in title and keyword not in themes:
                         themes.append(keyword)
 
-        print(f"📚 Loaded {len(previous_stories)} stories, {len(perspectives)} perspectives from last {days_back} days")
+        print(
+            f"📚 Historical dedup check succeeded: {len(previous_stories)} stories, "
+            f"{len(previous_hot)} What's Hot items, {len(perspectives)} perspectives "
+            f"from the last {days_back} days"
+        )
         return {
             'stories': previous_stories,
+            'whats_hot': previous_hot,
             'perspectives': perspectives,
             'themes': themes[:5],  # Top 5 recurring themes
             'curiosities': curiosities
         }
 
+    except HistoricalDedupError:
+        raise
     except Exception as e:
-        print(f"⚠️ Error fetching recent stories: {e}")
-        return {'stories': [], 'perspectives': [], 'themes': [], 'curiosities': []}
+        _abort_historical_dedup(
+            f"could not read recent newsletters from Supabase ({e})."
+        )
 
 
 def get_curiosity_history(days_back: int = 120):
@@ -532,9 +597,11 @@ def main():
     # Get current date for context
     current_date = datetime.now().strftime("%B %d, %Y")  # e.g., "December 30, 2025"
 
-    # Get recent stories and editorial context (for deduplication and narrative continuity)
-    recent_data = get_recent_stories(days_back=3)  # Extended to 3 days for better narrative context
-    recent_stories = recent_data.get('stories', [])  # Extract stories list for deduplication
+    # Recent editions feed narrative continuity and the 7-day event repeat check.
+    recent_data = get_recent_stories(days_back=EVENT_DEDUPE_LOOKBACK_DAYS)
+    recent_stories = recent_data.get('stories', [])
+    recent_whats_hot = recent_data.get('whats_hot', [])
+    historical_events = list(recent_stories) + list(recent_whats_hot)
     narrative_context = format_narrative_context(recent_data)
     remote_curiosity_history = get_curiosity_history(days_back=120)
     local_curiosity_history = load_local_curiosity_history(limit=240)
@@ -1274,20 +1341,25 @@ Revision rules:
     canonical_stories = list(parsed_stories)
 
     # 6.6. Deduplicate against recent stories (BEFORE Writer sees them)
-    # Uses hybrid detection: entity extraction + word similarity + semantic embeddings
+    # Event signature first, then hybrid detection for paraphrases the signature misses.
     writer_candidates = list(parsed_stories)
-    if parsed_stories and recent_stories:
-        print(f"\n🔍 Deduplication: Checking {len(parsed_stories)} stories against {len(recent_stories)} recent stories...")
-        print("   Using hybrid detection (entities + words + embeddings)")
+    if parsed_stories and historical_events:
+        print(
+            f"\n🔍 Deduplication: Checking {len(parsed_stories)} stories against "
+            f"{len(recent_stories)} recent stories and {len(recent_whats_hot)} What's Hot items "
+            f"from the last {EVENT_DEDUPE_LOOKBACK_DAYS} days..."
+        )
+        print("   Using event signatures, then hybrid detection (entities + words + embeddings)")
 
-        # Filter out stories that are too similar to recent coverage
-        # Hybrid mode catches stories about same event even with different wording
+        # Filter out stories that repeat an event from the lookback window,
+        # including events that previously appeared only in What's Hot.
         filtered_stories, removed_stories = filter_against_history(
             new_stories=parsed_stories,
-            historical_stories=recent_stories,
+            historical_stories=historical_events,
             use_hybrid=True,
             use_embeddings=True,
-            verbose=True
+            verbose=True,
+            max_age_days=EVENT_DEDUPE_LOOKBACK_DAYS,
         )
 
         if removed_stories:
@@ -1307,7 +1379,9 @@ Revision rules:
         writer_input = json.dumps(filtered_stories, indent=2)
         writer_candidates = filtered_stories
     elif parsed_stories:
-        print("ℹ️ No recent stories to deduplicate against")
+        print(
+            "ℹ️ Historical dedup check succeeded; no recent stories or What's Hot items to compare"
+        )
         writer_input = json.dumps(parsed_stories, indent=2)
     else:
         # Fallback to raw output if parsing failed
@@ -1557,17 +1631,31 @@ Revision rules:
             if original_count != final_count:
                 print(f"⚠️ Safety net: Removed {original_count - final_count} near-identical stories from final output")
 
-        # Cross-section dedup: remove What's Hot items already present in Top News
+        # Cross-section and 7-day event dedup for What's Hot.
         if whats_hot_items:
             filtered_hot, removed_hot = deduplicate_whats_hot_against_news(
                 news_items=output_json.get('news', []),
                 whats_hot_items=whats_hot_items,
+            )
+            filtered_hot, removed_events = filter_whats_hot_against_history(
+                filtered_hot,
+                list(output_json.get('news', [])) + historical_events,
+                max_age_days=EVENT_DEDUPE_LOOKBACK_DAYS,
             )
             output_json['whats_hot'] = filtered_hot
 
             if removed_hot:
                 print(f"⚠️ Removed {len(removed_hot)} What's Hot items duplicated in Top News")
                 for entry in removed_hot:
+                    item = entry.get('item', {})
+                    company = item.get('company', 'Unknown company') if isinstance(item, dict) else 'Unknown company'
+                    print(f"   - {company}: {entry.get('reason', 'duplicate')}")
+            if removed_events:
+                print(
+                    f"⚠️ Removed {len(removed_events)} What's Hot items that repeat "
+                    f"an event from the last {EVENT_DEDUPE_LOOKBACK_DAYS} days"
+                )
+                for entry in removed_events:
                     item = entry.get('item', {})
                     company = item.get('company', 'Unknown company') if isinstance(item, dict) else 'Unknown company'
                     print(f"   - {company}: {entry.get('reason', 'duplicate')}")

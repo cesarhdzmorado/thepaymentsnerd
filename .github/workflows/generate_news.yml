@@ -142,15 +142,27 @@ jobs:
           echo "Checking newsletter.json status..."
           echo "File timestamp: $(stat -c '%y' web/public/newsletter.json)"
           echo "Git status before add:"
-          git status web/public/newsletter.json
+          git status web/public/newsletter.json ai/data/curiosity_history.json
           echo ""
 
-          # Add the potentially modified file to the staging area
+          # Newsletter publication still depends on newsletter.json. The curiosity
+          # file is committed in the same push so the next runner, which starts
+          # from a fresh checkout, can read the facts this run just saved.
           git add web/public/newsletter.json
+          if [ -f ai/data/curiosity_history.json ]; then
+            git add ai/data/curiosity_history.json
+          else
+            echo "❌ CURIOSITY HISTORY NOT SAVED: ai/data/curiosity_history.json is missing"
+          fi
 
           echo "Checking for staged changes..."
           git diff --staged --stat
           echo ""
+
+          newsletter_changed=false
+          if ! git diff --staged --quiet -- web/public/newsletter.json; then
+            newsletter_changed=true
+          fi
 
           # Check if there are any actual changes to commit
           if git diff --staged --quiet; then
@@ -162,18 +174,31 @@ jobs:
             git diff HEAD web/public/newsletter.json | head -20 || echo "No differences found"
             # Set an output variable so subsequent steps know not to run
             echo "changes_committed=false" >> "$GITHUB_OUTPUT"
+            echo "curiosity_committed=false" >> "$GITHUB_OUTPUT"
             echo "RESULT: Workflow halted - no deployment will occur"
-          else
+          elif [ "$newsletter_changed" = true ]; then
             echo "✅ CHANGES DETECTED - Proceeding with commit"
-            git diff --staged web/public/newsletter.json | head -30
+            git diff --staged -- web/public/newsletter.json | head -30
+            if [ -f ai/data/curiosity_history.json ]; then
+              git diff --staged -- ai/data/curiosity_history.json | head -20
+            fi
             echo ""
-            echo "Committing and pushing..."
+            echo "Committing and pushing newsletter and curiosity history..."
             git commit -m "feat: ✨ Generate daily newsletter for $(date +%F)"
             git push
             echo "✅ Successfully pushed to main"
             # Set the output variable to true
             echo "changes_committed=true" >> "$GITHUB_OUTPUT"
+            echo "curiosity_committed=true" >> "$GITHUB_OUTPUT"
             echo "RESULT: Newsletter committed - proceeding to deployment"
+          else
+            echo "✅ Curiosity history changed; committing it without a new deploy"
+            git commit -m "chore: persist curiosity history for $(date +%F)"
+            git push
+            echo "✅ Successfully pushed curiosity history to main"
+            echo "changes_committed=false" >> "$GITHUB_OUTPUT"
+            echo "curiosity_committed=true" >> "$GITHUB_OUTPUT"
+            echo "RESULT: Curiosity history committed - deployment skipped"
           fi
 
       # =======================================================
