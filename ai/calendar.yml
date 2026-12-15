@@ -1,0 +1,198 @@
+# ai/calendar.yml - curated "Dates ahead" list for the Friday Trend Radar
+#
+# SCHEMA (one list item per dated event)
+#   date            YYYY-MM-DD. For month/quarter precision use the FIRST day of that
+#                   month/quarter (e.g. Q1 2027 -> 2027-01-01, May 2027 -> 2027-05-01).
+#   date_precision  day | month | quarter
+#   event           <= 15 words, plain English, no hedging
+#   trend           must match a current_trends[].name in ai/config.yml exactly
+#   region          EU | UK | US | India | Brazil | Global (free text allowed)
+#   source_url      primary or reputable source that states the date
+#   confirmed       true only for a firm, officially stated day-precision date;
+#                   false for estimates, plans, month/quarter precision, or dates under review
+#   notes           optional context (why unconfirmed, follow-on dates, caveats)
+#
+# LOADER RULES (proposed for Engineering)
+#   1. Window: entries with date >= the Friday of publication and <= that Friday + 6 weeks
+#      (42 days). Month/quarter entries count as in-window if their period overlaps it.
+#   2. Order: confirmed first, then by date ascending; within a date, confirmed before unconfirmed.
+#   3. Show at most 4 entries in the Radar. If fewer than 4 fall in the window, fill from the
+#      next dated entries beyond 6 weeks (still confirmed first), so the list is never padded
+#      with undated items.
+#   4. Display: day precision as "4 Jan 2027"; month as "May 2027"; quarter as "Q1 2027".
+#      Mark unconfirmed entries as "planned" or "expected".
+#   5. Validate on load: trend must exist in current_trends; date parses; precision in enum;
+#      event <= 15 words; source_url present. Drop and log invalid entries rather than fail
+#      the edition. Past entries are ignored, not deleted.
+#   6. Maintenance: Product Lead drafts additions/changes; Cesar approves. Re-check unconfirmed
+#      entries weekly and remove entries once passed or cancelled.
+#
+# Drafted 15 Dec 2026 by Product Lead. Read-only draft; not committed.
+
+calendar:
+  # ---------- 16 Dec 2026 to 15 Feb 2027 ----------
+  - date: 2026-12-31
+    date_precision: day
+    event: "NPCI deadline for UPI apps to meet the 30% market-share cap"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: India
+    source_url: "https://ecorpit.com/upi-30-percent-market-cap-deadline-fintech-2027/"
+    confirmed: false
+    notes: "Deadline has slipped twice before; NPCI reported on 11 Dec 2026 to be considering another extension (newsbytesapp.com). Secondary sources only."
+
+  - date: 2027-01-01
+    date_precision: quarter
+    event: "ING plans Dutch launch of AI assistant that executes customer payments"
+    trend: "Agentic Commerce & Autonomous Payments"
+    region: EU
+    source_url: "https://www.pymnts.com/news/artificial-intelligence/2026/ing-plans-q1-launch-for-ai-assistant-that-executes-customer-payments/"
+    confirmed: false
+    notes: "ING executive said 'first quarter' of 2027."
+
+  - date: 2027-01-01
+    date_precision: quarter
+    event: "HM Treasury to respond on modernising UK payment services regulation"
+    trend: "EU/UK Payments Regulation"
+    region: UK
+    source_url: "https://financialregulation.linklaters.com/post/102oczs/payments-regulation-outlook-for-2027"
+    confirmed: false
+    notes: "Linklaters outlook, 9 Dec 2026: response and draft legislation in Q1 2027."
+
+  - date: 2027-01-01
+    date_precision: quarter
+    event: "FCA expected to consult on open banking interface rules"
+    trend: "Open Banking & Embedded Finance Infrastructure"
+    region: UK
+    source_url: "https://financialregulation.linklaters.com/post/102oczs/payments-regulation-outlook-for-2027"
+    confirmed: false
+    notes: "Subject to legislation; final rules expected Q3 2027. Same source expects an FCA consultation on card acquiring remedies in Q1 2027."
+
+  - date: 2027-01-04
+    date_precision: day
+    event: "FedNow starts supporting the US leg of cross-border payments"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: US
+    source_url: "https://www.frbservices.org/news/press-releases/fednow-enables-cross-border-capabilities/"
+    confirmed: true
+
+  - date: 2027-01-09
+    date_precision: day
+    event: "Banks outside the euro area must be able to receive instant euro payments"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: EU
+    source_url: "https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html"
+    confirmed: true
+    notes: "Instant Payments Regulation; equality of charges also applies from this date."
+
+  - date: 2027-01-18
+    date_precision: day
+    event: "GENIUS Act takes effect, with OCC and FDIC stablecoin final rules"
+    trend: "Stablecoins, Tokenized Money & Settlement"
+    region: US
+    source_url: "https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act"
+    confirmed: true
+    notes: "Also OCC Bulletin 2026-50 (effective 18 Jan 2027). OCC opened applications on 14 Dec 2026."
+
+  - date: 2027-02-01
+    date_precision: day
+    event: "Brazil Pix hybrid billing rules take effect to prevent duplicate payments"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: Brazil
+    source_url: "https://www.estadao.com.br/economia/bc-atualiza-regras-pix-automatico-contas-salario-o-que-muda/"
+    confirmed: true
+    notes: "Resolução BCB 587 (18 Sep 2026). Reputable press citing the BCB; BCB page did not render."
+
+  # ---------- Key later dates ----------
+  - date: 2027-03-01
+    date_precision: day
+    event: "Pix fraud-dispute changes take effect, including document uploads for claims"
+    trend: "Payment Fraud, Trust & Digital Identity"
+    region: Brazil
+    source_url: "https://g1.globo.com/economia/noticia/2026/09/03/banco-central-altera-regras-pix.ghtml"
+    confirmed: true
+    notes: "Version 7.4 of the Pix minimum user-experience requirements manual."
+
+  - date: 2027-04-01
+    date_precision: day
+    event: "Visa and Mastercard draft UK financial reporting methods due to PSR"
+    trend: "EU/UK Payments Regulation"
+    region: UK
+    source_url: "https://www.pymnts.com/legal/2026/uk-orders-visa-and-mastercard-to-open-their-books-amid-card-fee-probe/"
+    confirmed: true
+    notes: "Specific Direction 24. First audited statements due 1 Dec 2027 (PSR, 1 Dec 2026)."
+
+  - date: 2027-04-09
+    date_precision: day
+    event: "EU payment and e-money institutions must be able to receive instant euro payments"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: EU
+    source_url: "https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html"
+    confirmed: true
+    notes: "Euro-area PIs/EMIs must also be able to send them by this date."
+
+  - date: 2027-05-01
+    date_precision: month
+    event: "PSR plans to publish APP scam reimbursement decision and revised directions"
+    trend: "Payment Fraud, Trust & Digital Identity"
+    region: UK
+    source_url: "https://www.psr.org.uk/our-work/app-scams/app-scams-policy-roadmap/"
+    confirmed: false
+    notes: "Roadmap says formal consultation in December 2026; no closing date published yet."
+
+  - date: 2027-07-01
+    date_precision: day
+    event: "Pix Automático becomes available on Brazilian salary accounts"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: Brazil
+    source_url: "https://agenciagov.ebc.com.br/noticias/202610/pix-amplia-funcionalidades-e-reforca-seguranca-com-nova-rodada-de-aperfeicoamentos-regulatorios"
+    confirmed: true
+
+  - date: 2027-07-01
+    date_precision: quarter
+    event: "ECB digital euro pilot due to start in second half of 2027"
+    trend: "Digital Euro & Retail CBDC"
+    region: EU
+    source_url: "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html"
+    confirmed: false
+    notes: "Half-year precision, stored as Q3 start. Formal adoption of the digital euro package has no announced date."
+
+  - date: 2027-07-09
+    date_precision: day
+    event: "Non-euro-area providers must send instant euro payments and offer payee verification"
+    trend: "Real-Time Payments & Cross-Border Infrastructure"
+    region: EU
+    source_url: "https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.en.html"
+    confirmed: true
+
+  - date: 2027-10-11
+    date_precision: day
+    event: "Trial 3 in UK merchant interchange umbrella proceedings against card schemes starts"
+    trend: "EU/UK Payments Regulation"
+    region: UK
+    source_url: "https://www.catribunal.org.uk/sites/cat/files/2026-08/151711722%20%28UM%29%20Merchant%20Interchange%20Fee%20Umbrella%20Proceedings%20-%20Order%20of%20the%20Chair%20%2011%20Aug%202026%20.pdf"
+    confirmed: true
+    notes: "Competition Appeal Tribunal order of 11 Aug 2026. Trial 4 listed for 10-12 weeks from March 2029."
+
+  - date: 2027-12-01
+    date_precision: day
+    event: "Visa and Mastercard first UK regulatory financial statements due to PSR"
+    trend: "EU/UK Payments Regulation"
+    region: UK
+    source_url: "https://www.psr.org.uk/news-and-updates/latest-news/news/psr-requires-greater-transparency-from-mastercard-and-visa/"
+    confirmed: true
+
+  - date: 2027-12-31
+    date_precision: day
+    event: "Dutch iDEAL migration to Wero infrastructure due to be complete"
+    trend: "Digital Wallets & Checkout Competition"
+    region: EU
+    source_url: "https://www.norbr.com/faq/what-happens-to-ideal-wero-by-2027"
+    confirmed: false
+    notes: "Secondary source; says migration 'should be complete' by this date."
+
+  # ---------- Undated, tracked for later (no fixed date yet) ----------
+  # PSD3/PSR: in force 20 days after Official Journal publication; PSR applies and PSD3 is
+  #   transposed 21 months after entry into force. OJ publication not yet scheduled
+  #   (expected Dec 2026 or Q1 2027 per psd3changes.com; 'early 2027' per Linklaters).
+  #   Add entries once the OJ date is published.
+  #   Source: https://www.europarl.europa.eu/pdfs/news/expert/2026/12/press_release/20261210IPR49330/20261210IPR49330_en.pdf
