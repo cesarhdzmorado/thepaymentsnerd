@@ -32,6 +32,7 @@ ISSUE_TITLE_PREFIX = "Pipeline alert: "
 SITE_ORIGIN = "https://www.thepaymentsnerd.co"
 RETRY_DELAY_SECONDS = 15 * 60
 WORKFLOW_FILE = "generate_news.yml"
+DAILY_RUN_JSON_FIELDS = "databaseId,status,createdAt,url,event"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 ACTIVE_RUN_STATUSES = {
@@ -143,6 +144,7 @@ def classify_daily_run(
     attempt_raw: str | None,
     on_main: bool,
     job_cancelled: bool,
+    job_failed: bool = False,
     run_summary_text: str = "",
 ) -> Summary:
     """Decide the workflow verdict. Skipped downstream steps are not failures."""
@@ -179,13 +181,13 @@ def classify_daily_run(
     if job_cancelled or "cancelled" in {generate, commit, sync, deploy_hook, deploy_check, email}:
         reason = "Run cancelled before the pipeline finished."
         return _summary(
-            status, reason, 0, "cancelled", False, False, attempt, on_main, committed, generate
+            status, reason, 0, "cancelled", False, False, attempt, on_main, committed, generate, job_failed
         )
 
     if generate == "failure":
         reason = "FAILED: Newsletter generation failed."
         return _summary(
-            status, reason, 1, "failure", True, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", True, True, attempt, on_main, committed, generate, job_failed
         )
 
     if generate != "success":
@@ -194,37 +196,37 @@ def classify_daily_run(
             "An earlier step failed."
         )
         return _summary(
-            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate, job_failed
         )
 
     if commit == "failure":
         reason = "FAILED: Committing the newsletter failed."
         return _summary(
-            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate, job_failed
         )
 
     if sync == "failure":
         reason = "FAILED: Supabase sync failed."
         return _summary(
-            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate, job_failed
         )
 
     if deploy_hook == "failure":
         reason = "FAILED: Vercel deploy hook rejected the request."
         return _summary(
-            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate, job_failed
         )
 
     if deploy_check == "failure":
         reason = "FAILED: Production did not show today's edition before the timeout."
         return _summary(
-            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate, job_failed
         )
 
     if email == "failure":
         reason = "FAILED: Email delivery failed."
         return _summary(
-            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate
+            status, reason, 1, "failure", False, True, attempt, on_main, committed, generate, job_failed
         )
 
     if weekend:
@@ -233,7 +235,7 @@ def classify_daily_run(
             "on Saturday and Sunday."
         )
         return _summary(
-            status, reason, 0, "weekend", False, False, attempt, on_main, committed, generate
+            status, reason, 0, "weekend", False, False, attempt, on_main, committed, generate, job_failed
         )
 
     if not committed:
@@ -242,7 +244,7 @@ def classify_daily_run(
             "This is not an error — nothing was deployed or sent."
         )
         return _summary(
-            status, reason, 0, "no_changes", False, False, attempt, on_main, committed, generate
+            status, reason, 0, "no_changes", False, False, attempt, on_main, committed, generate, job_failed
         )
 
     if email == "success":
@@ -250,12 +252,12 @@ def classify_daily_run(
             "COMPLETE SUCCESS: Newsletter generated, committed, synced, and accepted by Resend."
         )
         return _summary(
-            status, reason, 0, "success", False, False, attempt, on_main, committed, generate
+            status, reason, 0, "success", False, False, attempt, on_main, committed, generate, job_failed
         )
 
     reason = "Newsletter generated, committed, and synced."
     return _summary(
-        status, reason, 0, "success", False, False, attempt, on_main, committed, generate
+        status, reason, 0, "success", False, False, attempt, on_main, committed, generate, job_failed
     )
 
 
@@ -270,7 +272,21 @@ def _summary(
     on_main: bool,
     committed: bool,
     generate_outcome: str,
+    job_failed: bool = False,
 ) -> Summary:
+    # A later step can fail after generation succeeded (npm ci, evidence
+    # encryption, the deploy hook before its outcome is recorded). That must
+    # not be reported as a clean or no-change run. A genuine no-change day
+    # exits 0, so job_failed stays false and this does not fire.
+    if job_failed and exit_code == 0:
+        reason = (
+            "FAILED: A pipeline step failed after generation. "
+            "Publication or delivery did not finish."
+        )
+        exit_code = 1
+        verdict = "failure"
+        retry_candidate = False
+        alert_candidate = True
     # Only a real generation failure on main, and only the first one, retries.
     should_retry = bool(
         retry_candidate
@@ -572,6 +588,7 @@ def summary_from_env() -> Summary:
         attempt_raw=os.environ.get("ATTEMPT"),
         on_main=is_truthy(os.environ.get("ON_MAIN")),
         job_cancelled=is_truthy(os.environ.get("JOB_CANCELLED")),
+        job_failed=is_truthy(os.environ.get("JOB_FAILED")),
         run_summary_text=_read_run_summary(),
     )
 
@@ -755,7 +772,7 @@ def fetch_daily_runs(repo: str) -> list[dict]:
             "--limit",
             "20",
             "--json",
-            "databaseId,status,createdAt,htmlUrl,event",
+            DAILY_RUN_JSON_FIELDS,
         ],
         text=True,
         capture_output=True,
@@ -801,7 +818,7 @@ def presence_detail(
     elif active_runs:
         lines.append("Daily pipeline runs still in progress:")
         for run in active_runs:
-            lines.append(f"- {run.get('htmlUrl') or run.get('databaseId')} ({run.get('status')})")
+            lines.append(f"- {run.get('url') or run.get('databaseId')} ({run.get('status')})")
     else:
         lines.append("Daily pipeline runs still in progress: none")
     return "\n".join(lines)

@@ -115,10 +115,46 @@ class SummaryTests(unittest.TestCase):
         self.assertFalse(deploy_check.should_retry)
         self.assertEqual(deploy_hook.exit_code, 1)
         self.assertEqual(deploy_check.exit_code, 1)
-        for result in (commit, sync, email):
+        for result in (commit, sync, email, deploy_hook, deploy_check):
             self.assertEqual(result.exit_code, 1)
             self.assertFalse(result.should_retry)
             self.assertNotIn("not an error", result.log)
+
+    def test_a_later_step_failure_is_not_a_successful_publish(self):
+        # npm ci, evidence encryption, or another untracked step can fail after
+        # generation. Sync and email are then skipped, which used to look green.
+        installed = classify(
+            changes_committed="true",
+            sync_outcome="skipped",
+            deploy_hook_outcome="skipped",
+            deploy_check_outcome="skipped",
+            email_outcome="skipped",
+            job_failed=True,
+        )
+        encrypted = classify(
+            commit_outcome="skipped",
+            changes_committed="",
+            sync_outcome="skipped",
+            email_outcome="skipped",
+            job_failed=True,
+        )
+        for result in (installed, encrypted):
+            self.assertEqual(result.exit_code, 1)
+            self.assertEqual(result.verdict, "failure")
+            self.assertTrue(result.alert)
+            self.assertFalse(result.should_retry)
+            self.assertNotIn("not an error", result.log)
+            self.assertNotIn("COMPLETE SUCCESS", result.log)
+
+    def test_no_change_stays_green_when_the_job_itself_succeeded(self):
+        result = classify(
+            changes_committed="false",
+            sync_outcome="skipped",
+            email_outcome="skipped",
+            job_failed=False,
+        )
+        self.assertEqual(result.exit_code, 0)
+        self.assertEqual(result.verdict, "no_changes")
 
     def test_weekend_without_a_new_commit_stays_green(self):
         result = classify(
@@ -296,21 +332,35 @@ class PublicationCheckTests(unittest.TestCase):
             {
                 "status": "in_progress",
                 "createdAt": "2026-12-15T08:43:02Z",
-                "htmlUrl": "https://github.com/example/run/1",
+                "url": "https://github.com/example/run/1",
             },
             {
                 "status": "completed",
                 "createdAt": "2026-12-15T08:43:02Z",
-                "htmlUrl": "https://github.com/example/run/2",
+                "url": "https://github.com/example/run/2",
             },
             {
                 "status": "queued",
                 "createdAt": "2026-12-14T23:30:00Z",
-                "htmlUrl": "https://github.com/example/run/3",
+                "url": "https://github.com/example/run/3",
             },
         ]
         active = alerts.active_runs_for_date(runs, "2026-12-15")
-        self.assertEqual([run["htmlUrl"] for run in active], ["https://github.com/example/run/1"])
+        self.assertEqual([run["url"] for run in active], ["https://github.com/example/run/1"])
+        detail = alerts.presence_detail(
+            london_date="2026-12-15",
+            page_status=404,
+            final_url="https://www.thepaymentsnerd.co/issues/2026-12-15",
+            page_error="",
+            row_checked=True,
+            row_present=False,
+            row_note="",
+            active_runs=active,
+            run_list_note="",
+        )
+        self.assertIn("https://github.com/example/run/1", detail)
+        self.assertNotIn("htmlUrl", alerts.DAILY_RUN_JSON_FIELDS)
+        self.assertIn("url", alerts.DAILY_RUN_JSON_FIELDS.split(","))
 
 
 class AlertDeliveryTests(unittest.TestCase):
@@ -441,6 +491,11 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn("inputs.attempt == '2'", text)
         self.assertIn(f"sleep {alerts.RETRY_DELAY_SECONDS}", text)
         self.assertIn("continue-on-error: true", text)
+        self.assertIn("JOB_FAILED:", text)
+        self.assertIn("npm ci", text)
+        self.assertIn("curl --fail-with-body", text)
+        self.assertIn("Wait for today's edition on production", text)
+        self.assertNotIn("sleep 60", text)
         self.assertNotIn("This is not an error", text)
 
     def test_weekly_compiler_and_presence_check_alert_through_the_same_script(self):

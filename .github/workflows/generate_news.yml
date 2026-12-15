@@ -342,6 +342,11 @@ jobs:
         if: cancelled()
         run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
 
+      - name: Record an earlier step failure
+        id: fail_state
+        if: failure()
+        run: echo "failed=true" >> "$GITHUB_OUTPUT"
+
       - name: Workflow Summary
         id: summary
         if: always()
@@ -360,6 +365,7 @@ jobs:
           ATTEMPT: ${{ inputs.attempt || '1' }}
           ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
           JOB_CANCELLED: ${{ steps.cancel_state.outputs.cancelled || 'false' }}
+          JOB_FAILED: ${{ steps.fail_state.outputs.failed || 'false' }}
         run: python scripts/pipeline_alerts.py summary
 
       - name: Schedule the one automatic retry
