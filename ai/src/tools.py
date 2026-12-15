@@ -37,6 +37,7 @@ SOURCE_FETCH_RULES = "\n".join([
     "- If a feed fails or returns \"Feed unavailable\", note it and continue with other sources",
     "- Do not retry a URL that returned HTTP 403 or 404",
     "- When scrape_tool says it is using the RSS headline and summary as evidence, that text is the source evidence for the facts it states. Set Event date to a YYYY-MM-DD date: the RSS published date, unless the summary states a different event date. Do not write \"Unconfirmed\" only because the article HTML returned 403",
+    "- Never write verification-process notes into a story or What's Hot description. \"feed-only verification\", \"primary-source verification\", \"requires verification\", \"unverified\" and \"unconfirmed\" are internal and must not appear in published copy",
     "- Do not guess OCC or FTC index pages. Read the OCC and FTC feeds in the source list. If the FTC feed is blocked, continue without FTC",
     "- Do not fetch intermexonline.com or other Intermex investor-relations pages. Those hosts are broken or blocked. Use the trade-press RSS item",
 ])
@@ -176,6 +177,8 @@ def _rss_evidence_for_url(url: str) -> Optional[str]:
     ).get_text(strip=True)[:1000]
     lines = [
         "Article page returned HTTP 403. Using the RSS headline and summary as evidence.",
+        "Internal evidence only: do not mention this fallback, feed-only verification, "
+        "or any verification caveat in published copy.",
         f"Title: {observation.get('title') or 'N/A'}",
         f"Link: {observation.get('source_url') or url}",
         f"Published: {published_raw or 'N/A'}",
@@ -364,6 +367,135 @@ def unverified_output_errors(stories):
         if marker:
             errors.append(f"story {index + 1} contains publish caveat: {marker}")
     return errors
+
+
+# Clauses the researcher uses to record its own source check. These are not
+# facts about a product called "verification" (caller verification, verification
+# of payee, and similar stay in the copy).
+_CLAUSE_SPLIT = re.compile(r"\s*;\s*|(?<=[.!?])\s+")
+_INTERNAL_NOTE_RE = re.compile(
+    r"(?:"
+    r"feed[-\s]?only\s+verification"
+    r"|primary[-\s]?source\s+verification"
+    r"|\b(?:require|requires|requiring|required)\b(?:\s+\S+){0,6}\s+verification\b"
+    r"|\b(?:remain|remains|remained)\s+un(?:verified|confirmed)\b"
+    r"|\bcompletion\s+un(?:verified|confirmed)\b"
+    r"|\bcould\s+not\s+be\s+(?:fully\s+)?(?:verified|confirmed)\b"
+    r"|\b(?:article\s+text|source\s+material)\s+was\s+not\s+supplied\b"
+    r"|\bnot\s+supplied\s+for\s+verification\b"
+    r"|\b(?:unverified|unconfirmed)\b"
+    r"|\beditorial\s+note\b"
+    r"|\bverification\s+(?:caveat|note)\b"
+    r"|\bpublication\s+hold\b"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _without_internal_note(clause: str) -> str:
+    """Drop an internal note from one clause, keeping a factual head when present."""
+    text = clause.strip()
+    if not text or not _INTERNAL_NOTE_RE.search(text):
+        return text
+    text = re.sub(
+        r"\s*\([^()]*\)",
+        lambda match: "" if _INTERNAL_NOTE_RE.search(match.group(0)) else match.group(0),
+        text,
+    ).strip()
+    if text and not _INTERNAL_NOTE_RE.search(text):
+        return text
+    if "," in text:
+        head, tail = text.rsplit(",", 1)
+        if head.strip() and not _INTERNAL_NOTE_RE.search(head) and _INTERNAL_NOTE_RE.search(tail):
+            return head.strip()
+    return ""
+
+
+def strip_internal_notes(text: str) -> str:
+    """Remove internal verification notes from reader-facing copy.
+
+    Product language such as "caller verification" is left untouched.
+    Copy with no internal note is returned unchanged.
+    """
+    if not isinstance(text, str) or not text:
+        return text if isinstance(text, str) else ""
+    if not _INTERNAL_NOTE_RE.search(text):
+        return text
+
+    raw = text.strip()
+    chunks = _CLAUSE_SPLIT.split(raw)
+    separators = _CLAUSE_SPLIT.findall(raw)
+    kept: List[str] = []
+    seps_before: List[str] = []
+    for index, chunk in enumerate(chunks):
+        cleaned = _without_internal_note(chunk)
+        if not cleaned:
+            continue
+        if kept:
+            separator = separators[index - 1] if index > 0 and index - 1 < len(separators) else " "
+            seps_before.append("; " if ";" in separator else " ")
+        kept.append(cleaned)
+
+    if not kept:
+        return ""
+
+    rebuilt = kept[0]
+    for separator, chunk in zip(seps_before, kept[1:]):
+        if separator == " " and rebuilt[-1] not in ".!?":
+            rebuilt += "."
+        rebuilt += separator + chunk
+
+    rebuilt = re.sub(r"\s+", " ", rebuilt).strip(" ;")
+    rebuilt = re.sub(r"\s+([,.;:!?])", r"\1", rebuilt)
+    if rebuilt and rebuilt[-1] not in ".!?":
+        rebuilt += "."
+    return rebuilt
+
+
+def sanitize_published_newsletter(newsletter: dict) -> dict:
+    """Strip internal notes from every reader-facing field of a newsletter.
+
+    What's Hot is included because that section bypasses the writer and editor.
+    Items whose description is only an internal note are dropped.
+    """
+    if not isinstance(newsletter, dict):
+        return newsletter
+
+    if isinstance(newsletter.get("news"), list):
+        news = []
+        for story in newsletter["news"]:
+            if not isinstance(story, dict):
+                news.append(story)
+                continue
+            cleaned = dict(story)
+            cleaned["title"] = strip_internal_notes(str(story.get("title") or ""))
+            cleaned["body"] = strip_internal_notes(str(story.get("body") or ""))
+            news.append(cleaned)
+        newsletter["news"] = news
+
+    perspective = newsletter.get("perspective")
+    if isinstance(perspective, str):
+        newsletter["perspective"] = strip_internal_notes(perspective)
+
+    curiosity = newsletter.get("curiosity")
+    if isinstance(curiosity, dict):
+        if isinstance(curiosity.get("text"), str):
+            curiosity["text"] = strip_internal_notes(curiosity["text"])
+    elif isinstance(curiosity, str):
+        newsletter["curiosity"] = strip_internal_notes(curiosity)
+
+    if isinstance(newsletter.get("whats_hot"), list):
+        hot = []
+        for item in newsletter["whats_hot"]:
+            if not isinstance(item, dict):
+                continue
+            cleaned = dict(item)
+            cleaned["description"] = strip_internal_notes(str(item.get("description") or ""))
+            if cleaned["description"].strip():
+                hot.append(cleaned)
+        newsletter["whats_hot"] = hot
+
+    return newsletter
 
 
 def _get_cached(key: Tuple[str, str]) -> str | None:
