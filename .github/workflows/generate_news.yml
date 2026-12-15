@@ -171,7 +171,7 @@ jobs:
 
       - name: Install Node dependencies
         if: steps.commit_step.outputs.changes_committed == 'true'
-        run: npm install
+        run: npm ci
         working-directory: ./web
 
       - name: Sync data to Supabase
@@ -187,9 +187,10 @@ jobs:
       # STEP 4: DEPLOY TO VERCEL VIA DEPLOY HOOK
       # =======================================================
       - name: Trigger Vercel Deployment
+        id: deploy_hook
         # This only runs if a commit was made AND the sync step was successful
         if: steps.commit_step.outputs.changes_committed == 'true' && steps.sync_step.outcome == 'success'
-        run: curl -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
+        run: curl --fail-with-body -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
 
       # =======================================================
       # STEP 5: WAIT FOR DEPLOYMENT & SEND EMAILS TO SUBSCRIBERS
@@ -206,14 +207,64 @@ jobs:
             echo "📅 Today is a weekday - emails will be sent"
           fi
 
-      - name: Wait for Vercel deployment to complete
-        # Give Vercel time to deploy the new newsletter (adjust if needed)
-        if: steps.commit_step.outputs.changes_committed == 'true' && steps.sync_step.outcome == 'success' && steps.check_weekend.outputs.is_weekend == 'false'
-        run: sleep 60
+      - name: Wait for today's edition on production
+        id: deploy_check
+        # Poll the live site instead of assuming a fixed deploy delay. Weekends
+        # still deploy, but there is no email send waiting on this check.
+        if: steps.commit_step.outputs.changes_committed == 'true' && steps.sync_step.outcome == 'success' && steps.deploy_hook.outcome == 'success' && steps.check_weekend.outputs.is_weekend == 'false'
+        env:
+          PRODUCTION_ORIGIN: https://www.thepaymentsnerd.co
+        run: |
+          set -euo pipefail
+          today="$(TZ=Europe/London date +%F)"
+          dateline="$(TZ=Europe/London date +'%B %-d, %Y')"
+          issue_url="${PRODUCTION_ORIGIN}/issues/${today}"
+          home_url="${PRODUCTION_ORIGIN}/"
+          canonical="rel=\"canonical\" href=\"${issue_url}\""
+          home_marker="Edition · ${dateline}"
+          timeout_seconds=600
+          interval_seconds=15
+          deadline=$((SECONDS + timeout_seconds))
+          attempt=0
+          body="$(mktemp)"
+          trap 'rm -f "$body"' EXIT
+
+          echo "Polling for today's edition (${today}, ${dateline})."
+          echo "Issue: ${issue_url}"
+          echo "Home:  ${home_url}"
+          echo "Timeout: ${timeout_seconds}s."
+
+          while [ "$SECONDS" -le "$deadline" ]; do
+            attempt=$((attempt + 1))
+            issue_status="$(curl --silent --show-error --output "$body" --write-out '%{http_code}' --max-time 30 -H 'Cache-Control: no-cache' "$issue_url" || true)"
+            if [ "$issue_status" = "200" ] && grep -F -q "$canonical" "$body"; then
+              echo "Today's edition is live at ${issue_url} (HTTP 200, canonical URL present) after ${attempt} attempt(s)."
+              exit 0
+            fi
+
+            home_status="$(curl --silent --show-error --output "$body" --write-out '%{http_code}' --max-time 30 -H 'Cache-Control: no-cache' "$home_url" || true)"
+            if [ "$home_status" = "200" ] && grep -F -q "$home_marker" "$body"; then
+              echo "Today's edition is live at ${home_url} (dateline ${dateline}) after ${attempt} attempt(s)."
+              exit 0
+            fi
+
+            echo "Attempt ${attempt}: issue HTTP ${issue_status:-error}, home HTTP ${home_status:-error}. Edition not live yet."
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              break
+            fi
+            sleep "$interval_seconds"
+          done
+
+          echo "FAILED: timed out after ${timeout_seconds}s waiting for today's edition (${today}) on ${PRODUCTION_ORIGIN}."
+          echo "Expected one of:"
+          echo "  - HTTP 200 from ${issue_url} containing: ${canonical}"
+          echo "  - HTTP 200 from ${home_url} containing: ${home_marker}"
+          echo "Last statuses: issue ${issue_status:-error}, home ${home_status:-error}."
+          exit 1
 
       - name: Send newsletter emails to subscribers
         # Only send emails when running on main branch and not on weekends (prevents spam on Saturday/Sunday)
-        if: steps.commit_step.outputs.changes_committed == 'true' && steps.sync_step.outcome == 'success' && github.ref == 'refs/heads/main' && steps.check_weekend.outputs.is_weekend == 'false'
+        if: steps.commit_step.outputs.changes_committed == 'true' && steps.sync_step.outcome == 'success' && steps.deploy_check.outcome == 'success' && github.ref == 'refs/heads/main' && steps.check_weekend.outputs.is_weekend == 'false'
         id: send_emails_step
         run: |
           echo "Sending newsletter to all active subscribers..."
@@ -277,6 +328,8 @@ jobs:
           echo "  Newsletter Generated: ${{ steps.generate_step.outcome }}"
           echo "  Changes Committed: ${{ steps.commit_step.outputs.changes_committed || 'false' }}"
           echo "  Supabase Sync: ${{ steps.sync_step.outcome || 'skipped' }}"
+          echo "  Deploy Hook: ${{ steps.deploy_hook.outcome || 'skipped' }}"
+          echo "  Production Edition: ${{ steps.deploy_check.outcome || 'skipped' }}"
           echo "  Weekend Check: ${{ steps.check_weekend.outputs.is_weekend || 'not checked' }}"
           echo "  Email Acceptance: ${{ steps.send_emails_step.outcome || 'skipped' }}"
           echo ""
@@ -294,6 +347,12 @@ jobs:
             exit 1
           elif [ "${{ steps.sync_step.outcome }}" = "failure" ]; then
             echo "❌ FAILED: Supabase sync failed"
+            exit 1
+          elif [ "${{ steps.deploy_hook.outcome }}" = "failure" ]; then
+            echo "❌ FAILED: Vercel deploy hook rejected the request"
+            exit 1
+          elif [ "${{ steps.deploy_check.outcome }}" = "failure" ]; then
+            echo "❌ FAILED: Production did not show today's edition before the timeout"
             exit 1
           elif [ "${{ steps.send_emails_step.outcome }}" = "failure" ]; then
             echo "❌ FAILED: Email delivery failed"
