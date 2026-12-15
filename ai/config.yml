@@ -245,7 +245,7 @@ current_trends:
   - name: "Digital Euro & Retail CBDC"
     weight: 7
     last_reviewed: "2026-12-15"
-    added: "2026-12-20"
+    added: "2026-12-15"
     status: active
     description: "The digital euro is a retail central-bank money project. It is not a stablecoin and it is not an existing instant-payment rail. Political agreement, scheme standards, and national build-out are advancing, while the ECB has not taken an issuance decision. Judge progress by the legal text, holding limits, fees, and bank distribution duties rather than by pilot dates."
     signals:
