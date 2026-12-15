@@ -280,12 +280,19 @@ jobs:
           echo "  Weekend Check: ${{ steps.check_weekend.outputs.is_weekend || 'not checked' }}"
           echo "  Email Acceptance: ${{ steps.send_emails_step.outcome || 'skipped' }}"
           echo ""
+          if [ -f ai/output/run_summary.txt ]; then
+            cat ai/output/run_summary.txt
+            echo ""
+          fi
 
           # Only treat a step that actually RAN and FAILED as a failure. A
           # skipped step (e.g. sync is skipped on a no-change day) must not be
           # mistaken for a failure — that bug caused spurious red runs whenever
           # the AI produced identical content.
-          if [ "${{ steps.sync_step.outcome }}" = "failure" ]; then
+          if [ "${{ steps.generate_step.outcome }}" = "failure" ]; then
+            echo "❌ FAILED: Newsletter generation failed"
+            exit 1
+          elif [ "${{ steps.sync_step.outcome }}" = "failure" ]; then
             echo "❌ FAILED: Supabase sync failed"
             exit 1
           elif [ "${{ steps.send_emails_step.outcome }}" = "failure" ]; then

@@ -7,9 +7,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.tools import (
     _filter_recent_entries,
+    apply_source_conflict_policy,
     consolidate_story_sources,
     filter_fresh_story_candidates,
+    format_run_summary,
     freshness_output_errors,
+    InsufficientStoryCandidates,
     is_generic_source_url,
     rank_stories_for_selection,
     required_selection_errors,
@@ -534,6 +537,168 @@ class TestSourceRanking(unittest.TestCase):
 
         self.assertTrue(errors)
         self.assertIn("Conflicting headline amounts", errors[0])
+
+
+def _clean_candidate(company, title, body, slug):
+    """A single-source story that should survive source consolidation."""
+    return {
+        "title": title,
+        "body": body,
+        "source_name": "Finextra",
+        "source_url": f"https://www.finextra.com/newsarticle/{slug}",
+        "final_score": 20,
+        "gate": "PASS",
+        "event_date": "2026-12-14",
+        "source_published_at": "2026-12-14",
+        "company": company,
+    }
+
+
+CLEAN_CANDIDATES = [
+    _clean_candidate(
+        "Stripe",
+        "Stripe launches instant payouts for marketplaces",
+        "Stripe launched instant payouts for marketplace sellers.",
+        "stripe-payouts",
+    ),
+    _clean_candidate(
+        "Adyen",
+        "Adyen expands acquiring coverage in Japan",
+        "Adyen expanded card acquiring coverage for merchants in Japan.",
+        "adyen-japan",
+    ),
+    _clean_candidate(
+        "Visa",
+        "Visa partners with a transit agency on open-loop fares",
+        "Visa partnered with a transit agency to support open-loop fares.",
+        "visa-transit",
+    ),
+    _clean_candidate(
+        "Mastercard",
+        "Mastercard updates interchange compliance reporting",
+        "Mastercard was told to adjust interchange compliance reporting.",
+        "mastercard-compliance",
+    ),
+    _clean_candidate(
+        "PayPal",
+        "PayPal acquires a European invoicing startup",
+        "PayPal acquired a European invoicing startup.",
+        "paypal-invoice",
+    ),
+]
+
+
+def _monzo_amount_conflict():
+    """Same-tier reports of one funding round that disagree on the amount."""
+    return [
+        {
+            "title": "Monzo raises $28m Series B",
+            "body": "Monzo raised $28 million in a Series B funding round for its UK bank.",
+            "source_name": "Financial Times",
+            "source_url": "https://www.ft.com/content/monzo-series-b-28m",
+            "final_score": 23,
+            "gate": "PASS",
+            "event_date": "2026-12-14",
+            "source_published_at": "2026-12-14",
+        },
+        {
+            "title": "Monzo raises $35m Series B",
+            "body": "Monzo raised $35 million in a Series B funding round for its UK bank.",
+            "source_name": "Reuters",
+            "source_url": "https://www.reuters.com/business/monzo-series-b-35m",
+            "final_score": 23,
+            "gate": "PASS",
+            "event_date": "2026-12-14",
+            "source_published_at": "2026-12-14",
+        },
+    ]
+
+
+class TestSameTierConflictDropsStory(unittest.TestCase):
+    def test_conflict_with_five_clean_candidates_proceeds_and_reports_drop(self):
+        stories, decisions = consolidate_story_sources(
+            CLEAN_CANDIDATES + _monzo_amount_conflict()
+        )
+
+        kept, summary = apply_source_conflict_policy(stories, decisions)
+
+        self.assertEqual(len(kept), 5)
+        kept_titles = " ".join(story["title"] for story in kept)
+        self.assertNotIn("Monzo", kept_titles)
+        self.assertEqual(len(summary["dropped_stories"]), 1)
+        dropped = summary["dropped_stories"][0]
+        self.assertIn("Monzo", dropped["title"])
+        self.assertIn("Conflicting headline amounts", dropped["reason"])
+        self.assertIn("$28,000,000", dropped["reason"])
+        self.assertIn("$35,000,000", dropped["reason"])
+        report = format_run_summary(summary)
+        self.assertIn("--- Run summary ---", report)
+        self.assertIn(dropped["title"], report)
+        self.assertIn(dropped["reason"], report)
+        self.assertIn("Usable story candidates: 5", report)
+
+    def test_conflict_leaving_fewer_than_five_still_blocks(self):
+        stories, decisions = consolidate_story_sources(
+            CLEAN_CANDIDATES[:4] + _monzo_amount_conflict()
+        )
+
+        with self.assertRaises(InsufficientStoryCandidates) as caught:
+            apply_source_conflict_policy(stories, decisions)
+
+        self.assertIn("fewer than five", str(caught.exception))
+        self.assertNotIn(
+            "Release blocked by unresolved same-tier source conflicts",
+            str(caught.exception),
+        )
+        self.assertEqual(caught.exception.summary["usable_count"], 4)
+        dropped = caught.exception.summary["dropped_stories"]
+        self.assertEqual(len(dropped), 1)
+        self.assertIn("Monzo", dropped[0]["title"])
+        self.assertIn("$28,000,000", dropped[0]["reason"])
+        self.assertIn("$35,000,000", dropped[0]["reason"])
+        report = format_run_summary(caught.exception.summary, blocked=True)
+        self.assertIn(dropped[0]["title"], report)
+        self.assertIn(dropped[0]["reason"], report)
+        self.assertIn("Release blocked: fewer than five usable story candidates remain", report)
+
+    def test_lower_tier_amount_disagreement_stays_in_the_pool(self):
+        lower_tier = {
+            "title": "Bank of America fined $900mn over money laundering failures",
+            "body": "The OCC fined Bank of America $900 million for money laundering failures.",
+            "source_name": "Banking Dive",
+            "source_url": "https://www.bankingdive.com/news/bofa-fined-900-million/832915/",
+            "final_score": 21,
+            "gate": "PASS",
+        }
+        stronger = {
+            "title": "Bank of America fined $1.2bn over money laundering failures",
+            "body": "The OCC fined Bank of America $1.2 billion for money laundering failures.",
+            "source_name": "Financial Times",
+            "source_url": "https://www.ft.com/content/bofa-money-laundering-fine-1200",
+            "final_score": 24,
+            "gate": "PASS",
+        }
+        stories, decisions = consolidate_story_sources(
+            CLEAN_CANDIDATES + [lower_tier, stronger]
+        )
+
+        kept, summary = apply_source_conflict_policy(stories, decisions)
+
+        self.assertEqual(summary["dropped_stories"], [])
+        self.assertEqual(len(kept), 6)
+        self.assertTrue(any("Bank of America" in story["title"] for story in kept))
+        self.assertEqual(source_conflict_errors(decisions), [])
+
+    def test_main_drops_conflicts_instead_of_aborting_the_run(self):
+        source = (
+            Path(__file__).resolve().parents[1] / "src" / "main.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn("apply_source_conflict_policy", source)
+        self.assertIn("_publish_run_summary", source)
+        self.assertNotIn(
+            "Release blocked by unresolved same-tier source conflicts",
+            source,
+        )
 
 
 if __name__ == "__main__":
