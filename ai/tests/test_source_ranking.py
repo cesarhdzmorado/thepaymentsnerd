@@ -492,5 +492,49 @@ class TestSourceRanking(unittest.TestCase):
         self.assertEqual(source_conflict_errors(decisions), [])
 
 
+    def test_multi_amount_headline_does_not_conflict_with_itself(self):
+        # Regression: 2026-12-15 release was blocked because "raise" (describing
+        # $500m) was also attributed to $9.4bn, making the same headline from two
+        # same-tier sources look like a conflict.
+        title = "Monzo hits $9.4bn valuation on $500m raise"
+        monzo = {
+            "title": title,
+            "body": "Monzo raised $500 million at a $9.4 billion valuation.",
+            "source_name": "Finextra",
+            "source_url": "https://www.finextra.com/newsarticle/48893/monzo",
+            "source_candidates": [
+                {"name": "Finextra", "url": "https://www.finextra.com/newsarticle/48893/monzo",
+                 "title": title, "summary": "Monzo raised $500m at a $9.4bn valuation."},
+                {"name": "PYMNTS", "url": "https://www.pymnts.com/monzo-raise",
+                 "title": title, "summary": "Monzo raised $500m at a $9.4bn valuation."},
+            ],
+        }
+
+        _, decisions = consolidate_story_sources([monzo])
+
+        self.assertTrue(decisions)
+        self.assertEqual(source_conflict_errors(decisions), [])
+
+    def test_multi_amount_headline_still_blocks_real_valuation_conflict(self):
+        monzo = {
+            "title": "Monzo hits $9.4bn valuation on $500m raise",
+            "body": "Monzo raised new funding.",
+            "source_name": "Finextra",
+            "source_url": "https://www.finextra.com/newsarticle/48893/monzo",
+            "source_candidates": [
+                {"name": "Finextra", "url": "https://www.finextra.com/newsarticle/48893/monzo",
+                 "title": "Monzo hits $9.4bn valuation on $500m raise", "summary": "Monzo raised new funding."},
+                {"name": "PYMNTS", "url": "https://www.pymnts.com/monzo-raise",
+                 "title": "Monzo hits $7bn valuation on $500m raise", "summary": "Monzo raised new funding."},
+            ],
+        }
+
+        _, decisions = consolidate_story_sources([monzo])
+        errors = source_conflict_errors(decisions)
+
+        self.assertTrue(errors)
+        self.assertIn("Conflicting headline amounts", errors[0])
+
+
 if __name__ == "__main__":
     unittest.main()
