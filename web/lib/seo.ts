@@ -1,4 +1,5 @@
 import type { Newsletter } from "@/components/home/HomeSections";
+import { stripInternalNotes } from "./internalNotes";
 
 export const SITE_URL = "https://www.thepaymentsnerd.co";
 
@@ -17,12 +18,12 @@ export function issueUrl(date: string): string {
 }
 
 export function issueTitle(newsletter: Newsletter): string {
-  const lead = newsletter.content.news?.[0]?.title?.trim();
+  const lead = stripInternalNotes(newsletter.content.news?.[0]?.title ?? "").trim();
   return lead ? `${lead} | /thepaymentsnerd` : `${newsletter.publication_date} | /thepaymentsnerd`;
 }
 
 export function issueDescription(newsletter: Newsletter): string {
-  const lead = newsletter.content.news?.[0]?.body?.replace(/\s+/g, " ").trim();
+  const lead = stripInternalNotes(newsletter.content.news?.[0]?.body ?? "").replace(/\s+/g, " ").trim();
   if (!lead) return "Five critical payments insights. Zero noise. Daily.";
   return lead.length <= 160 ? lead : `${lead.slice(0, 157).trimEnd()}…`;
 }

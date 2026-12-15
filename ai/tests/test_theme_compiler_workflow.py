@@ -19,6 +19,8 @@ class ThemeCompilerWorkflowTests(unittest.TestCase):
             workflow,
         )
         self.assertIn("runs-on: ubuntu-24.04", workflow)
+        self.assertIn("THEME_COMPILER_FRESHNESS: warn", workflow)
+        self.assertIn("python -m unittest discover -s ai/tests -v", workflow)
         active_requirements = [
             line.strip()
             for line in requirements.splitlines()

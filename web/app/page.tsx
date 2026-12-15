@@ -18,8 +18,17 @@ import type {
 import { NewsletterNavigation } from "@/components/NewsletterNavigation";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SubscribeForm } from "@/components/SubscribeForm";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
+import { getPublishedIssueCount } from "@/lib/issueCount";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { supabase } from "@/lib/supabaseClient";
+
+function presentNewsletter(newsletter: Newsletter): Newsletter {
+  return {
+    ...newsletter,
+    content: sanitizeNewsletterContent(newsletter.content),
+  };
+}
 
 async function getLocalNewsletter(): Promise<Newsletter | null> {
   try {
@@ -28,10 +37,10 @@ async function getLocalNewsletter(): Promise<Newsletter | null> {
     const content = JSON.parse(fileContent) as NewsletterContent;
     const today = new Date().toISOString().split("T")[0];
 
-    return {
+    return presentNewsletter({
       publication_date: today,
       content,
-    };
+    });
   } catch (error) {
     console.error("Error loading local newsletter:", error);
     return null;
@@ -51,7 +60,7 @@ export const getLatestNewsletter = cache(async (): Promise<Newsletter | null> =>
     return null;
   }
 
-  return data as Newsletter;
+  return presentNewsletter(data as Newsletter);
 });
 
 export const getNewsletterByDate = cache(async (date: string): Promise<Newsletter | null> => {
@@ -66,7 +75,7 @@ export const getNewsletterByDate = cache(async (date: string): Promise<Newslette
     return null;
   }
 
-  return data as Newsletter;
+  return presentNewsletter(data as Newsletter);
 });
 
 async function getAdjacentDates(
@@ -140,6 +149,12 @@ export default async function HomePage({
   }
 
   const subscriberCount = useLocalData ? 0 : await getSubscriberCount();
+  // Same helper as the archive. Local preview and a failed read omit the figure.
+  const issuesShipped = useLocalData ? null : await getPublishedIssueCount(supabase);
+  const issuesShippedStat =
+    issuesShipped == null ? null : (
+      <StatBlock value={String(issuesShipped)} label="Issues shipped" />
+    );
   const roundedCount =
     subscriberCount > 10
       ? Math.floor(subscriberCount / 10) * 10
@@ -193,7 +208,6 @@ export default async function HomePage({
       .toUpperCase();
   })();
 
-  const issuesShipped = 180; // Placeholder — will wire to real count later.
   const isArchive = Boolean(requestedDate);
 
   return (
@@ -256,7 +270,7 @@ export default async function HomePage({
             className="mx-auto mt-14 grid max-w-[1240px] grid-cols-1 gap-6 border-t border-[var(--paper)]/20 px-4 pt-8 sm:grid-cols-3 sm:px-8 lg:px-16"
           >
             {roundedCount > 10 && <StatBlock value={`${roundedCount.toLocaleString()}+`} label="Subscribers" />}
-            <StatBlock value={String(issuesShipped)} label="Issues shipped" />
+            {issuesShippedStat}
             <StatBlock value="5 min" label="Average read" />
           </div>
         </section>}

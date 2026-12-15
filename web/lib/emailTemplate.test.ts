@@ -45,4 +45,41 @@ describe("generateDailyNewsletterEmail", () => {
     expect(html).toMatch(/→\s*(?:<!-- -->)?Nacha/);
     expect(html).not.toContain("Source: Nacha");
   });
+
+  it("strips leaked What's Hot verification notes before the email is rendered", async () => {
+    const html = await generateDailyNewsletterEmail({
+      publicationDate: "2026-12-08",
+      news: [{
+        title: "UK Targets Permanent Tokenization Rules",
+        body: "The UK set a mid-2028 timetable. The article text was not supplied for verification.",
+        source: { name: "PYMNTS", url: "https://www.pymnts.com" },
+      }],
+      curiosity: inlineCuriosity,
+      whatsHot: [
+        {
+          flag: "🇸🇬",
+          type: "product",
+          company: "DBS",
+          description: "Launches tokenized physical gold from one gram; details require primary-source verification.",
+          source_url: "https://www.theblock.co/news/business/2026-12-08-dbs-tokenized-physical-gold-451224",
+        },
+        {
+          flag: "🇺🇸",
+          type: "product",
+          company: "DTCC / Broadridge",
+          description: "Announce planned 2027 onchain proxy voting for tokenized equities; feed-only verification.",
+          source_url: "https://www.theblock.co/news/business/2026-12-07-dtcc-broadridge-onchain-proxy-voting-tokenized-equities-451118",
+        },
+      ],
+      unsubscribeUrl: "https://www.thepaymentsnerd.co/unsubscribe",
+      referralCode: "test",
+    });
+
+    expect(html).toContain("Launches tokenized physical gold from one gram.");
+    expect(html).toContain("Announce planned 2027 onchain proxy voting for tokenized equities.");
+    expect(html).toContain("The UK set a mid-2028 timetable.");
+    expect(html).not.toContain("primary-source verification");
+    expect(html).not.toContain("feed-only verification");
+    expect(html).not.toContain("not supplied for verification");
+  });
 });

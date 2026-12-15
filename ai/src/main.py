@@ -52,6 +52,7 @@ from .tools import (
     rank_stories_for_selection,
     required_selection_errors,
     revision_output_errors,
+    sanitize_published_newsletter,
     validate_canonical_sources,
     unverified_output_errors,
     _normalize_url,
@@ -772,6 +773,12 @@ RESEARCH FRAMEWORK:
    - Brief description (under 15 words)
    - Source URL
 
+   Description rules (this text is published):
+   - State only the public fact, in under 15 words
+   - Never append how the item was checked
+   - Forbidden in the description: "feed-only verification", "primary-source verification", "requires verification", "unverified", "unconfirmed", and any other verification or editorial note
+   - When the only evidence is an RSS headline and summary, publish the facts that text supports and stop. Omit an uncertain detail, or omit the item. Do not annotate the gap
+
 6. **Output Format**:
 
    PART 1 - TOP 15 STORIES:
@@ -873,7 +880,9 @@ SELECTION RULES
 6) Avoid PR-like/vague items and repetitive themes.
 7) Reject any candidate whose material facts could not be verified from supplied
    source content. Select the next verified candidate; never publish verification
-   caveats such as "article text was not supplied", "unverified", or "unconfirmed".
+   caveats such as "article text was not supplied", "feed-only verification",
+   "primary-source verification", "requires verification", "unverified", or
+   "unconfirmed".
    A publication homepage, press index, or generic news landing page is not a
    valid source; require the specific article, filing, or release URL.
    When the article page returned HTTP 403 and the research packet supplies the
@@ -1034,7 +1043,7 @@ For each WHATS_HOT item, extract:
 - "flag": Convert the country to emoji flag (US=🇺🇸, UK=🇬🇧, Germany=🇩🇪, France=🇫🇷, Netherlands=🇳🇱, Sweden=🇸🇪, Ireland=🇮🇪, Singapore=🇸🇬, Brazil=🇧🇷, Argentina=🇦🇷, Mexico=🇲🇽, India=🇮🇳, Australia=🇦🇺, Canada=🇨🇦, Japan=🇯🇵, China=🇨🇳, Hong Kong=🇭🇰, Israel=🇮🇱, UAE=🇦🇪, Czech Republic=🇨🇿, Estonia=🇪🇪, Lithuania=🇱🇹, Nigeria=🇳🇬, Kenya=🇰🇪, South Africa=🇿🇦, Indonesia=🇮🇩, South Korea=🇰🇷, Spain=🇪🇸, Italy=🇮🇹, Switzerland=🇨🇭)
 - "type": One of "fundraising", "product", "M&A", or "expansion"
 - "company": Company name
-- "description": Brief description (under 15 words)
+- "description": Public fact only, under 15 words. Drop any verification or editorial note such as "feed-only verification", "details require primary-source verification", "requires verification", "completion unverified", or "completion unconfirmed"
 - "source_url": The URL
 
 OUTPUT FORMAT (must be valid JSON):
@@ -1088,6 +1097,7 @@ CRITICAL:
 - Preserve all factual details, numbers, and company names exactly as written
 - If a field is missing in the input, use an empty string "" (for score fields use 0)
 - If "WHATS_HOT: None found" or no What's Hot items present, return an empty array for "whats_hot"
+- What's Hot descriptions are published verbatim. Do not copy internal verification notes into "description"
 - Keep only stories with gate=PASS when clearly indicated; otherwise include and set gate="UNKNOWN"
 - Preserve all 15 stories in the "stories" array (or fewer if the Researcher provided fewer)
   so freshness filtering and historical deduplication can evaluate the complete candidate pool"""),
@@ -1153,6 +1163,7 @@ REVIEW RULES
 - Give a precise correction instruction for every blocking issue.
 - `PASS` means there are zero blocking issues. It may still include style issues.
 - `NEEDS_REVISION` requires at least one blocking issue.
+- A published field that includes an internal verification note ("feed-only verification", "primary-source verification", "requires verification", "unverified", "unconfirmed", or "article text was not supplied") is an `output_contract` blocking issue. The correction is to delete the note and keep the supported facts. Do not replace the story with a disclaimer.
 
 RETURN JSON ONLY
 {{{{
@@ -1218,6 +1229,7 @@ Revision rules:
 - If feedback says a story is unsupported or its source is a generic landing page,
   replace it with a verified item from the supplied candidates. Do not turn the
   story into an "unverified" or "publication hold" disclaimer.
+- Delete internal verification notes ("feed-only verification", "primary-source verification", "requires verification") instead of publishing them.
 - Curiosity must remain independent from the news section.
 """),
         ("user", "Editor feedback:\n\n{feedback}\n\nCurrent draft JSON:\n\n{draft}\n\nVerified candidate pool:\n\n{candidates}"),
@@ -1244,6 +1256,12 @@ Revision rules:
         # Extract stories and whats_hot from unified parser output
         parsed_stories = parsed_data.get('stories', [])
         whats_hot_items = parsed_data.get('whats_hot', [])
+        # What's Hot bypasses the writer and editor, so strip notes before the
+        # items can be attached to the published newsletter.
+        if isinstance(whats_hot_items, list):
+            whats_hot_items = sanitize_published_newsletter(
+                {"whats_hot": whats_hot_items}
+            )["whats_hot"]
 
         # Keep only PASS-gated stories when present, and sort by final_score desc for downstream selection
         if isinstance(parsed_stories, list) and parsed_stories:
@@ -1646,6 +1664,20 @@ Revision rules:
         else:
             output_json['whats_hot'] = []
             print("ℹ️ No items for What's Hot section")
+
+        # Defence in depth: notes must not survive in news, perspective,
+        # curiosity, or What's Hot, even if an upstream prompt is ignored.
+        output_json = sanitize_published_newsletter(output_json)
+        blank_stories = [
+            f"story {index + 1}"
+            for index, story in enumerate(output_json.get("news") or [])
+            if not str(story.get("title") or "").strip() or not str(story.get("body") or "").strip()
+        ]
+        if blank_stories:
+            raise RuntimeError(
+                "Release blocked: internal verification notes were the only copy in "
+                + ", ".join(blank_stories)
+            )
 
         output_path = "web/public/newsletter.json"
         with open(output_path, 'w') as f:

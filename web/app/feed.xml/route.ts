@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabaseClient";
 import type { Newsletter } from "@/components/home/HomeSections";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { escapeXml, issueDescription, issueTitle, issueUrl, SITE_URL } from "@/lib/seo";
 
 export const revalidate = 900;
@@ -12,7 +13,10 @@ export async function GET() {
     .limit(50);
 
   if (error) throw new Error(`Unable to generate RSS feed: ${error.message}`);
-  const newsletters = (data ?? []) as Newsletter[];
+  const newsletters = ((data ?? []) as Newsletter[]).map((newsletter) => ({
+    ...newsletter,
+    content: sanitizeNewsletterContent(newsletter.content),
+  }));
   const lastBuildDate = newsletters[0]
     ? new Date(`${newsletters[0].publication_date}T07:00:00Z`).toUTCString()
     : new Date().toUTCString();

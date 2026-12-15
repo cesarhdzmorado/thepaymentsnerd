@@ -8,6 +8,8 @@ import { StructuredData } from "@/components/StructuredData";
 import { supabase } from "@/lib/supabaseClient";
 import type { NewsletterContent } from "@/components/home/HomeSections";
 import { formatIssueDate } from "@/lib/archive";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
+import { getPublishedIssueCount } from "@/lib/issueCount";
 import { collectionPageJsonLd } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
@@ -35,7 +37,10 @@ async function getArchiveIndex() {
   if (recentError) throw new Error(`Unable to fetch recent archive: ${recentError.message}`);
   return {
     dates: (dates ?? []) as { publication_date: string }[],
-    recent: (recent ?? []) as ArchiveEntry[],
+    recent: ((recent ?? []) as ArchiveEntry[]).map((entry) => ({
+      ...entry,
+      content: sanitizeNewsletterContent(entry.content),
+    })),
   };
 }
 
@@ -54,7 +59,10 @@ function getMonths(dates: { publication_date: string }[]) {
 }
 
 export default async function ArchivePage() {
-  const { dates, recent } = await getArchiveIndex();
+  const [{ dates, recent }, issueCount] = await Promise.all([
+    getArchiveIndex(),
+    getPublishedIssueCount(supabase),
+  ]);
   const months = getMonths(dates);
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] antialiased">
@@ -69,7 +77,7 @@ export default async function ArchivePage() {
         <header className="mb-12 border-b-2 border-[var(--ink)] pb-6">
           <p className="label-mono label-mono--accent mb-3">Archive</p>
           <h1 className="text-[40px] font-extrabold leading-[0.98] tracking-[-0.03em] text-[var(--ink)] sm:text-[64px] lg:text-[80px]">Every issue,<br />on the record.</h1>
-          <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.6] text-[var(--ink-3)]">Every daily briefing since we started publishing. {dates.length} issues archived.</p>
+          <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.6] text-[var(--ink-3)]">Every daily briefing since we started publishing.{issueCount != null ? ` ${issueCount} issues archived.` : null}</p>
         </header>
 
         <section aria-labelledby="recent-issues" className="mb-16">

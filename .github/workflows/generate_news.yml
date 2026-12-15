@@ -8,11 +8,24 @@ on:
   # GitHub's own `schedule:` trigger was removed because its scheduled runs are
   # best-effort and were drifting hours late (into the afternoon, London time).
   # `workflow_dispatch` runs start within seconds, giving reliable morning sends.
-  workflow_dispatch: # Also lets you run this manually from the Actions tab
+  workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Generation attempt. 1 is the first run. The automatic retry passes 2 and will not schedule another run."
+        required: false
+        default: "1"
+        type: string
 
-# Grant write permissions for the commit/push step
+# contents: commit the newsletter. issues: failure alerts. actions: the one retry dispatch.
 permissions:
   contents: write
+  issues: write
+  actions: write
+
+# A cron run and a manual run share one queue. The waiting run is not cancelled.
+concurrency:
+  group: daily-newsletter-pipeline-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build-and-publish:
@@ -21,6 +34,12 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
+      # Attempt 2 is the single automatic retry. The wait gives a transient
+      # generation failure time to clear. This run does not dispatch another one.
+      - name: Wait 15 minutes before the automatic retry
+        if: inputs.attempt == '2'
+        run: sleep 900
+
       # =======================================================
       # STEP 1: GENERATE NEWSLETTER
       # =======================================================
@@ -31,7 +50,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
@@ -156,6 +175,7 @@ jobs:
             # Set an output variable so subsequent steps know not to run
             echo "changes_committed=false" >> $GITHUB_OUTPUT
             echo "curiosity_committed=false" >> $GITHUB_OUTPUT
+            echo "changes_committed=false" >> "$GITHUB_OUTPUT"
             echo "RESULT: Workflow halted - no deployment will occur"
           elif [ "$newsletter_changed" = true ]; then
             echo "✅ CHANGES DETECTED - Proceeding with commit"
@@ -170,6 +190,8 @@ jobs:
             echo "✅ Successfully pushed to main"
             echo "changes_committed=true" >> $GITHUB_OUTPUT
             echo "curiosity_committed=true" >> $GITHUB_OUTPUT
+            # Set the output variable to true
+            echo "changes_committed=true" >> "$GITHUB_OUTPUT"
             echo "RESULT: Newsletter committed - proceeding to deployment"
           else
             echo "✅ Curiosity history changed; committing it without a new deploy"
@@ -224,10 +246,10 @@ jobs:
         run: |
           day_of_week=$(date +%u)  # 1=Monday, 7=Sunday
           if [ "$day_of_week" -eq 6 ] || [ "$day_of_week" -eq 7 ]; then
-            echo "is_weekend=true" >> $GITHUB_OUTPUT
+            echo "is_weekend=true" >> "$GITHUB_OUTPUT"
             echo "📅 Today is a weekend - emails will be skipped"
           else
-            echo "is_weekend=false" >> $GITHUB_OUTPUT
+            echo "is_weekend=false" >> "$GITHUB_OUTPUT"
             echo "📅 Today is a weekday - emails will be sent"
           fi
 
@@ -337,9 +359,23 @@ jobs:
           fi
 
       # =======================================================
-      # STEP 6: WORKFLOW SUMMARY (Always runs)
+      # STEP 6: WORKFLOW SUMMARY, ALERT, AND ONE RETRY
       # =======================================================
+      # Alert email uses RESEND_API_KEY and EMAIL_FROM (the same sender the site
+      # already uses) plus ALERT_EMAIL_TO. There is no existing admin/alert
+      # address variable; ALERT_EMAIL_TO is the inbox that should be told.
+      - name: Record cancellation
+        id: cancel_state
+        if: cancelled()
+        run: echo "cancelled=true" >> "$GITHUB_OUTPUT"
+
+      - name: Record an earlier step failure
+        id: fail_state
+        if: failure()
+        run: echo "failed=true" >> "$GITHUB_OUTPUT"
+
       - name: Workflow Summary
+        id: summary
         if: always()
         run: |
           echo "================================================"
@@ -362,44 +398,58 @@ jobs:
             cat ai/output/run_summary.txt
             echo ""
           fi
+        # Exit 1 still publishes this step's outputs. The following steps read
+        # them, and the final step turns a classified failure into a red X.
+        continue-on-error: true
+        env:
+          GENERATE_OUTCOME: ${{ steps.generate_step.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit_step.outcome }}
+          CHANGES_COMMITTED: ${{ steps.commit_step.outputs.changes_committed }}
+          SYNC_OUTCOME: ${{ steps.sync_step.outcome }}
+          DEPLOY_HOOK_OUTCOME: ${{ steps.deploy_hook.outcome }}
+          DEPLOY_CHECK_OUTCOME: ${{ steps.deploy_check.outcome }}
+          EMAIL_OUTCOME: ${{ steps.send_emails_step.outcome }}
+          IS_WEEKEND: ${{ steps.check_weekend.outputs.is_weekend }}
+          ATTEMPT: ${{ inputs.attempt || '1' }}
+          ON_MAIN: ${{ github.ref == 'refs/heads/main' }}
+          JOB_CANCELLED: ${{ steps.cancel_state.outputs.cancelled || 'false' }}
+          JOB_FAILED: ${{ steps.fail_state.outputs.failed || 'false' }}
+        run: python scripts/pipeline_alerts.py summary
 
-          # Only treat a step that actually RAN and FAILED as a failure. A
-          # skipped step (e.g. sync is skipped on a no-change day) must not be
-          # mistaken for a failure — that bug caused spurious red runs whenever
-          # the AI produced identical content.
-          if [ "${{ steps.generate_step.outcome }}" = "failure" ]; then
-            echo "❌ FAILED: Newsletter generation failed"
-            exit 1
-          elif [ "${{ steps.sync_step.outcome }}" = "failure" ]; then
-            echo "❌ FAILED: Supabase sync failed"
-            exit 1
-          elif [ "${{ steps.deploy_hook.outcome }}" = "failure" ]; then
-            echo "❌ FAILED: Vercel deploy hook rejected the request"
-            exit 1
-          elif [ "${{ steps.deploy_check.outcome }}" = "failure" ]; then
-            echo "❌ FAILED: Production did not show today's edition before the timeout"
-            exit 1
-          elif [ "${{ steps.send_emails_step.outcome }}" = "failure" ]; then
-            echo "❌ FAILED: Email delivery failed"
-            exit 1
-          elif [ "${{ steps.check_weekend.outputs.is_weekend }}" = "true" ]; then
-            echo "📅 WEEKEND MODE: Newsletter generated and deployed, but emails skipped"
-            echo "Emails are not sent on Saturday and Sunday to avoid spamming subscribers"
-            exit 0
-          elif [ "${{ steps.commit_step.outputs.changes_committed }}" != "true" ]; then
-            echo "⚠️  NO CHANGES: Generated newsletter is identical to the committed version"
-            echo ""
-            echo "Possible reasons:"
-            echo "  • AI generated identical content to previous run"
-            echo "  • News sources haven't updated with new content"
-            echo "  • Same stories selected by AI for multiple days"
-            echo ""
-            echo "This is not an error — nothing was deployed or sent."
-            exit 0
-          elif [ "${{ steps.send_emails_step.outcome }}" = "success" ]; then
-            echo "✅ COMPLETE SUCCESS: Newsletter generated, committed, synced, and accepted by Resend"
-            exit 0
-          else
-            echo "✅ Newsletter generated, committed, and synced"
-            exit 0
-          fi
+      - name: Schedule the one automatic retry
+        id: retry
+        if: always() && steps.summary.outputs.should_retry == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ATTEMPT: ${{ steps.summary.outputs.attempt }}
+          GENERATE_OUTCOME: ${{ steps.generate_step.outcome }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: python scripts/pipeline_alerts.py dispatch-retry
+
+      - name: Alert on pipeline failure
+        if: always() && steps.summary.outputs.alert == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          ALERT_WORKFLOW: Daily Newsletter Pipeline
+          ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ALERT_REASON: ${{ steps.summary.outputs.reason }}
+          ALERT_ATTEMPT: ${{ steps.summary.outputs.attempt }}
+          ALERT_WILL_RETRY: ${{ steps.retry.outcome == 'success' && steps.summary.outputs.should_retry == 'true' }}
+        run: python scripts/pipeline_alerts.py notify
+
+      - name: Note a successful retry on today's alert
+        if: always() && steps.summary.outputs.note_recovery == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_ATTEMPT: ${{ steps.summary.outputs.attempt }}
+          ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/pipeline_alerts.py note-recovery
+
+      - name: Report pipeline failure
+        if: always() && steps.summary.outcome == 'failure'
+        run: |
+          echo "${{ steps.summary.outputs.reason }}"
+          exit 1
