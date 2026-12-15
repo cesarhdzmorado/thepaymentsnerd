@@ -147,8 +147,8 @@ current_trends:
     status: active
     description: "Detection capability, customer-data breaches, and payee verification are what currently change payment cost and liability. Banks and networks are buying detection tools, while verification of payee is being reused for new schemes. APP-scam reimbursement and passkeys stay in the background until an edition brings new loss, liability, or adoption figures. Boilerplate caveats about fraud losses are not evidence."
     signals:
+      - "fraud"
       - "fraud detection"
-      - "fraud-detection"
       - "breach"
       - "verification of payee"
       - "payee-verification"
@@ -316,10 +316,10 @@ current_trends:
     description: "AI agents are beginning to initiate commerce and payment workflows under delegated authority. Commerce protocols, agent authentication, and financial APIs aim to support automated checkout, invoices, transfers, and treasury. The market remains early, so announced integrations and pilots must be separated from repeatable production usage."
     signals:
       - "agentic commerce"
-      - "agentic payments"
       - "agent checkout"
-      - "agentic checkout"
       - "Universal Commerce Protocol"
+      - "AI agent"
+      - "AI assistant"
     companies_to_watch:
       - "Stripe"
       - "Visa"
@@ -338,10 +338,10 @@ current_trends:
     description: "BNPL is becoming a regulated component of consumer credit, with broader wallet distribution and longer-duration products. Those products increase underwriting, funding, and loss sensitivity. Embedded-capital products also use payment data to connect merchant activity with financing decisions."
     signals:
       - "BNPL"
-      - "buy now pay later"
-      - "buy now, pay later"
+      - "Pay Later"
       - "buy-now-pay-later"
-      - "checkout financing"
+      - "instalment"
+      - "installment"
     companies_to_watch:
       - "PayPal"
       - "Klarna"
