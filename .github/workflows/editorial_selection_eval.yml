@@ -1,33 +1,14 @@
 name: Editorial selection eval
 
+# Paid OpenAI selector and judge.
+# `labeled` replaces the default opened/synchronize/reopened activity types,
+# so opening or updating a pull request does not start this workflow.
+# There is no push trigger: commits landing on main do not start it either.
+# No path filter: adding the run-eval label is an explicit request and must
+# work on any pull request, including ones that do not touch the eval paths.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/business-context/editorial-taste.md"
-      - "ai/evals/editorial_selection/**"
-      - "ai/scripts/editorial_selection_eval.py"
-      - "ai/scripts/full_edition_eval.py"
-      - "ai/src/main.py"
-      - "ai/src/editorial_review.py"
-      - "ai/tests/test_editorial_selection_eval.py"
-      - "ai/tests/test_full_edition_eval.py"
-      - "ai/tests/test_writer_selection_policy.py"
-      - "ai/tests/test_editorial_review.py"
-      - ".github/workflows/editorial_selection_eval.yml"
   pull_request:
-    paths:
-      - "docs/business-context/editorial-taste.md"
-      - "ai/evals/editorial_selection/**"
-      - "ai/scripts/editorial_selection_eval.py"
-      - "ai/scripts/full_edition_eval.py"
-      - "ai/src/main.py"
-      - "ai/src/editorial_review.py"
-      - "ai/tests/test_editorial_selection_eval.py"
-      - "ai/tests/test_full_edition_eval.py"
-      - "ai/tests/test_writer_selection_policy.py"
-      - "ai/tests/test_editorial_review.py"
-      - ".github/workflows/editorial_selection_eval.yml"
+    types: [labeled]
   workflow_dispatch:
 
 permissions:
@@ -35,6 +16,7 @@ permissions:
 
 jobs:
   evaluate:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'run-eval'
     # Match the production newsletter runner. ubuntu-latest moved to 26.04
     # and cannot build pyreqwest-impersonate's BoringSSL dependency.
     runs-on: ubuntu-24.04

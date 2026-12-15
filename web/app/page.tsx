@@ -19,6 +19,7 @@ import { NewsletterNavigation } from "@/components/NewsletterNavigation";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SubscribeForm } from "@/components/SubscribeForm";
 import { sanitizeNewsletterContent } from "@/lib/internalNotes";
+import { getPublishedIssueCount } from "@/lib/issueCount";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -148,6 +149,12 @@ export default async function HomePage({
   }
 
   const subscriberCount = useLocalData ? 0 : await getSubscriberCount();
+  // Same helper as the archive. Local preview and a failed read omit the figure.
+  const issuesShipped = useLocalData ? null : await getPublishedIssueCount(supabase);
+  const issuesShippedStat =
+    issuesShipped == null ? null : (
+      <StatBlock value={String(issuesShipped)} label="Issues shipped" />
+    );
   const roundedCount =
     subscriberCount > 10
       ? Math.floor(subscriberCount / 10) * 10
@@ -201,7 +208,6 @@ export default async function HomePage({
       .toUpperCase();
   })();
 
-  const issuesShipped = 180; // Placeholder — will wire to real count later.
   const isArchive = Boolean(requestedDate);
 
   return (
@@ -264,7 +270,7 @@ export default async function HomePage({
             className="mx-auto mt-14 grid max-w-[1240px] grid-cols-1 gap-6 border-t border-[var(--paper)]/20 px-4 pt-8 sm:grid-cols-3 sm:px-8 lg:px-16"
           >
             {roundedCount > 10 && <StatBlock value={`${roundedCount.toLocaleString()}+`} label="Subscribers" />}
-            <StatBlock value={String(issuesShipped)} label="Issues shipped" />
+            {issuesShippedStat}
             <StatBlock value="5 min" label="Average read" />
           </div>
         </section>}

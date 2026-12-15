@@ -6,7 +6,7 @@ import argparse
 import copy
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Dict, List, Sequence
 
@@ -29,6 +29,13 @@ REQUIRED_FIELDS = {
 }
 ALLOWED_ACTIONS = {"reweight", "refresh", "add", "archive", "review_merge", "review_split"}
 MUTABLE_REFRESH_FIELDS = {"description", "signals", "companies_to_watch", "watch_for"}
+# Monthly structural review, plus a short grace period. Ageing past this
+# window is a reminder for a person, not a schema error.
+REVIEW_WINDOW_DAYS = 45
+AGE_FINDING_PREFIXES = (
+    "Trend radar is stale:",
+    "Active trend review is stale:",
+)
 
 
 def _json_content(message: Any) -> dict:
@@ -40,6 +47,59 @@ def _json_content(message: Any) -> dict:
         )
     cleaned = str(content).strip().replace("```json", "").replace("```", "").strip()
     return json.loads(cleaned)
+
+
+def _as_date(value: Any) -> date:
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    return datetime.strptime(str(value), "%Y-%m-%d").date()
+
+
+def human_review_findings(config: dict, *, today: date) -> List[str]:
+    """Editorial findings for trend_radar.as_of and each trend's last_reviewed.
+
+    Age findings mean a person has not reviewed the taxonomy inside the
+    monthly window. Momentum, confidence and effective priority do not
+    refresh those dates, and this compiler does not rewrite them to clear
+    the findings.
+    """
+    findings: List[str] = []
+    radar = config.get("trend_radar") or {}
+    reviewed = _as_date(radar["as_of"])
+    if reviewed > today:
+        findings.append("Trend radar as_of is in the future")
+    elif (today - reviewed).days > REVIEW_WINDOW_DAYS:
+        findings.append("Trend radar is stale: monthly review is overdue")
+    for trend in config.get("current_trends") or []:
+        trend_reviewed = _as_date(trend["last_reviewed"])
+        name = trend.get("name", "?")
+        if trend_reviewed > reviewed:
+            findings.append(f"{name}: last_reviewed is after trend_radar.as_of")
+        elif (
+            trend.get("status") == "active"
+            and (reviewed - trend_reviewed).days > REVIEW_WINDOW_DAYS
+        ):
+            findings.append(f"Active trend review is stale: {name}")
+    return findings
+
+
+def blocking_review_findings(findings: Sequence[str], *, mode: str) -> List[str]:
+    """Findings that should fail validation.
+
+    ``fail`` keeps every finding. ``warn`` keeps integrity problems (a
+    future radar date, or a trend reviewed after the radar date) and drops
+    age findings, so the weekly compiler can still open its draft.
+    """
+    if mode not in {"fail", "warn"}:
+        raise ValueError(f"unknown review freshness mode: {mode}")
+    if mode == "fail":
+        return list(findings)
+    return [
+        finding for finding in findings
+        if not finding.startswith(AGE_FINDING_PREFIXES)
+    ]
 
 
 def validate_trends(trends: Sequence[dict]) -> List[str]:
@@ -163,19 +223,20 @@ def apply_approved_proposals(
         existing = next((trend for trend in trends if trend.get("name") == target), None)
         if action == "reweight" and existing:
             existing["weight"] = int(changes["weight"])
-            existing["last_reviewed"] = as_of
         elif action == "refresh" and existing:
             for field, value in changes.items():
                 if field in MUTABLE_REFRESH_FIELDS:
                     existing[field] = value
-            existing["last_reviewed"] = as_of
         elif action == "archive" and existing:
             existing["status"] = changes.get("status", "sunsetting")
-            existing["last_reviewed"] = as_of
         elif action == "add" and isinstance(changes.get("trend"), dict):
             new_trend = copy.deepcopy(changes["trend"])
             new_trend.setdefault("added", as_of)
-            new_trend["last_reviewed"] = as_of
+            # Keep the new trend inside the current human radar date. Stamping
+            # the compile date would put last_reviewed after as_of, or would
+            # force as_of forward and age every trend the run did not edit.
+            anchor = (candidate.get("trend_radar") or {}).get("as_of") or as_of
+            new_trend["last_reviewed"] = _as_date(anchor).isoformat()
             trends.append(new_trend)
         else:
             # Merge/split proposals remain visible in the pack but require a human-authored edit.
@@ -187,7 +248,10 @@ def apply_approved_proposals(
     candidate["current_trends"] = sorted(
         trends, key=lambda trend: (-int(trend.get("weight", 0)), trend.get("name", ""))
     )
-    candidate.setdefault("trend_radar", {})["as_of"] = as_of
+    # trend_radar.as_of and last_reviewed record a human review. Moving as_of
+    # to the compile date, which this function used to do even when no
+    # proposal was applied, makes untouched trends look stale and fails the
+    # weekly draft before momentum can be proposed.
     return candidate, applied
 
 
@@ -231,6 +295,7 @@ def render_review(
     critique: dict,
     applied: Sequence[dict],
     backtest: dict,
+    freshness_warnings: Sequence[str] = (),
 ) -> str:
     lines = [
         f"# Theme Compiler Review — {audit['as_of']}",
@@ -260,6 +325,19 @@ def render_review(
     if critique.get("rejections"):
         lines.extend(["## Critic rejections", "", "```json", json.dumps(critique["rejections"], indent=2), "```", ""])
     lines.extend(["## Backtest", "", "```json", json.dumps(backtest, indent=2), "```", ""])
+    if freshness_warnings:
+        lines.extend([
+            "## Human review dates",
+            "",
+            "This compile did not change `trend_radar.as_of` or `last_reviewed`.",
+            "Those dates are the last human review. Ageing past the monthly window",
+            "is a warning here, so a dynamic-state proposal can still be opened.",
+            "The daily pipeline and pull-request checks still fail on an overdue review.",
+            "",
+        ])
+        for warning in freshness_warnings:
+            lines.append(f"- WARNING: {warning}")
+        lines.append("")
     return "\n".join(lines)
 
 
@@ -311,6 +389,15 @@ def main() -> None:
     errors = validate_trends(candidate.get("current_trends", []))
     if errors:
         raise SystemExit("Candidate config failed validation: " + "; ".join(errors))
+    freshness = human_review_findings(candidate, today=date.today())
+    age_warnings = [
+        finding for finding in freshness if finding.startswith(AGE_FINDING_PREFIXES)
+    ]
+    integrity = blocking_review_findings(freshness, mode="warn")
+    if integrity:
+        raise SystemExit(
+            "Candidate config failed review-date integrity: " + "; ".join(integrity)
+        )
     backtest = backtest_config(config, candidate, records)
 
     output_dir = Path(args.output_dir)
@@ -324,8 +411,11 @@ def main() -> None:
     (output_dir / "critique.json").write_text(json.dumps(critique, indent=2) + "\n", encoding="utf-8")
     (output_dir / "backtest.json").write_text(json.dumps(backtest, indent=2) + "\n", encoding="utf-8")
     (output_dir / "review.md").write_text(
-        render_review(audit, proposal, critique, applied, backtest), encoding="utf-8"
+        render_review(audit, proposal, critique, applied, backtest, age_warnings),
+        encoding="utf-8",
     )
+    for warning in age_warnings:
+        print(f"WARNING: {warning}")
     if runtime:
         runtime.write_report()
     print(
