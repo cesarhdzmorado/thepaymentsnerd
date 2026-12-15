@@ -76,8 +76,7 @@ jobs:
         # to the run date while last_reviewed stayed on the previous review.
         # Age findings warn here so the draft can still open. A future radar
         # date, a last_reviewed after as_of, and schema, weight and signal
-        # failures still fail the job. The daily pipeline and the pull-request
-        # canary keep the hard freshness gate.
+        # failures still fail the job. The daily pipeline keeps the hard freshness gate.
         env:
           THEME_COMPILER_FRESHNESS: warn
         run: |
