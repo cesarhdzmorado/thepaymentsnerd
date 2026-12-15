@@ -18,10 +18,10 @@ from supabase import create_client
 from .model_runtime import ModelRuntime
 
 # Import our custom tools
-from .tools import search_tool, scrape_tool, rss_tool, deduplicate_stories
+from .tools import SOURCE_FETCH_RULES, search_tool, scrape_tool, rss_tool, deduplicate_stories
 
 # Import helper functions from main
-from .main import format_trends_for_prompt
+from .main import format_news_source_line, format_trends_for_prompt
 
 def get_week_stories(days_back: int = 7):
     """
@@ -130,7 +130,7 @@ def main():
     trends_context = format_trends_for_prompt(current_trends)
 
     # News sources
-    news_sources_str = "\n".join([f"- {s['url']} ({s['topic']})" for s in config['newsletters']])
+    news_sources_str = "\n".join(format_news_source_line(s) for s in config['newsletters'])
 
     # 2. Initialize LLM and tools
     llm = model_runtime.chat("researcher", tools=True)
@@ -181,6 +181,8 @@ If we already covered "Flutterwave Acquires Mono":
 
 Sources to check:
 {news_sources_str}
+
+{SOURCE_FETCH_RULES}
 
 Current industry trends for context:
 {trends_context}

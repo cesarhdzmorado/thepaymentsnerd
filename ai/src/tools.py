@@ -15,45 +15,206 @@ from bs4 import BeautifulSoup
 import feedparser
 from openai import OpenAI
 
-from .evidence_collector import record_rss_entries
+from .evidence_collector import get_observations, record_rss_entries
 
 # Retry configuration
 MAX_RETRIES = 3
 RETRY_DELAY = 2  # seconds
+# 403 and 404 do not change on an immediate retry. 403 is a block, 404 is a missing URL.
+_TERMINAL_HTTP_STATUSES = {403, 404}
+# An HTML error page from one of these statuses is not valid XML. feedparser
+# reports that as a parse error, but the failure is transient and should be retried.
+_TRANSIENT_HTTP_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+_SEARCH_BACKOFF_SECONDS = (1, 2, 4)
+_SERPER_SEARCH_URL = "https://google.serper.dev/search"
+_BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+)
+
+# Shared with the researcher prompt so a blocked page is still usable evidence.
+SOURCE_FETCH_RULES = "\n".join([
+    "- If a feed fails or returns \"Feed unavailable\", note it and continue with other sources",
+    "- Do not retry a URL that returned HTTP 403 or 404",
+    "- When scrape_tool says it is using the RSS headline and summary as evidence, that text is the source evidence for the facts it states. Set Event date to a YYYY-MM-DD date: the RSS published date, unless the summary states a different event date. Do not write \"Unconfirmed\" only because the article HTML returned 403",
+    "- Do not guess OCC or FTC index pages. Read the OCC and FTC feeds in the source list. If the FTC feed is blocked, continue without FTC",
+    "- Do not fetch intermexonline.com or other Intermex investor-relations pages. Those hosts are broken or blocked. Use the trade-press RSS item",
+])
+
+
+def _http_status(exc: BaseException) -> Optional[int]:
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    return status if isinstance(status, int) else None
+
+
+def _public_error_detail(exc: BaseException) -> str:
+    """Describe a fetch failure without including request headers or response bodies."""
+    status = _http_status(exc)
+    if status is not None:
+        return f"HTTP {status}"
+    return type(exc).__name__
+
+
+def _format_search_results(results: list) -> str:
+    return str(results) if results else "No results found."
+
+
+def _serper_api_key() -> str:
+    return os.environ.get("SERPER_API_KEY", "").strip()
+
+
+def _search_serper(query: str) -> str:
+    response = _session.post(
+        _SERPER_SEARCH_URL,
+        headers={
+            "X-API-KEY": _serper_api_key(),
+            "Content-Type": "application/json",
+        },
+        json={"q": query, "num": 10},
+        timeout=15,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    organic = payload.get("organic") or []
+    results = [
+        {
+            "title": item.get("title", ""),
+            "href": item.get("link", ""),
+            "body": item.get("snippet", ""),
+        }
+        for item in organic
+        if isinstance(item, dict) and item.get("link")
+    ]
+    return _format_search_results(results)
+
+
+def _search_duckduckgo(query: str) -> str:
+    """Search DuckDuckGo, backing off only when the response is a 202 rate limit."""
+    # Lazy import keeps deterministic tests and non-search compiler jobs free
+    # from the platform-specific browser-impersonation dependency.
+    from duckduckgo_search import DDGS
+    from duckduckgo_search.exceptions import RatelimitException
+
+    last_error: Optional[BaseException] = None
+    for attempt in range(MAX_RETRIES):
+        try:
+            with DDGS() as ddgs:
+                results = [r for r in ddgs.text(query, max_results=10)]
+            return _format_search_results(results)
+        except RatelimitException as exc:
+            last_error = exc
+            if attempt >= MAX_RETRIES - 1:
+                raise
+            time.sleep(_SEARCH_BACKOFF_SECONDS[min(attempt, len(_SEARCH_BACKOFF_SECONDS) - 1)])
+    raise last_error or RuntimeError("DuckDuckGo search failed")
+
 
 @tool
 def search_tool(query: str) -> str:
-    """Performs a web search to find relevant URLs."""
-    try:
-        # Lazy import keeps deterministic tests and non-search compiler jobs free
-        # from the platform-specific browser-impersonation dependency.
-        from duckduckgo_search import DDGS
+    """Searches the web. Uses Serper when configured, then DuckDuckGo with rate-limit backoff."""
+    cached = _get_cached(("search", query))
+    if cached is not None:
+        return cached
 
-        cached = _get_cached(("search", query))
-        if cached is not None:
-            return cached
-        with DDGS() as ddgs:
-            results = [r for r in ddgs.text(query, max_results=10)]
-            output = str(results) if results else "No results found."
+    errors = []
+    if _serper_api_key():
+        try:
+            output = _search_serper(query)
             _set_cached(("search", query), output)
             return output
-    except Exception as e:
-        return f"Error searching: {e}"
+        except Exception as exc:
+            errors.append(f"Serper {_public_error_detail(exc)}")
+    try:
+        output = _search_duckduckgo(query)
+        _set_cached(("search", query), output)
+        return output
+    except Exception as exc:
+        errors.append(f"DuckDuckGo {_public_error_detail(exc)}")
+        return "Error searching: " + "; ".join(errors)
+
+
+def _hostname(url: str) -> str:
+    parsed = urlparse(url if "://" in url else f"https://{url}")
+    return (parsed.hostname or "").lower()
+
+
+_DISABLED_DIRECT_FETCH_SUFFIXES = (
+    "intermexonline.com",
+    "internationalmoneyexpress.com",
+)
+
+
+def _intermex_fetch_disabled(url: str) -> bool:
+    """Intermex investor-relations and news hosts fail closed from the pipeline."""
+    host = _hostname(url)
+    return any(
+        host == suffix or host.endswith(f".{suffix}")
+        for suffix in _DISABLED_DIRECT_FETCH_SUFFIXES
+    )
+
+
+def _find_rss_observation(url: str) -> Optional[dict]:
+    target = _normalize_url(url)
+    if not target:
+        return None
+    for observation in get_observations():
+        if _normalize_url(observation.get("source_url", "")) == target:
+            return observation
+    return None
+
+
+def _rss_evidence_for_url(url: str) -> Optional[str]:
+    """Return the recorded RSS headline and summary when the article page is blocked."""
+    observation = _find_rss_observation(url)
+    if not observation:
+        return None
+    published_raw = str(observation.get("published") or "").strip()
+    parsed = _parse_story_date(published_raw)
+    summary = BeautifulSoup(
+        str(observation.get("summary") or ""), "lxml"
+    ).get_text(strip=True)[:1000]
+    lines = [
+        "Article page returned HTTP 403. Using the RSS headline and summary as evidence.",
+        f"Title: {observation.get('title') or 'N/A'}",
+        f"Link: {observation.get('source_url') or url}",
+        f"Published: {published_raw or 'N/A'}",
+        f"Summary: {summary}",
+    ]
+    if parsed is not None:
+        lines.append(
+            "Event date evidence: "
+            f"{parsed.date().isoformat()}. Use this YYYY-MM-DD as the event date "
+            "unless the summary states a different event date."
+        )
+    return "\n".join(lines)
+
 
 @tool
 def scrape_tool(url: str) -> str:
-    """Scrapes the text content of a single webpage with retry logic."""
+    """Scrapes a webpage. HTTP 403 falls back to RSS evidence. 403 and 404 are not retried."""
     cached = _get_cached(("scrape", url))
     if cached is not None:
         return cached
 
-    # Retry logic for failed scrapes
+    if _intermex_fetch_disabled(url):
+        evidence = _rss_evidence_for_url(url)
+        output = (
+            "Direct Intermex fetches are disabled. intermexonline.com investor-relations "
+            "and news pages are broken or blocked. Use the trade-press RSS headline and "
+            "summary instead of guessing an Intermex URL."
+        )
+        if evidence:
+            output = f"{output}\n{evidence}"
+        _set_cached(("scrape", url), output)
+        return output
+
+    headers = {"User-Agent": _BROWSER_USER_AGENT}
     last_error = None
     for attempt in range(MAX_RETRIES):
         try:
-            headers = {'User-Agent': 'Mozilla/5.0'}
             response = _session.get(url, headers=headers, timeout=10)
-            response.raise_for_status()  # Raise error for bad status codes
+            response.raise_for_status()
 
             soup = BeautifulSoup(response.text, 'lxml')
             for tag in soup(['script', 'style', 'nav', 'footer', 'header']):
@@ -64,61 +225,110 @@ def scrape_tool(url: str) -> str:
             _set_cached(("scrape", url), output)
             return output
 
-        except Exception as e:
-            last_error = e
+        except Exception as exc:
+            last_error = exc
+            status = _http_status(exc)
+            if status == 403:
+                evidence = _rss_evidence_for_url(url)
+                if evidence:
+                    _set_cached(("scrape", url), evidence)
+                    return evidence
+                return f"Error scraping {url}: HTTP 403 Forbidden"
+            if status == 404:
+                return f"Error scraping {url}: HTTP 404 Not Found"
             if attempt < MAX_RETRIES - 1:
                 time.sleep(RETRY_DELAY)
                 continue
 
     return f"Error scraping {url} after {MAX_RETRIES} attempts: {last_error}"
 
+
+def _feed_status(feed) -> Optional[int]:
+    status = getattr(feed, "status", None)
+    return status if isinstance(status, int) else None
+
+
+class _TransientFeedFailure(Exception):
+    """A feed host returned a retryable HTTP status, often with a non-XML body."""
+
+
+def _is_parse_error(exc: BaseException) -> bool:
+    name = type(exc).__name__.lower()
+    return "parse" in name or "sax" in name
+
+
+def _render_rss_entries(rss_feed_url: str, feed, entries: list) -> str:
+    # Increased from 10 to 15 entries to capture more stories from high-volume feeds
+    # Prevents missing important stories from feeds that publish 20+ articles/day
+    recent = _filter_recent_entries(entries, hours=48)[:15]
+    if not recent:
+        return f"No recent articles found in {rss_feed_url}"
+
+    record_rss_entries(
+        rss_feed_url,
+        recent,
+        feed_title=str(feed.feed.get("title", "") or ""),
+    )
+    summaries = [
+        # Truncate summary to 1000 chars to prevent runaway RSS feeds that include full article text
+        # This prevents token overflow while preserving key information
+        f"Title: {e.get('title', 'N/A')}\n"
+        f"Link: {e.get('link', 'N/A')}\n"
+        f"Published: {e.get('published', e.get('updated', 'N/A'))}\n"
+        f"Summary: {BeautifulSoup(e.get('summary', ''), 'lxml').get_text(strip=True)[:1000]}"
+        for e in recent
+    ]
+    return "\n\n".join(summaries)
+
+
 @tool
 def rss_tool(rss_feed_url: str) -> str:
-    """Fetches articles from an RSS feed with retry logic for reliability."""
+    """Fetches articles from an RSS feed. Parse warnings are kept when entries exist."""
     cached = _get_cached(("rss", rss_feed_url))
     if cached is not None:
         return cached
 
-    # Retry logic for failed feeds
+    # Retry transient failures only. A 403/404 or a parse error with no entries
+    # will not succeed on an immediate repeat.
     last_error = None
     for attempt in range(MAX_RETRIES):
         try:
             feed = feedparser.parse(rss_feed_url)
-
-            # Check if feed parsed successfully
-            if hasattr(feed, 'bozo_exception'):
-                raise feed.bozo_exception
-
-            # Increased from 10 to 15 entries to capture more stories from high-volume feeds
-            # Prevents missing important stories from feeds that publish 20+ articles/day
-            entries = _filter_recent_entries(feed.entries, hours=48)[:15]
+            entries = list(getattr(feed, "entries", None) or [])
+            status = _feed_status(feed)
+            if not entries and status in _TERMINAL_HTTP_STATUSES:
+                output = (
+                    f"Feed unavailable (HTTP {status}) for {rss_feed_url}. "
+                    "Continue with other sources."
+                )
+                _set_cached(("rss", rss_feed_url), output)
+                return output
+            if not entries and status in _TRANSIENT_HTTP_STATUSES:
+                raise _TransientFeedFailure(f"HTTP {status}")
             if not entries:
+                bozo = getattr(feed, "bozo_exception", None)
+                if bozo is not None:
+                    raise bozo
                 return f"No recent articles found in {rss_feed_url}"
 
-            record_rss_entries(
-                rss_feed_url,
-                entries,
-                feed_title=str(feed.feed.get("title", "") or ""),
-            )
-
-            summaries = [
-                # Truncate summary to 1000 chars to prevent runaway RSS feeds that include full article text
-                # This prevents token overflow while preserving key information
-                f"Title: {e.get('title', 'N/A')}\n"
-                f"Link: {e.get('link', 'N/A')}\n"
-                f"Published: {e.get('published', e.get('updated', 'N/A'))}\n"
-                f"Summary: {BeautifulSoup(e.get('summary', ''), 'lxml').get_text(strip=True)[:1000]}"
-                for e in entries
-            ]
-            output = "\n\n".join(summaries)
+            # feedparser sets bozo_exception for warnings such as an unescaped
+            # ampersand. PYMNTS still returns its entries in that case.
+            output = _render_rss_entries(rss_feed_url, feed, entries)
+            if output.startswith("No recent articles found"):
+                return output
             _set_cached(("rss", rss_feed_url), output)
             return output
 
-        except Exception as e:
-            last_error = e
-            if attempt < MAX_RETRIES - 1:
-                time.sleep(RETRY_DELAY)
-                continue
+        except Exception as exc:
+            last_error = exc
+            if _is_parse_error(exc) or attempt >= MAX_RETRIES - 1:
+                attempts = attempt + 1
+                attempt_word = "attempt" if attempts == 1 else "attempts"
+                return (
+                    f"Error reading RSS feed {rss_feed_url} after {attempts} "
+                    f"{attempt_word}: {last_error}"
+                )
+            time.sleep(RETRY_DELAY)
 
     return f"Error reading RSS feed {rss_feed_url} after {MAX_RETRIES} attempts: {last_error}"
 
