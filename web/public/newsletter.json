@@ -1,85 +1,78 @@
 {
   "news": [
     {
-      "title": "Rocket Money\u2019s $27.5 Million Settlement Puts Subscription Consent and Cancellation Under Scrutiny",
-      "body": "Rocket Money agreed to pay $27.5 million to settle unwanted-subscription allegations brought by the FTC and authorities representing five states. The case makes subscription consent and cancellation flows a concrete remediation issue for consumer fintechs, not just a checkout-design choice. Fintech compliance teams can use it to review consent records, cancellation journeys and savings claims; Rocket Money says it has already made changes and describes the issues as legacy Truebill matters.",
+      "title": "European Parliament Approves Payment Rules Addressing Fraud and Hidden Fees",
+      "body": "The European Parliament approved updated payment-services rules addressing fraud and hidden fees. Banks and PSPs should watch the final allocation of fraud-related responsibilities between providers and online platforms as implementation progresses. Official Journal publication, application dates and national transposition requirements are the next milestones for implementation planning.",
       "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/rocket-money-pay-27-million-unwanted-subscription-allegations-ftc/877204/"
+        "name": "European Parliament",
+        "url": "https://www.europarl.europa.eu/pdfs/news/expert/2026/12/press_release/20261210IPR49330/20261210IPR49330_en.pdf"
       }
     },
     {
-      "title": "OCC Seeks Stablecoin Applications as Issuers Approach Federal Licensing Under GENIUS",
-      "body": "The OCC is encouraging applications for federal stablecoin licensing in the coming weeks, according to The Block. Unlike the FDIC framework covered earlier this week, this development concerns issuers moving toward the federal application process. Prospective applicants\u2019 next checkpoint is the official package covering eligibility, transition arrangements, reserve requirements and supervisory expectations\u2014not an assumption that filing grants permission to launch.",
+      "title": "Bank of England Finalizes Rules for Systemic Sterling Stablecoin Issuers",
+      "body": "The Bank of England finalized its core framework and Code of Practice for systemic sterling-stablecoin issuers. Prospective issuers now have a final framework against which to assess reserve arrangements and pricing, although the Bank and FCA still plan joint guidance on how their regimes interact in 2027. Systemic-recognition decisions and transitional reserve arrangements are the next tests of how the framework translates into operating economics.",
       "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
+        "name": "Bank of England",
+        "url": "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice"
       }
     },
     {
-      "title": "Court Keeps Western Union\u2013Intermex Merger Agreement in Force During Legal Dispute",
-      "body": "Intermex says the Delaware Court of Chancery granted a temporary restraining order requiring Western Union to treat their merger agreement as remaining in effect. The order preserves the agreement for now; it does not resolve the litigation or establish that the transaction will close. Both remittance companies\u2019 integration and commercial planning remain contingent on subsequent hearings, termination arguments and updated closing disclosures.",
-      "source": {
-        "name": "Finextra / Intermex",
-        "url": "https://www.finextra.com/pressarticle/111960/intermex-granted-temporary-restraining-order-in-western-union-merger-transaction-suit"
-      }
-    },
-    {
-      "title": "Tether\u2019s 2026 Wallet Freezes Put Stablecoin Access Controls Into Treasury Planning",
-      "body": "Tether froze more than 3,800 wallets during 2026, bringing its cumulative frozen USDT total to $7.2 billion, The Block reports. That makes issuer-controlled access to funds a practical treasury consideration for PSPs and businesses using USDT, alongside settlement speed and cost. Treasury and compliance teams should establish how their providers handle blocked transfers and balances, while distinguishing frozen funds from assets authorities have seized or returned.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-14-tether-froze-3800-wallets-2026-7-2-billion-usdt-455309"
-      }
-    },
-    {
-      "title": "Amazon and Santander Bring Bank-Provided Installment Credit to Irish Checkout Customers",
-      "body": "Amazon and Santander launched installment payment options in Ireland through Santander\u2019s Openbank Pay platform. The launch gives Santander checkout distribution through Amazon, although availability alone does not establish customer adoption or financed purchase volume. The commercial test now rests on eligibility, financing duration, uptake and repayment performance\u2014not simply the presence of another payment button.",
+      "title": "Visa's Billion Tap to Phone Transactions Give Smartphone Acceptance Measurable Scale",
+      "body": "Visa reported that Tap to Phone surpassed one billion transactions globally. That gives acquirers evidence of transaction activity behind smartphone-based acceptance, rather than another deployment announcement, but does not establish merchant profitability or displacement of dedicated terminals. Acquirers evaluating expansion can now focus on merchant retention, transactions per active device and servicing costs\u2014not simply device enrollment.",
       "source": {
         "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48895/amazon-and-santander-launch-bnpl-options-in-ireland"
+        "url": "https://www.finextra.com/pressarticle/111976/visa-tap-to-phone-surpasses-one-billion-transactions"
+      }
+    },
+    {
+      "title": "Evolve's New York Settlement Makes Cybersecurity Remediation Part of Breach Costs",
+      "body": "New York's attorney general secured a $1.1 million settlement and cybersecurity reforms from Evolve Bank over security-monitoring and post-breach investigation failures. The agreement adds remediation obligations to the financial consequences of the breach, separately from previously reported class-action costs. Evolve's next task is to implement independent assessments and incident-response reforms; fintech partners have concrete controls to examine in their bank oversight.",
+      "source": {
+        "name": "New York Attorney General",
+        "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-secures-11-million-and-cybersecurity-reforms-evolve-bank"
+      }
+    },
+    {
+      "title": "Klarna's $16 Million Buyer Protection Settlement Puts Checkout Promises Under Scrutiny",
+      "body": "Klarna agreed to a $16 million settlement over FTC buyer-protection claims, with the proposed order still awaiting approval. The case makes consistency between checkout messaging, virtual-card terms and dispute handling a concrete compliance issue for BNPL providers. Approval and implementation of the order are the next milestones, including any revisions to customer disclosures and how Klarna handles disputes.",
+      "source": {
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/legal/2026/klarna-pays-16-million-to-settle-ftc-buyer-protection-claims/"
       }
     }
   ],
-  "perspective": "Rocket Money\u2019s settlement and the OCC\u2019s stablecoin licensing push put customer consent, market access and control over funds at the center of payments.",
+  "perspective": "EU payment rules and the Bank of England\u2019s stablecoin framework put fraud liability, customer protection and issuer obligations at the center of payments.",
   "curiosity": {
-    "text": "In 2002, South Korea launched its national mobile-payment service, KTF\u2019s K-merce, letting customers use mobile phones to pay at stores with contactless readers before smartphones existed. The service relied on a chip embedded in the handset, an early example of phones acting as payment credentials rather than merely displaying payment details. Source: Bank for International Settlements, \u201cSurvey of Developments in Electronic Money and Internet and Mobile Payments\u201d \u2014 https://www.bis.org/cpmi/publ/d62.pdf"
+    "text": "In 1970, Japan introduced the first widely used bank-issued cash card, allowing customers to withdraw money from automated teller machines without visiting a teller. That shift made authentication by a personal card and PIN part of everyday banking\u2014and helped establish the ATM as a payment-system access point, not just a cash machine. Source: Japan Bankers Association, \u201cHistory of Japanese Banking\u201d \u2014 https://www.zenginkyo.or.jp/en/article/tag-f/"
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "fundraising",
-      "company": "Monzo",
-      "description": "Raises $500 million at a reported $9.4 billion valuation.",
-      "source_url": "https://sifted.eu/articles/monzo-funding-round-500/"
-    },
-    {
-      "flag": "\ud83c\udde8\ud83c\udde6",
-      "type": "M&A",
-      "company": "Identos",
-      "description": "Acquires Interac\u2019s 2Keys digital-identity business for undisclosed terms.",
-      "source_url": "https://www.finextra.com/newsarticle/48894/interac-sells-2keys-business-to-identos"
+      "company": "Yonder",
+      "description": "Raises \u00a338.6 million in equity and debt to support European expansion.",
+      "source_url": "https://www.finextra.com/newsarticle/48903/rewards-challenger-yonder-raises-funds-for-european-push"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "M&A",
-      "company": "Equifax",
-      "description": "Completes $750 million enterprise-value acquisition of Mexico\u2019s C\u00edrculo de Cr\u00e9dito.",
-      "source_url": "https://www.finextra.com/pressarticle/111958/equifax-closes-750m-acquisition-o-mexican-credit-bureau"
+      "company": "Atlanticus",
+      "description": "Agrees to acquire Axiom Bancshares in an all-stock transaction priced against closing book value.",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1464343/000143774926039567/ex_1057714.htm"
     },
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Kraken",
-      "description": "Launches Onchain Borrow, offering bitcoin-backed USDC loans.",
-      "source_url": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241"
+      "type": "expansion",
+      "company": "Circle",
+      "description": "Applies for Brazilian VASP license and opens S\u00e3o Paulo office.",
+      "source_url": "https://www.finextra.com/newsarticle/48898/circle-applies-for-brazilian-license"
     },
     {
-      "flag": "\ud83c\uddf0\ud83c\uddf7",
+      "flag": "\ud83c\udded\ud83c\uddf0",
       "type": "product",
-      "company": "Kbank",
-      "description": "Partners with SBI Holdings on a planned stablecoin remittance system.",
-      "source_url": "https://www.theblock.co/news/business/2026-12-14-kbank-partners-sbi-stablecoin-remittance-455087"
+      "company": "HKEX",
+      "description": "Launches wholesale e-HKD payments for eligible participants\u2019 after-hours derivatives margin deposits.",
+      "source_url": "https://www.hkex.com.hk/News/Market-Communications/2026/2612152news?sc_lang=en"
     }
   ]
 }
