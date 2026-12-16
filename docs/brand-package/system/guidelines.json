@@ -1,0 +1,956 @@
+{
+  "kind": "website",
+  "profile": {
+    "brand_name": "The Payments Nerd",
+    "tagline": "Five critical payments insights. Zero noise.",
+    "source_url": "https://www.thepaymentsnerd.co",
+    "page_type_category": "Product",
+    "page_type": "System/Method",
+    "industry": "Media / Fintech Publishing",
+    "primary_purpose": "Explain the autonomous editorial system and methodology to establish credibility and differentiate from AI-generated content through transparency",
+    "main_cta": "subscribe \u2192",
+    "copy_tone": [
+      "Technical",
+      "Authoritative",
+      "Transparent"
+    ],
+    "brand_signature": "A minimal, editorial design system built on a soft paper-white background with high-contrast ink typography and sparse forest-green accents. The layout follows a structured, documentation-style grid with heavy use of monospace type for labels, numbered stages, and system versioning that evokes technical specification documents.",
+    "visual_language": {
+      "keywords": [
+        "editorial",
+        "systematic",
+        "documentation-style",
+        "technical",
+        "transparent",
+        "precise"
+      ],
+      "accent_strategy": "Forest green (#0a7a47) used sparingly for numbered labels, accent text, CTAs, and status indicators to highlight system mechanics against neutral ink-on-paper palette",
+      "highlights": "Structural dividers, numbered stage cards, and contrasting dark section (ink background) used to emphasize the release contract principles"
+    },
+    "strategy": {
+      "target_audience": [
+        "Payments industry professionals and fintech executives seeking reliable, well-sourced industry intelligence",
+        "Technical readers who value methodology transparency and evidence-based reporting over AI-generated content",
+        "Newsletter subscribers in fintech who want curated insights without noise or speculation"
+      ],
+      "executive_synthesis": "The visual design directly reinforces The Payments Nerd's core value proposition: trustworthy, auditable journalism in an era of AI-generated content. The documentation-style layout, version numbering, and explicit 'Produces/Blocks on' system mechanics transform editorial methodology into a verifiable product feature. The ink-on-paper palette and monospace technical labels signal seriousness and precision to payments professionals who operate in a highly regulated, accuracy-critical domain. The contrasting dark 'release contract' section creates visual emphasis for the brand's key promise\u2014fluency never outranks evidence\u2014establishing competitive differentiation against less rigorous fintech media."
+    },
+    "style_classification": {
+      "primary_style": "Swiss Style / International Typographic Style",
+      "confidence": "High",
+      "category_style": "Historical Movement",
+      "reasoning": "The screenshot reveals a highly disciplined editorial design that maps precisely to Swiss Style principles. VISUAL IMPRESSION: The page presents an airy, intellectually rigorous aesthetic with generous whitespace, clear typographic hierarchy, and mathematical grid precision. The monochromatic green-black-white palette with a single teal accent color creates visual calm and objectivity. FORENSIC EVIDENCE: (1) Typography is strictly sans-serif (ui-sans-serif system fonts + Inter) with bold 800-weight headlines creating stark hierarchy against 400-weight body text\u2014classic Swiss typography-driven communication. (2) The grid is demonstrably strict: 12-column layout, consistent gutters (1.5rem), five-column card grids that collapse systematically at breakpoints. (3) Color palette is essentially monochromatic\u2014built entirely from a single green hue varying in lightness (#0A0F0D ink, #55695F sage, #F4F7F5 paper, #0A7A47 terminal accent). (4) The texture profile confirms FLAT/NO EFFECTS\u2014no gradients, no shadows, no decorative textures, only solid colors. (5) Section separation via 1px border lines mimics Swiss poster traditions of using rules to organize information. (6) JetBrains Mono monospace for labels/metadata echoes the Swiss commitment to functional, systematic typography. The warm off-white background (#F4F7F5) rather than pure white aligns with Swiss Style's preference for cream/paper tones.",
+      "secondary_style": "Corporate",
+      "reasoning_secondary": "The design carries a strong Corporate modifier through its professional, trust-building presentation for a B2B fintech audience (payments industry). Evidence includes: conservative color restraint (single accent color used sparingly), formal section labeling (\"Operating model,\" \"Technology stance,\" \"Visible assurance\"), structured information architecture (numbered stages, feature comparison columns), and emphasis on credibility/transparency messaging. The overall tone is authoritative and institutional rather than playful or experimental\u2014designed to establish trust with a professional payments community readership."
+    }
+  },
+  "layout": {
+    "classification": [
+      "generous_whitespace",
+      "centered_symmetric"
+    ],
+    "grid": {
+      "columns": 12,
+      "gutter": "1.5rem",
+      "max_width": "1240px"
+    },
+    "breakpoints": {
+      "mobile": "0px - 639px (1-2 Columns, 16px / 1rem padding)",
+      "tablet": "640px - 767px (2 Columns, 32px / 2rem padding, sm: prefix)",
+      "desktop": "768px - 1023px (2-5 Columns, 40px / 2.5rem padding, md: prefix)",
+      "large": "1024px+ (12 Columns, 64px / 4rem padding, lg: prefix)"
+    },
+    "section_separation": "Sections are separated by 1px solid border lines (var(--rule) / #dce5e0 in light mode, #1e2c25 in dark mode), alternating with generous vertical padding (py-16 / py-20 / py-24 = 4-6rem). One dramatic contrast section uses solid black background (var(--ink)) with white text. Thick 2px black borders emphasize key section breaks (hero bottom, stage grid top).",
+    "ascii_template": "\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  /thepaymentsnerd\u2588          archive method about subscribe\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502                                                           \u2502\n\u2502  Editorial system \u00b7 v2026.1.0                             \u2502\n\u2502                                                           \u2502\n\u2502  Autonomous by                                            \u2502\n\u2502  default.                                                 \u2502\n\u2502  Auditable by design.                                     \u2502\n\u2502                                                           \u2502\n\u2502  A multi-stage research and editorial system discovers    \u2502\n\u2502  payments events, resolves competing reports, selects     \u2502\n\u2502  canonical evidence, and releases only what passes        \u2502\n\u2502  explicit controls.                                       \u2502\n\u2502                                                           \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  Operating model                                          \u2502\n\u2502                                                           \u2502\n\u2502  Five bounded stages.                                     \u2502\n\u2502                                                           \u2502\n\u2502  Agents are allowed to explore, retrieve, compare, and    \u2502\n\u2502  draft. They are not allowed to redefine evidence...      \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510                  \u2502\n\u2502 #1    \u2502 #2    \u2502 #3    \u2502 #4    \u2502 #5    \u2502                  \u2502\n\u2502       \u2502       \u2502       \u2502       \u2502       \u2502                  \u2502\n\u2502Discover\u2502Resolve\u2502 Rank  \u2502Compose\u2502Release\u2502                  \u2502\n\u2502       \u2502       \u2502       \u2502       \u2502       \u2502                  \u2502\n\u2502[...]  \u2502[...]  \u2502[...]  \u2502[...]  \u2502[...]  \u2502                  \u2502\n\u2502       \u2502       \u2502       \u2502       \u2502       \u2502                  \u2502\n\u2502Products\u2502Products\u2502Products\u2502Products\u2502Products\u2502                \u2502\n\u2502Candidate\u2502Event  \u2502Source \u2502Source-\u2502Release\u2502                 \u2502\n\u2502evidence\u2502dealers\u2502bound  \u2502bound  \u2502record \u2502                 \u2502\n\u2502       \u2502       \u2502rules  \u2502copy   \u2502       \u2502                  \u2502\n\u2502Blocks on\u2502Blocks on\u2502Blocks on\u2502Blocks on\u2502Blocks on\u2502            \u2502\n\u2502[...]  \u2502[...]  \u2502[...]  \u2502[...]  \u2502[...]  \u2502                  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518                  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510   \u2502\n\u2502 \u2502 The ultimate conflict\u2502         #1 [...]            \u2502   \u2502\n\u2502 \u2502                      \u2502         #2 [...]            \u2502   \u2502\n\u2502 \u2502 Fluency never        \u2502         #3 [...]            \u2502   \u2502\n\u2502 \u2502 outranks evidence.   \u2502         #4 [...]            \u2502   \u2502\n\u2502 \u2502                      \u2502         #5 [...]            \u2502   \u2502\n\u2502 \u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  Visible assurance          Productive advantage          \u2502\n\u2502                                                           \u2502\n\u2502  What readers should see.   What remains proprietary.     \u2502\n\u2502                                                           \u2502\n\u2502  - Direct source links and permanent issue URLs           \u2502\n\u2502  - Clear distinctions between fact and interpretation     \u2502\n\u2502  - Public editorial rules and correction channels         \u2502\n\u2502  - Versioned improvements to the publication system       \u2502\n\u2502                                                           \u2502\n\u2502  - Prompts, agent topology, and model-routing policy      \u2502\n\u2502  - Source-discovery maps, rankings, weights, thresholds   \u2502\n\u2502  - Event fingerprints, evaluation sets, regression futures\u2502\n\u2502  - Failure data, cost controls, internal telemetry        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  Technology stance                                        \u2502\n\u2502                                                           \u2502\n\u2502  Models change.                                           \u2502\n\u2502  The system                                               \u2502\n\u2502  compounds.                                               \u2502\n\u2502                                                           \u2502\n\u2502  Frontier models are replaceable components. Durable      \u2502\n\u2502  advantage comes from pigments specific memory: entities, \u2502\n\u2502  events, source performance, editorial failures,          \u2502\n\u2502  corrections, and tests accumulated across every edition. \u2502\n\u2502                                                           \u2502\n\u2502  When the system makes a mistake, the objective is not    \u2502\n\u2502  merely to repair the issue. The failure becomes a        \u2502\n\u2502  regression case so the same class of defect is harder to \u2502\n\u2502  publish again.                                           \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  /thepaymentsnerd\u2588                                        \u2502\n\u2502                                                           \u2502\n\u2502  Five critical payments insights. Zero noise.             \u2502\n\u2502  Daily. Made for the payments community.                  \u2502\n\u2502                                                           \u2502\n\u2502  read              company           legal                \u2502\n\u2502  latest issue      about             privacy              \u2502\n\u2502  archive           the system        terms                \u2502\n\u2502  subscribe         advertise         cookies              \u2502\n\u2502                                                           \u2502\n\u2502  \u00a9 2026 thepaymentsnerd                                   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n---VISUAL ANNOTATIONS---\n\nNAV:\n- Background: Light gray/off-white\n- Logo: Black monospace text \"/thepaymentsnerd\" with teal/green square block\n- Links: Black text, minimal style\n- Buttons/CTAs: \"subscribe\" (solid teal/green button, white text)\n- Colors: Teal green accent, black text, light background\n- Typography: Clean, modern sans-serif\n\nHERO:\n- Background: Light gray/off-white\n- Headline: Large black sans-serif \"Autonomous by default.\" + teal/green \"Auditable by design.\"\n- Typography: Bold for headline, regular weight for body\n- Colors: Black, teal/green accent\n- Editorial metadata in small gray text\n- Body copy in dark gray, medium weight\n\nFIVE STAGES SECTION:\n- Background: White/light gray\n- Layout: Five-column grid with numbered cards (#1-#5)\n- Cards: Light background, subtle borders\n- Typography: Black headlines, gray body text\n- Stage labels: Discover, Resolve, Rank, Compose, Release\n- Each card has Products/Blocks subsections\n- Colors: Black headings, gray text, minimal teal accents\n- Right-side text in gray explaining agent limitations\n\nFLUENCY SECTION:\n- Background: Black/very dark gray\n- Layout: Two-column split\n- Left: White text headline \"Fluency never outranks evidence.\"\n- Right: Five numbered points (#1-#5) in white/light gray text\n- Typography: Light text on dark, high contrast\n- Label \"The ultimate conflict\" in small green text\n- Colors: White text, teal/green numbering, black background\n\nTWO-COLUMN INFO SECTION:\n- Background: Light gray\n- Layout: Two-column split\n- Left column: \"Visible assurance\" / \"What readers should see.\"\n- Right column: \"Productive advantage\" / \"What remains proprietary.\"\n- Typography: Teal/green labels, black headlines, gray bullet lists\n- Colors: Green section labels, black text, light background\n- Clean horizontal divider lines under headlines\n\nTECHNOLOGY SECTION:\n- Background: White/light gray\n- Layout: Left headline, right body text\n- Label \"Technology stance\" in teal/green\n- Headline: \"Models change. The system compounds.\" in large black text\n- Body: Two paragraphs of gray text\n- Typography: Bold headline, regular body\n- Colors: Teal label, black headline, gray body text\n\nFOOTER:\n- Background: Light gray\n- Logo: Repeated \"/thepaymentsnerd\u2588\" with teal block\n- Tagline: \"Five critical payments insights. Zero noise.\"\n- Layout: Three-column link grid (read, company, legal)\n- Links: Black text, minimal underlines\n- Copyright: Small gray text \"\u00a9 2026 thepaymentsnerd\"\n- Colors: Black text, teal accent, light background\n- Typography: Monospace for logo, sans-serif for links\n\nOVERALL DESIGN:\n- Minimal, editorial-focused design\n- Primary colors: Teal/green accent (#2D7A6C approx), black text, light gray backgrounds\n- One dramatic dark section for contrast\n- Clean typography hierarchy\n- No buttons/CTAs except \"subscribe\" in nav\n- Generous whitespace\n- Professional, tech-forward aesthetic",
+    "insights": [
+      "Design language emphasizes editorial credibility through generous whitespace, restrained color palette (teal accent #0a7a47, black ink, light gray paper), and typographic hierarchy driven by JetBrains Mono (monospace) for labels and Inter (sans-serif) for body content.",
+      "Single dramatic dark section (black background, white text) creates focal point mid-page and reinforces 'auditable by design' messaging through visual contrast and structured numbered list (R1-R5).",
+      "Five-stage card grid uses responsive breakpoints to collapse from 5 columns (lg) \u2192 2 columns (md/tablet) \u2192 1 column (mobile), maintaining consistent card min-height (360px) and bottom-aligned metadata structure ('Produces' / 'Blocks on').",
+      "Responsive typography scales aggressively: headline drops from 96px (lg) \u2192 72px (sm) \u2192 46px (mobile) with tight letter-spacing (-.045em) and line-height (.92), creating compressed display aesthetic."
+    ]
+  },
+  "colors": {
+    "baseline": [
+      {
+        "name": "Ink Black",
+        "type": "Dark",
+        "rules": {
+          "description": "The foundational dark color used for primary text, thick structural borders, and stark inverted sections.",
+          "when_to_use": [
+            "Primary heading text and logo fills",
+            "Thick section-dividing borders",
+            "Inverted dark section background",
+            "Small decorative square accents"
+          ]
+        },
+        "hex": "#0A0F0D",
+        "alpha": null,
+        "shades": [
+          {
+            "name": "",
+            "hex": "#1A2620",
+            "alpha": null,
+            "aliases": []
+          }
+        ],
+        "score": 1.2576
+      },
+      {
+        "name": "Sage Gray",
+        "type": "Cool Color",
+        "rules": {
+          "description": "A desaturated, mid-tone green used for metadata, muted navigation links, and footer copy to establish visual hierarchy.",
+          "when_to_use": [
+            "Header navigation links",
+            "Eyebrow labels and metadata terms",
+            "Footer links and copyright text"
+          ]
+        },
+        "hex": "#55695F",
+        "alpha": null,
+        "shades": [],
+        "score": 0.3655
+      }
+    ],
+    "secondary": [
+      {
+        "name": "Paper",
+        "type": "Light",
+        "rules": {
+          "description": "The default background color that tints the entire page with a subtle green hue, paired with slightly darker tints for structural lines.",
+          "when_to_use": [
+            "Primary page background",
+            "Subtle divider lines and component borders",
+            "Text color on inverted dark sections",
+            "Primary CTA button text"
+          ]
+        },
+        "hex": "#F4F7F5",
+        "alpha": null,
+        "shades": [
+          {
+            "name": "",
+            "hex": "#DCE5E0",
+            "alpha": null,
+            "aliases": []
+          },
+          {
+            "name": "",
+            "hex": "#FFFFFF",
+            "alpha": null,
+            "aliases": []
+          }
+        ],
+        "score": 0.38830000000000003
+      },
+      {
+        "name": "Slate Green",
+        "type": "Cool Color",
+        "rules": {
+          "description": "A softer alternative to the primary ink, used exclusively for dense paragraph text to reduce reading fatigue.",
+          "when_to_use": [
+            "Hero introduction paragraphs",
+            "Body copy in the operating model cards",
+            "Bullet points in the feature lists"
+          ]
+        },
+        "hex": "#3A4A42",
+        "alpha": null,
+        "shades": [],
+        "score": 0.2254
+      },
+      {
+        "name": "Terminal Green",
+        "type": "Cool Color",
+        "rules": {
+          "description": "The vibrant brand accent used to draw attention to interactive elements, brand moments, and structural numbering.",
+          "when_to_use": [
+            "Primary CTA button background",
+            "Numeric step indicators",
+            "Highlight text in the hero heading",
+            "Category eyebrow labels"
+          ]
+        },
+        "hex": "#0A7A47",
+        "alpha": null,
+        "shades": [],
+        "score": 0.0639
+      }
+    ],
+    "insights": [
+      "Monochromatic depth: The entire palette is built from a single green hue, varying only in lightness and saturation to create a cohesive, technical 'terminal' aesthetic.",
+      "Editorial structure: The design relies heavily on contrasting borders\u2014thick, dark lines paired with thin, muted lines\u2014to compartmentalize information like a broadsheet newspaper.",
+      "Controlled accenting: The bright brand green is deployed with high discipline, reserved strictly for primary actions, numbering, and semantic highlights to guide the reader's eye through dense text."
+    ]
+  },
+  "typography": {
+    "titles": {
+      "variants": [
+        {
+          "name": "ui-sans-serif",
+          "role": "Heading Small",
+          "specs": {
+            "size": "1.5rem",
+            "line_height": "calc(2/1.5)",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Monospace Kicker",
+          "specs": {
+            "size": "12px",
+            "line_height": "1.375",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Heading Medium",
+          "specs": {
+            "size": "36px",
+            "line_height": "1",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Heading Large",
+          "specs": {
+            "size": "48px",
+            "line_height": "1",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Display Title",
+          "specs": {
+            "size": "52px",
+            "line_height": "1.02",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Hero Display",
+          "specs": {
+            "size": "56px",
+            "line_height": "1.02",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        }
+      ]
+    },
+    "paragraphs": {
+      "description": "Body are used for longer passages of text in your app. Use typefaces intended for body styles, which are readable at smaller sizes and can be comfortably read in longer passages.",
+      "variants": [
+        {
+          "name": "ui-sans-serif",
+          "role": "Body Small",
+          "specs": {
+            "size": "15px",
+            "line_height": "1.625",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Body Large",
+          "specs": {
+            "size": "1.25rem",
+            "line_height": "1.625",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Lead Paragraph",
+          "specs": {
+            "size": "17px",
+            "line_height": "1.625",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "inter",
+          "role": "Inter Body Small",
+          "specs": {
+            "size": "14px",
+            "line_height": "1.6",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"inter\",\"inter Fallback\",\"Inter\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+            "file_url": "/_next/static/media/f2603c3a7c2bc2e4-s.p.woff2"
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Body Regular",
+          "specs": {
+            "size": "16px",
+            "line_height": "24px",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Jumbo Display",
+          "specs": {
+            "size": "96px",
+            "line_height": "88.32px",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        }
+      ]
+    },
+    "labels": {
+      "description": "Label styles are smaller, utilitarian styles, used for things like the text inside components or for very small text in the content body, such as captions.",
+      "variants": [
+        {
+          "name": "ui-sans-serif",
+          "role": "UI Label Medium",
+          "specs": {
+            "size": "13px",
+            "line_height": "1.4",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "UI Label Small",
+          "specs": {
+            "size": "12px",
+            "line_height": "16px",
+            "font_weight": "600",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Code Regular",
+          "specs": {
+            "size": ".875rem",
+            "line_height": "calc(1.25/.875)",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Code Small",
+          "specs": {
+            "size": ".75rem",
+            "line_height": "calc(1/.75)",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Code Medium Weight",
+          "specs": {
+            "size": "14px",
+            "line_height": "21px",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Code Bold",
+          "specs": {
+            "size": "14px",
+            "line_height": "1",
+            "font_weight": "700",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Code Loose Line",
+          "specs": {
+            "size": "13px",
+            "line_height": "26px",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "jetbrainsMono, \"jetbrainsMono Fallback\", \"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, \"Courier New\", monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        }
+      ]
+    },
+    "others": {
+      "description": "Font that does not have a classifier, that is small like regular.",
+      "variants": []
+    },
+    "highlights": null,
+    "insights": [
+      "The typographic system creates stark hierarchy by pairing an ultra-heavy `ui-sans-serif` weight 800 for all headings and display sizes (from 1.5rem up to 96px) against standard weight 400 for body paragraphs.",
+      "The robust inclusion of `jetbrainsMono` ranging from .75rem to 14px in multiple weights (400, 500, 700) points to a highly technical interface with rich code or data-table labeling needs.",
+      "Line heights are aggressively tightened for large text (1 and 1.02 for the 48px to 56px titles) to keep multiline lockups compact, while paragraph line heights open up to a generous 1.6 to 1.625 for optimal readability."
+    ]
+  },
+  "surfaces": {
+    "texture_classification": [],
+    "solid_colors": [
+      {
+        "name": "Background",
+        "description": "Light neutral page background covering most surfaces, using the Bg, Background, Paper token to establish the primary canvas color.",
+        "when_to_use": [
+          "Page base layer",
+          "Section container backgrounds",
+          "Card or panel defaults"
+        ],
+        "hex": "#F4F7F5"
+      },
+      {
+        "name": "Dark Section",
+        "description": "High-contrast dark surface applied to a grid section, using the Ink, Text Strong token for emphasis and content separation.",
+        "when_to_use": [
+          "Hero or feature section",
+          "Content emphasis area",
+          "Semantic strong background"
+        ],
+        "hex": "#0A0F0D"
+      },
+      {
+        "name": "Accent Focus",
+        "description": "Compact green accent surface marking interactive or success states, using the Accent, Success, Focus token for user feedback.",
+        "when_to_use": [
+          "Call-to-action button",
+          "Success indicator",
+          "Focus highlight on interactive element"
+        ],
+        "hex": "#0A7A47"
+      }
+    ],
+    "gradients": [],
+    "highlights": []
+  },
+  "elevation": {
+    "description": "Elevation allows elements to be lifted from the background. It can be defined by applying drop shadows or other visual cues, such as color and borders",
+    "shadows": {
+      "description": "Elevation using shadows reflects a spatial relationship by indicating separation from the background or allowing content to be scrolled under another element. Elevation using shadows includes two levels: floating and raised.",
+      "levels": []
+    },
+    "borders": [
+      {
+        "hex": "#DCE5E0",
+        "width": "1px",
+        "style": "solid"
+      },
+      {
+        "hex": "#0A0F0D",
+        "width": "2px",
+        "style": "solid"
+      },
+      {
+        "hex": "#333333",
+        "width": "1px",
+        "style": "solid"
+      }
+    ]
+  },
+  "interactions": {
+    "global_patterns": [
+      "sticky_header"
+    ],
+    "animations": [
+      {
+        "name": "wordmark-blink",
+        "css": "@keyframes wordmark-blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }",
+        "description": "Terminal-style cursor blink animation for the logo wordmark, running at 1.06s intervals."
+      },
+      {
+        "name": "fade-in",
+        "css": "@keyframes fade-in { 0% { opacity: 0 } to { opacity: 1 } }",
+        "description": "Simple opacity fade-in animation for content reveals."
+      },
+      {
+        "name": "scale-in",
+        "css": "@keyframes scale-in { 0% { opacity: 0; transform: scale(0.95) } to { opacity: 1; transform: scale(1) } }",
+        "description": "Combined scale and fade animation for modal or card entrances."
+      },
+      {
+        "name": "shake",
+        "css": "@keyframes shake { 0%, to { transform: translate(0) } 10%, 30%, 50%, 70%, 90% { transform: translate(-4px) } 20%, 40%, 60%, 80% { transform: translate(4px) } }",
+        "description": "Horizontal shake animation for form validation errors or attention-grabbing feedback."
+      },
+      {
+        "name": "spin",
+        "css": "@keyframes spin { to { transform: rotate(1turn) } }",
+        "description": "Continuous 360-degree rotation for loading spinners."
+      },
+      {
+        "name": "pulse",
+        "css": "@keyframes pulse { 50% { opacity: 0.5 } }",
+        "description": "Pulsing opacity animation for skeleton loading states."
+      },
+      {
+        "name": "global-ease",
+        "css": "transition: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "description": "Default transition token applied to interactive elements for smooth color state changes."
+      },
+      {
+        "name": "transform-transition",
+        "css": "transition: transform, translate, scale, rotate 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "description": "Transition token for transform-based animations like hover lifts and scale effects."
+      }
+    ],
+    "insights": [
+      "The design system uses a disciplined monochromatic green palette with Terminal Green (#0A7A47) reserved exclusively for interactive elements (CTA button, numbered indicators, accent labels) creating clear affordance signaling.",
+      "Typography hierarchy relies on JetBrains Mono for labels and UI elements while Inter handles body text, establishing a technical/editorial voice consistent with the 'payments nerd' brand positioning.",
+      "The page demonstrates strong editorial structure through three distinct divider weights (2px black, 1px gray, 1px dark) that create clear visual hierarchy without decorative elements, echoing newspaper/broadsheet design conventions."
+    ]
+  },
+  "actions": {
+    "button_list": [
+      {
+        "name": "subscribe \u2192 (Primary CTA)",
+        "usage": "Primary call-to-action button in the navigation bar for newsletter subscription. High-contrast terminal green background with white monospace text.",
+        "specs": {
+          "radius": "rounded",
+          "sizes": [
+            {
+              "name": "Mobile",
+              "font": "JetBrains Mono",
+              "size": "15px",
+              "padding": "12px 14px"
+            },
+            {
+              "name": "Desktop",
+              "font": "JetBrains Mono",
+              "size": "14px",
+              "padding": "12px 16px"
+            }
+          ]
+        },
+        "visuals": {
+          "default": {
+            "background": "#0A7A47",
+            "text_color": "#FFFFFF",
+            "border_color": "",
+            "border_width": "0px",
+            "opacity": null,
+            "cursor": null
+          },
+          "hover": {
+            "background": "#086339",
+            "text_color": "#FFFFFF",
+            "border_color": "",
+            "border_width": "0px",
+            "opacity": null,
+            "cursor": null
+          },
+          "disabled": {
+            "background": "#0A7A47",
+            "text_color": "#FFFFFF",
+            "border_color": "",
+            "border_width": "0px",
+            "opacity": "0.5",
+            "cursor": "not-allowed"
+          }
+        }
+      }
+    ],
+    "button_group": null,
+    "links": {
+      "text_decoration": "none"
+    }
+  },
+  "navigation": {
+    "top_nav": {
+      "height": "68px",
+      "position": "sticky",
+      "background": {
+        "hex": "#F4F7F5",
+        "color_reference": "var(--bg)",
+        "opacity": null,
+        "blur": null
+      },
+      "border_bottom": "1px solid #DCE5E0"
+    },
+    "announcement_bar": null,
+    "tabs": null
+  },
+  "data_display": {
+    "charts": [],
+    "tables": [],
+    "tiles": [
+      {
+        "name": "Process Stage Card",
+        "description": "Five-column card grid displaying the bounded stages of the editorial system. Each card has a numbered indicator, heading, description, and metadata footer with 'Produces' and 'Blocks on' fields.",
+        "when_to_use": [
+          "Displaying sequential workflow steps",
+          "Breaking down complex processes into discrete phases",
+          "Showing input/output relationships for each stage"
+        ]
+      },
+      {
+        "name": "Release Contract List",
+        "description": "Numbered ordered list on dark background displaying editorial rules. Each item has a monospace rule number prefix (R1-R5) in accent green.",
+        "when_to_use": [
+          "Presenting sequential rules or principles",
+          "High-contrast sections requiring visual emphasis",
+          "Contractual or policy statements"
+        ]
+      },
+      {
+        "name": "Two-Column Feature List",
+        "description": "Side-by-side comparison lists with labeled sections, thick top border, and bullet points. Used to contrast visible vs proprietary information.",
+        "when_to_use": [
+          "Comparing two related categories",
+          "Transparency vs confidentiality disclosures",
+          "Feature breakdowns with clear section headers"
+        ]
+      }
+    ]
+  },
+  "structure": {
+    "accordion": null,
+    "dividers": [
+      {
+        "name": "Section Divider (Heavy)",
+        "description": "Thick 2px black border used to separate major sections and add visual weight to headers.",
+        "when_to_use": [
+          "Below page headers",
+          "Above major content grids",
+          "To create strong visual hierarchy breaks"
+        ],
+        "color": "#0A0F0D",
+        "height": "2px",
+        "style": "solid"
+      },
+      {
+        "name": "Content Divider (Light)",
+        "description": "Subtle 1px gray rule for separating content within sections without creating hard visual breaks.",
+        "when_to_use": [
+          "Between cards in a grid",
+          "Above metadata footers within cards",
+          "Footer section boundaries"
+        ],
+        "color": "#DCE5E0",
+        "height": "1px",
+        "style": "solid"
+      },
+      {
+        "name": "Dark Section Divider",
+        "description": "1px dark gray rule (#333) used within inverted/dark background sections to separate list items.",
+        "when_to_use": [
+          "Dividing list items on dark backgrounds",
+          "Maintaining separation in high-contrast sections"
+        ],
+        "color": "#333333",
+        "height": "1px",
+        "style": "solid"
+      }
+    ]
+  },
+  "icons": [],
+  "assets": {
+    "logos": [
+      {
+        "role": "Favicon",
+        "format": "ICO",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon.ico?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvMmJmNzA4NGYtYzBiMy00NGYzLTlhOWUtMDk3ZTNmNzQ0ZTk2L3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24uaWNvIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQ2MzM3MiwiZXhwIjoxODAwMDU1MzcyfQ.nFqGdny-5upRWF5hJWkYCQ9OZmfO0To63oOM7S1sX40",
+        "path": "2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon.ico",
+        "origin_url": "https://www.thepaymentsnerd.co/favicon.ico",
+        "description": "The Payments Nerd ICO Favicon"
+      },
+      {
+        "role": "Favicon",
+        "format": "SVG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon.svg?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvMmJmNzA4NGYtYzBiMy00NGYzLTlhOWUtMDk3ZTNmNzQ0ZTk2L3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24uc3ZnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQ2MzM3MiwiZXhwIjoxODAwMDU1MzcyfQ.W0YCAgwbq6isxLuL5rQyS3i-NaOvY1YMuARNYfVWjMw",
+        "path": "2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon.svg",
+        "origin_url": "https://www.thepaymentsnerd.co/icon.svg",
+        "description": "The Payments Nerd SVG Favicon"
+      },
+      {
+        "role": "Favicon",
+        "format": "PNG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon-2.png?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvMmJmNzA4NGYtYzBiMy00NGYzLTlhOWUtMDk3ZTNmNzQ0ZTk2L3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24tMi5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDYzMzcyLCJleHAiOjE4MDAwNTUzNzJ9.26FHElazPwkQSyC2nedqIt7lNRzrgX5f7F05BFUrJ-o",
+        "path": "2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon-2.png",
+        "origin_url": "https://www.thepaymentsnerd.co/favicon-96x96.png",
+        "description": "The Payments Nerd 96x96 PNG Favicon"
+      },
+      {
+        "role": "Favicon",
+        "format": "PNG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon.png?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvMmJmNzA4NGYtYzBiMy00NGYzLTlhOWUtMDk3ZTNmNzQ0ZTk2L3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24ucG5nIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQ2MzM3MiwiZXhwIjoxODAwMDU1MzcyfQ.XYZDPm1p3sFQohgPqaZsQSlQ9hQiMXiYxd0_Arb5U_w",
+        "path": "2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/favicon.png",
+        "origin_url": "https://www.thepaymentsnerd.co/apple-touch-icon.png",
+        "description": "The Payments Nerd Apple Touch Icon"
+      },
+      {
+        "role": "Primary",
+        "format": "SVG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/primary-inline.svg?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvMmJmNzA4NGYtYzBiMy00NGYzLTlhOWUtMDk3ZTNmNzQ0ZTk2L3NpdGUtYXNzZXRzL2xvZ29zL3ByaW1hcnktaW5saW5lLnN2ZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0NjMxOTQsImV4cCI6MTgwMDA1NTE5NH0.bCGjAIeQqnyt2QQyJbIR5JAZvRbBL6Ly-98nlTr6Hko",
+        "path": "2bf7084f-c0b3-44f3-9a9e-097e3f744e96/site-assets/logos/primary-inline.svg",
+        "origin_url": null,
+        "description": "The Payments Nerd Primary Wordmark"
+      }
+    ],
+    "media": []
+  },
+  "brand_assets": {
+    "assets": []
+  },
+  "sections": [
+    {
+      "type": "Navigation",
+      "layout_pattern": "Horizontal flex, space-between, sticky top",
+      "headline": null,
+      "subheadline": null,
+      "components": [
+        {
+          "type": "logo",
+          "description": "Monospace text '/thepaymentsnerd' with animated teal square block cursor, SVG format, width 176px desktop / 236px large screens"
+        },
+        {
+          "type": "navigation",
+          "description": "Horizontal nav links in monospace font (archive, method, about) in gray text that hover to black"
+        },
+        {
+          "type": "button",
+          "description": "Solid teal green 'subscribe \u2192' button with white text, rounded corners, hover darkens to #086339"
+        }
+      ]
+    },
+    {
+      "type": "Hero",
+      "layout_pattern": "Centered, left-aligned content block",
+      "headline": "Autonomous by default. Auditable by design.",
+      "subheadline": "Editorial system \u00b7 v2026.10",
+      "components": [
+        {
+          "type": "icon",
+          "description": "Small teal square dot accent (1.5rem \u00d7 1.5rem) next to metadata label"
+        }
+      ]
+    },
+    {
+      "type": "Features",
+      "layout_pattern": "Five-column grid on desktop, 2-column on tablet, 1-column on mobile",
+      "headline": "Five bounded stages.",
+      "subheadline": "Operating model",
+      "components": [
+        {
+          "type": "card",
+          "description": "Five stage cards (#01-#05: Discover, Resolve, Rank, Compose, Release) with white/light background, numbered with teal monospace labels, min-height 360px, borders between, structured with 'Produces' and 'Blocks on' metadata at bottom"
+        },
+        {
+          "type": "divider",
+          "description": "2px solid black top border above card grid"
+        }
+      ]
+    },
+    {
+      "type": "Principles",
+      "layout_pattern": "Two-column split, dark background section",
+      "headline": "Fluency never outranks evidence.",
+      "subheadline": "The release contract",
+      "components": [
+        {
+          "type": "card",
+          "description": "Dark section with black background (#0a0f0d / var(--ink)), white text, left column has headline, right column has numbered list (R1-R5) with teal monospace labels, divided by dark gray lines (#333)"
+        }
+      ]
+    },
+    {
+      "type": "Information",
+      "layout_pattern": "Two-column grid, equal weight",
+      "headline": "What readers should see. / What remains proprietary.",
+      "subheadline": "Visible assurance / Protected advantage",
+      "components": [
+        {
+          "type": "divider",
+          "description": "2px solid black top border above bulleted lists in each column"
+        }
+      ]
+    },
+    {
+      "type": "Philosophy",
+      "layout_pattern": "12-column grid: 5 columns headline, 7 columns body",
+      "headline": "Models change. The system compounds.",
+      "subheadline": "Technology stance",
+      "components": []
+    },
+    {
+      "type": "Footer",
+      "layout_pattern": "Four-column grid on desktop (1.6fr + three 1fr columns), two-column on mobile",
+      "headline": "Five critical payments insights. Zero noise. Daily. Made for the payments community.",
+      "subheadline": null,
+      "components": [
+        {
+          "type": "logo",
+          "description": "Repeated SVG logo with teal accent block, 190px width"
+        },
+        {
+          "type": "navigation",
+          "description": "Three link columns (read, company, legal) in monospace font, gray text with hover to black, organized under bold column headers"
+        }
+      ]
+    }
+  ]
+}

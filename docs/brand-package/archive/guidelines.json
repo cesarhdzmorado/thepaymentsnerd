@@ -1,0 +1,810 @@
+{
+  "kind": "website",
+  "profile": {
+    "brand_name": "The Payments Nerd",
+    "tagline": null,
+    "source_url": "https://www.thepaymentsnerd.co/archive",
+    "page_type_category": "Resources",
+    "page_type": "Archive",
+    "industry": "Media / Newsletter / Fintech",
+    "primary_purpose": "Provide comprehensive access to past newsletter issues, enabling readers to browse and explore historical payments industry coverage",
+    "main_cta": "subscribe \u2192",
+    "copy_tone": [
+      "Authoritative",
+      "Editorial",
+      "Direct"
+    ],
+    "brand_signature": "A clean, editorial design system built on a soft paper-like background with high-contrast black typography and green accents. The layout uses a grid-based newspaper aesthetic with monospace labels, tight tracking on bold headlines, and minimal visual ornamentation to emphasize content hierarchy and readability.",
+    "visual_language": {
+      "keywords": [
+        "editorial",
+        "utilitarian",
+        "newspaper-inspired",
+        "monospace-accented",
+        "clean",
+        "structured"
+      ],
+      "accent_strategy": "Forest green (#0a7a47) used sparingly for CTAs, links, and hover states against a neutral paper background, creating clear visual hierarchy without overwhelming the content-first approach.",
+      "highlights": "Minimal use of highlights; emphasis achieved through typographic weight (extrabold headlines), date numerals in large monospace type, and subtle border rules rather than decorative elements"
+    },
+    "strategy": {
+      "target_audience": [
+        "Fintech professionals and payments industry executives seeking daily industry intelligence",
+        "Banking and financial services decision-makers who need to stay current on regulatory and market developments",
+        "Investors and analysts tracking payments ecosystem trends and company news"
+      ],
+      "executive_synthesis": "The archive page reinforces The Payments Nerd's positioning as a serious, authoritative source for payments industry news through its editorial design language. The newspaper-inspired layout with prominent date typography and consistent issue structure signals reliability and professionalism, while the extensive archive (500+ issues) demonstrates longevity and commitment. The clean, utilitarian aesthetic appeals to time-pressed professionals who value substance over style, with the green accent providing just enough brand personality to feel distinctive without distracting from the content focus."
+    },
+    "style_classification": {
+      "primary_style": "Swiss Style / International Typographic Style",
+      "confidence": "High",
+      "category_style": "Historical Movement",
+      "reasoning": "The screenshot reveals a quintessential Swiss Style design with exceptional clarity. The visual impression immediately signals editorial precision: a monochromatic green-tinted palette on an off-white/cream background (#F4F7F5) that mimics aged paper\u2014a hallmark of Swiss typography. The massive 80px bold sans-serif headline \"Every issue, on the record.\" demonstrates the typography-driven hierarchy central to International Style.\n\nFORENSIC EVIDENCE:\n- **Layout**: Grid-based strict with left-aligned/flush text alignment throughout. The 12-column grid with generous whitespace creates mathematical clarity. Thin 1-2px border lines (#DCE5E0) serve as structural dividers\u2014not decorative elements.\n- **Typography**: Geometric sans-serif (ui-sans-serif/system fonts) dominates with JetBrains Mono providing technical utility labels. The extreme hierarchy from 80px display to 12px captions shows deliberate scale relationships characteristic of Swiss design.\n- **Color**: Monochromatic palette\u2014even the \"black\" (#0A0F0D) and \"gray\" (#55695F) carry green undertones. Single accent color (#0A7A47 green) used exclusively for interactive elements. This restrained color strategy prioritizes content over decoration.\n- **Shape/Texture**: Completely flat\u2014no gradients, shadows, or decorative textures. Only solid colors and 1px border rules exist. Geometric primitives (rectangular grid structure).\n\nThis matches Swiss Style's key differentiators: mathematical grid structure, flush-left alignment, typography as primary design element, monochromatic palette, and \"white space\" that's warm/cream rather than pure white. The design achieves readability, objectivity, and neutrality\u2014the core Swiss principles.",
+      "secondary_style": "Corporate",
+      "reasoning_secondary": "The Corporate modifier applies as a tonal layer due to the professional, formal presentation. The newsletter archive format with systematic date-based organization, consistent metadata display (\"Latest source:\"), and trust-signaling elements (industry news aggregation, regulatory topics like \"FDIC\", \"FedNow\", \"Visa\") all convey competence and reliability. The monospace logo treatment \"/thepaymentsnerd\" with cursor-like green block signals fintech/developer credibility. The restrained single CTA (\"subscribe\" in green pill button) and footer link columns follow corporate content hierarchy patterns. This isn't playful or experimental\u2014it's designed to establish authority in the payments/fintech space."
+    }
+  },
+  "layout": {
+    "classification": [
+      "left_aligned_flush",
+      "generous_whitespace"
+    ],
+    "grid": {
+      "columns": 12,
+      "gutter": "1rem",
+      "max_width": "1240px"
+    },
+    "breakpoints": {
+      "mobile": "0px - 639px (1-2 Columns, 16-18px gutter)",
+      "tablet": "640px - 767px (2 Columns, 18-22px gutter)",
+      "desktop": "768px - 1023px (2-3 Columns, 22px gutter)",
+      "large": "1024px+ (3-5 Columns, 24px+ gutter)"
+    },
+    "section_separation": "Thin 1-2px border lines (color: #dce5e0 / var(--rule)) separate major sections. Generous vertical padding (48-96px) between sections. No alternating backgrounds\u2014consistent off-white (#f4f7f5) throughout. Horizontal rules used sparingly for visual anchors (hero, section headers).",
+    "ascii_template": "```\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  [/thepaymentsenerd]      archive  archist  about  [Contact me]\u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502                        [HERO]                            \u2502\n\u2502           Archive                                        \u2502\n\u2502                                                          \u2502\n\u2502         Every issue,                                     \u2502\n\u2502         on the record.                                   \u2502\n\u2502                                                          \u2502\n\u2502    Easy data hosting since we started publishing.       \u2502\n\u2502    870 issues archived.                                  \u2502\n\u2502    ________________________________________________      \u2502\n\u2502                                                          \u2502\n\u2502    Latest issues                                         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  [ISSUES LIST - Article Entries]                        \u2502\n\u2502                                                          \u2502\n\u2502  May                                                     \u2502\n\u2502   16   European Parliament Approves Payment Rules...    \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   15   Rocket Money's $27.5 Million Settlement Puts...  \u2502\n\u2502        Latest source: Morning Brew                       \u2502\n\u2502                                                          \u2502\n\u2502   14   FDIC Stablecoin Rule Brings Reserve Deposits...  \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   13   Digital Euro Agreement Pains New Payment...      \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   12   FDIC Finalizes Stablecoin Rules Covering...     \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502  Apr                                                     \u2502\n\u2502   11   Affirm's Conditional FDIC Approval Opens...     \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   10   Walmart Adds Flow's Real-Time Pay by Bank...    \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502  Mar                                                     \u2502\n\u2502   08   UK Targets Permanent Toleration Rules...        \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   07   BIS Places Most of the $300 Billion...         \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   06   Thunes Agrees to Buy Javerup for...            \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   05   FedNow Sets January Cross-Border Launch...     \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   04   NYDFS Asks Banks to Assess Quantum Risk...     \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   03   Stripe Offers Businesses Branded Stablecoin... \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   02   Visa Completes BioGemix Acquisition...         \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   01   Visa Helps Italy Expand Real Cards to...       \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502  Feb                                                     \u2502\n\u2502   30   Credible Acquires 70% of Revi...               \u2502\n\u2502        Latest source: Morning Brew & Globes             \u2502\n\u2502                                                          \u2502\n\u2502   29   Binance Restarts Withdrawals After...          \u2502\n\u2502        Latest source: Reuters                            \u2502\n\u2502                                                          \u2502\n\u2502   28   Sweden Agrees to Join the Eurosystem's T2...   \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   27   FinCEN Takes Systems Offline...                 \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   26   Afterpay Reaches $2.68 Million California...   \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   25   Investors Discuss Backing GTCH's Potential...  \u2502\n\u2502        Latest source: Bloomberg                          \u2502\n\u2502                                                          \u2502\n\u2502   24   PayPal Sets Settlement and Dispute Rules...    \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   23   GTCR Reopens Global Payments Buyout...         \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   22   Citi Reviews Digital Banking Terms for...      \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   21   OakNorth Wins US Banking Approval...           \u2502\n\u2502        Latest source: Morning Brew                       \u2502\n\u2502                                                          \u2502\n\u2502   20   FDIC Proposes Limited Brokered Deposit...      \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   19   Binance Secures Recovery Order...              \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   18   Qonto Wins Banking License to Expand...        \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   17   Visa and Mastercard Settlement Awaits...       \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2502                                                          \u2502\n\u2502   16   Binance Restores Withdrawals Across 87...      \u2502\n\u2502        Latest source: PYMNTS                             \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  [ARCHIVE NAVIGATION - Browse by month]                 \u2502\n\u2502                                                          \u2502\n\u2502  December 2026         33 issues    November 2026...    \u2502\n\u2502  September 2026        29 issues    August 2026...      \u2502\n\u2502  June 2026             27 issues    May 2026...         \u2502\n\u2502  March 2026            51 issues    February 2026...    \u2502\n\u2502  December 2025         50 issues    November 2025...    \u2502\n\u2502  September 2025        35 issues    August 2025...      \u2502\n\u2502  June 2025              9 issues                        \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502  [FOOTER]                                               \u2502\n\u2502                                                          \u2502\n\u2502  [/thepaymentsenerd]                                    \u2502\n\u2502  What's happening in banking, payments, fintech,        \u2502\n\u2502  cryptocurrency, e-commerce, and more\u2014now.              \u2502\n\u2502                                                          \u2502\n\u2502  \u00a9 2025 thepaymentsenerd                                \u2502\n\u2502                                                          \u2502\n\u2502  rss        archive      news       legal               \u2502\n\u2502  archist    about        about      privacy             \u2502\n\u2502  archive                 the series  terms              \u2502\n\u2502  subscribe               subscribe   contact            \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n```\n\n---VISUAL ANNOTATIONS---\n\n**NAV:**\n- Background: Off-white/cream (#F5F5F5), clean minimal\n- Logo: Black monospace text \"/thepaymentsenerd\" with green cursor-like box at end\n- Buttons/CTAs: \"Contact me\" (solid green button, pill-shaped, white text)\n- Navigation links: \"archive\", \"archist\", \"about\" (plain black text)\n- Typography mood: Monospace/technical, minimal\n\n**HERO:**\n- Background: Same off-white/cream as nav\n- Typography mood: Large bold sans-serif (black), clean editorial style\n- Headline: \"Every issue, on the record.\" in very large bold type\n- Subheadline: Light gray text, smaller sans-serif\n- Horizontal rule: Thin black line separator below subtext\n- Section label: \"Latest issues\" in smaller text above list\n\n**ISSUES LIST:**\n- Background: Off-white/cream with alternating subtle shading on hover\n- Layout: Left-aligned date badges with article titles\n- Date badges: Large bold numbers with abbreviated months (May, Apr, Mar, Feb) in smaller gray text\n- Typography mood: Mix of bold headlines and light gray source citations\n- Each entry: Black headline with gray \"Latest source: [NAME]\" beneath\n- No buttons/CTAs in list items (links are styled as plain text)\n- Colors observed: Black text, medium gray dates/sources\n\n**ARCHIVE NAVIGATION:**\n- Background: Off-white/cream\n- Section label: \"Browse by month\" in gray\n- Layout: Grid of month links with issue counts\n- Month links: Black text with gray issue counts (e.g., \"33 issues\")\n- Typography mood: Clean, sans-serif, left-aligned\n\n**FOOTER:**\n- Background: Off-white/cream\n- Logo repeat: \"/thepaymentsenerd\" in monospace\n- Tagline: Gray text, multi-line description\n- Link columns: Four columns (rss/archist/archive/subscribe, archive/about/the series/subscribe, news/about/the series/subscribe, legal/privacy/terms/contact)\n- Typography mood: Small, light gray links in clean columns\n- Copyright: \"\u00a9 2025 thepaymentsenerd\" in light gray\n- Colors observed: Black logo, medium gray text throughout\n\n**OVERALL DESIGN:**\n- Background: Consistent off-white/cream (#F5F5F5) throughout\n- Primary accent: Green (used only for \"Contact me\" button)\n- Typography: Sans-serif (likely system font), monospace for logo\n- Style: Minimal, editorial, text-heavy archive layout\n- No imagery, illustrations, or decorative elements\n- Clean, functional design focused on content hierarchy",
+    "insights": [
+      "Editorial-first layout prioritizes content hierarchy through typography scale (44px display down to 12px labels) and generous line-height (1.6-1.65 for body text)",
+      "Monochromatic color palette with single accent color (green #0a7a47) used exclusively for interactive elements (CTAs, links, focus states), creating strong visual hierarchy",
+      "Grid-based card system in archive navigation uses 1px borders as structural dividers, forming a unified container rather than individual floating cards\u2014optimized for scannable content density"
+    ]
+  },
+  "colors": {
+    "baseline": [
+      {
+        "name": "Primary Ink",
+        "type": "Dark",
+        "rules": {
+          "description": "The deepest dark green-black used for primary typography, solid borders, and logomarks.",
+          "when_to_use": [
+            "Page headings and issue dates",
+            "Wordmark logo paths",
+            "Hero section bottom border"
+          ]
+        },
+        "hex": "#0A0F0D",
+        "alpha": null,
+        "shades": [
+          {
+            "name": "",
+            "hex": "#1A2620",
+            "alpha": null,
+            "aliases": []
+          }
+        ],
+        "score": 1.0665
+      },
+      {
+        "name": "Muted Spruce",
+        "type": "Cool Color",
+        "rules": {
+          "description": "A mid-tone grayish green serving as the secondary text color for interface navigation and metadata.",
+          "when_to_use": [
+            "Navigation links",
+            "Issue metadata (dates and label sources)",
+            "Footer structural text and copyright"
+          ]
+        },
+        "hex": "#55695F",
+        "alpha": null,
+        "shades": [],
+        "score": 0.1929
+      }
+    ],
+    "secondary": [
+      {
+        "name": "Mint Paper",
+        "type": "Light",
+        "rules": {
+          "description": "The foundational light tones spanning from the primary page canvas to structural layout boundaries and reversed text.",
+          "when_to_use": [
+            "Page and main card backgrounds",
+            "Structural list dividers and borders",
+            "Reversed text on the primary CTA"
+          ]
+        },
+        "hex": "#DCE5E0",
+        "alpha": null,
+        "shades": [
+          {
+            "name": "",
+            "hex": "#F4F7F5",
+            "alpha": null,
+            "aliases": []
+          },
+          {
+            "name": "",
+            "hex": "#FFFFFF",
+            "alpha": null,
+            "aliases": []
+          }
+        ],
+        "score": 0.212
+      },
+      {
+        "name": "Signal Green",
+        "type": "Cool Color",
+        "rules": {
+          "description": "A vibrant green serving as the sole brand accent for interactive elements and brand marks.",
+          "when_to_use": [
+            "Subscribe CTA background",
+            "Logo glyph elements",
+            "Accented section labels"
+          ]
+        },
+        "hex": "#0A7A47",
+        "alpha": null,
+        "shades": [],
+        "score": 0.0035
+      },
+      {
+        "name": "Subtitle Ink",
+        "type": "Cool Color",
+        "rules": {
+          "description": "A dark muted green acting as an intermediary typographic tone between bold ink and muted text.",
+          "when_to_use": [
+            "Hero section introductory subheading"
+          ]
+        },
+        "hex": "#3A4A42",
+        "alpha": null,
+        "shades": [],
+        "score": 0.0023
+      }
+    ],
+    "insights": [
+      "A tightly monochromatic palette revolving entirely around green: even the \"black\" ink, \"white\" paper, and \"gray\" muted text carry strong botanical undertones.",
+      "High reliance on typographic hierarchy: the palette provides three distinct ink brightness levels to clearly establish reading order across heavily text-based content.",
+      "Minimalistic accent strategy: the bold signal green is deployed ultra-sparingly to immediately draw focus to the primary subscription goal and brand logo."
+    ]
+  },
+  "typography": {
+    "titles": {
+      "variants": [
+        {
+          "name": "ui-sans-serif",
+          "role": "Section Title",
+          "specs": {
+            "size": "22px",
+            "line_height": "1.2",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Mono Eyebrow Title",
+          "specs": {
+            "size": "12px",
+            "line_height": "1.375",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Hero Display Title",
+          "specs": {
+            "size": "80px",
+            "line_height": "0.98",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        }
+      ]
+    },
+    "paragraphs": {
+      "description": "Body are used for longer passages of text in your app. Use typefaces intended for body styles, which are readable at smaller sizes and can be comfortably read in longer passages.",
+      "variants": [
+        {
+          "name": "ui-sans-serif",
+          "role": "Lead Paragraph Strong",
+          "specs": {
+            "size": "16px",
+            "line_height": "24px",
+            "font_weight": "800",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "Body Paragraph Base",
+          "specs": {
+            "size": "16px",
+            "line_height": "1.6",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "inter",
+          "role": "Body Paragraph Small",
+          "specs": {
+            "size": "14px",
+            "line_height": "1.6",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"inter\",\"inter Fallback\",\"Inter\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,Arial,sans-serif",
+            "file_url": "/_next/static/media/f2603c3a7c2bc2e4-s.p.woff2"
+          }
+        }
+      ]
+    },
+    "labels": {
+      "description": "Label styles are smaller, utilitarian styles, used for things like the text inside components or for very small text in the content body, such as captions.",
+      "variants": [
+        {
+          "name": "ui-sans-serif",
+          "role": "UI Label Standard",
+          "specs": {
+            "size": "13px",
+            "line_height": "1.4",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "ui-sans-serif",
+          "role": "UI Label Small",
+          "specs": {
+            "size": "12px",
+            "line_height": "16.8px",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": ""
+          },
+          "technical": {
+            "font_family_css": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "file_url": null
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Mono Large UI",
+          "specs": {
+            "size": "24px",
+            "line_height": "1",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Mono Label Medium",
+          "specs": {
+            "size": "14px",
+            "line_height": "21px",
+            "font_weight": "500",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Mono Label Strong",
+          "specs": {
+            "size": "14px",
+            "line_height": "1",
+            "font_weight": "700",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Mono Caption",
+          "specs": {
+            "size": "12px",
+            "line_height": "1.375",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "\"jetbrainsMono\",\"jetbrainsMono Fallback\",\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,\"Courier New\",monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        },
+        {
+          "name": "jetbrainsMono",
+          "role": "Code Line Base",
+          "specs": {
+            "size": "13px",
+            "line_height": "26px",
+            "font_weight": "400",
+            "font_variation_settings": ""
+          },
+          "licensing": {
+            "is_proprietary": false,
+            "source": "self-hosted"
+          },
+          "technical": {
+            "font_family_css": "jetbrainsMono, \"jetbrainsMono Fallback\", \"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, Consolas, \"Courier New\", monospace",
+            "file_url": "/_next/static/media/d4d543e2c04cd1cb-s.p.woff2"
+          }
+        }
+      ]
+    },
+    "others": {
+      "description": "Font that does not have a classifier, that is small like regular.",
+      "variants": []
+    },
+    "highlights": null,
+    "insights": [
+      "The typographic system relies heavily on 'jetbrainsMono' across a wide range of label scales (from 12px up to 24px), establishing a highly technical, developer-centric aesthetic for data and code display.",
+      "An extreme hierarchy drop exists between the primary 'Hero Display' at 80px (weight 800) and the next largest title at 22px, placing overwhelming emphasis on the main page hook.",
+      "While 'ui-sans-serif' acts as the foundational type family, 'inter' is notably injected specifically for 14px secondary body paragraphs, indicating a deliberate optimization for dense, smaller-scale reading."
+    ]
+  },
+  "surfaces": {
+    "texture_classification": [],
+    "solid_colors": [
+      {
+        "name": "Background Paper",
+        "description": "Light neutral background covering most of the page, applying the semantic Background token across many elements for consistent base color.",
+        "when_to_use": [
+          "Page base",
+          "Component backgrounds",
+          "Default surface color"
+        ],
+        "hex": "#F4F7F5"
+      },
+      {
+        "name": "Border Rule",
+        "description": "Muted green-gray surface defining structural dividers within a grid component, following the Border token for visual separation.",
+        "when_to_use": [
+          "Grid dividers",
+          "Component borders",
+          "Structural edges"
+        ],
+        "hex": "#DCE5E0"
+      },
+      {
+        "name": "Accent Success",
+        "description": "Deep green detail accent signaling positive or interactive states, expressing the Accent and Success tokens on small UI elements.",
+        "when_to_use": [
+          "Focus states",
+          "Success indicators",
+          "Interactive highlights"
+        ],
+        "hex": "#0A7A47"
+      }
+    ],
+    "gradients": [],
+    "highlights": []
+  },
+  "elevation": {
+    "description": "Elevation allows elements to be lifted from the background. It can be defined by applying drop shadows or other visual cues, such as color and borders",
+    "shadows": {
+      "description": "Elevation using shadows reflects a spatial relationship by indicating separation from the background or allowing content to be scrolled under another element. Elevation using shadows includes two levels: floating and raised.",
+      "levels": [
+        {
+          "name": "Hover Card Shadow",
+          "type": "drop",
+          "description": "0 4px 6px -1px with shadow color at 10% opacity, 0 2px 4px -2px with shadow color at 10% opacity",
+          "css_value": "0 4px 6px -1px var(--tw-shadow-color,#0000001a),0 2px 4px -2px var(--tw-shadow-color,#0000001a)",
+          "when_to_use": [
+            "Hover states on cards",
+            "Interactive surfaces that elevate on hover"
+          ]
+        }
+      ]
+    },
+    "borders": [
+      {
+        "hex": "#DCE5E0",
+        "width": "1px",
+        "style": "solid"
+      },
+      {
+        "hex": "#0A0F0D",
+        "width": "2px",
+        "style": "solid"
+      }
+    ]
+  },
+  "interactions": {
+    "global_patterns": [
+      "sticky_header",
+      "hover_lift"
+    ],
+    "animations": [
+      {
+        "name": "wordmark-blink",
+        "css": "@keyframes wordmark-blink{0%,49%{opacity:1}50%,to{opacity:0}}.wordmark-cursor{animation:wordmark-blink 1.06s step-end infinite}",
+        "description": "Cursor blink animation for the wordmark logo, alternating opacity between 100% and 0% every 1.06 seconds with step-end timing"
+      },
+      {
+        "name": "fade-in",
+        "css": "@keyframes fade-in{0%{opacity:0}to{opacity:1}}.animate-fade-in{opacity:0;animation:fade-in .5s ease-out both}",
+        "description": "Fades an element in from 0 to 100% opacity over 0.5 seconds with ease-out timing"
+      },
+      {
+        "name": "scale-in",
+        "css": "@keyframes scale-in{0%{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}.animate-scale-in{opacity:0;animation:scale-in .3s ease-out both}",
+        "description": "Scales and fades an element in from 95% scale to 100% scale with opacity transition over 0.3 seconds with ease-out timing"
+      },
+      {
+        "name": "shake",
+        "css": "@keyframes shake{0%,to{transform:translate(0)}10%,30%,50%,70%,90%{transform:translate(-4px)}20%,40%,60%,80%{transform:translate(4px)}}.animate-shake{animation:shake .4s ease-in-out}",
+        "description": "Horizontal shake animation translating element -4px and 4px repeatedly over 0.4 seconds with ease-in-out timing"
+      },
+      {
+        "name": "transition-colors",
+        "css": "transition: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
+        "description": "Global color transition token applied to links and interactive list items"
+      },
+      {
+        "name": "spin",
+        "css": "@keyframes spin { to { transform: rotate(1turn) } }",
+        "description": "Continuous rotation for loading spinners"
+      },
+      {
+        "name": "pulse",
+        "css": "@keyframes pulse { 50% { opacity: .5 } }",
+        "description": "Pulsing opacity animation for skeleton loading states"
+      }
+    ],
+    "insights": [
+      "The design system uses a monochromatic green palette with CSS custom properties for seamless light/dark theme switching, with --accent (#0A7A47) as the sole brand color accent.",
+      "Typography hierarchy relies heavily on JetBrains Mono for UI labels and navigation while system sans-serif handles body content, creating a technical/editorial aesthetic.",
+      "Interaction patterns are minimal and functional\u2014subtle background color shifts on hover (paper to paper-2) rather than dramatic transforms, keeping focus on content readability."
+    ]
+  },
+  "actions": {
+    "button_list": [
+      {
+        "name": "subscribe \u2192 (Primary CTA)",
+        "usage": "Primary call-to-action button in navigation header to drive newsletter subscriptions",
+        "specs": {
+          "radius": "rounded-none",
+          "sizes": [
+            {
+              "name": "Default",
+              "font": "JetBrains Mono",
+              "size": "15px",
+              "padding": "12px 14px"
+            },
+            {
+              "name": "Desktop",
+              "font": "JetBrains Mono",
+              "size": "14px",
+              "padding": "12px 16px"
+            }
+          ]
+        },
+        "visuals": {
+          "default": {
+            "background": "#0A7A47",
+            "text_color": "#FFFFFF",
+            "border_color": "",
+            "border_width": "0",
+            "opacity": null,
+            "cursor": null
+          },
+          "hover": {
+            "background": "#086339",
+            "text_color": "#FFFFFF",
+            "border_color": "",
+            "border_width": "0",
+            "opacity": null,
+            "cursor": null
+          },
+          "disabled": {
+            "background": "#0A7A47",
+            "text_color": "#FFFFFF",
+            "border_color": "",
+            "border_width": "0",
+            "opacity": "0.5",
+            "cursor": "not-allowed"
+          }
+        }
+      }
+    ],
+    "button_group": null,
+    "links": {
+      "text_decoration": "none"
+    }
+  },
+  "navigation": {
+    "top_nav": {
+      "height": "68px",
+      "position": "sticky",
+      "background": {
+        "hex": "#F4F7F5",
+        "color_reference": "var(--bg)",
+        "opacity": null,
+        "blur": null
+      },
+      "border_bottom": "1px solid #DCE5E0"
+    },
+    "announcement_bar": null,
+    "tabs": null
+  },
+  "data_display": {
+    "charts": [],
+    "tables": [],
+    "tiles": [
+      {
+        "name": "Issue Entry Card",
+        "description": "Grid-based list item displaying date badge (day number and abbreviated weekday/month) alongside article headline and source attribution",
+        "when_to_use": [
+          "Displaying archive issue listings",
+          "Chronological content feeds",
+          "Editorial article indices"
+        ]
+      },
+      {
+        "name": "Month Archive Card",
+        "description": "Horizontal card showing month/year label with issue count, arranged in a responsive grid for browsing historical content",
+        "when_to_use": [
+          "Archive navigation by month",
+          "Content volume indicators",
+          "Historical browsing interfaces"
+        ]
+      }
+    ]
+  },
+  "structure": {
+    "accordion": null,
+    "dividers": [
+      {
+        "name": "Section Header Divider",
+        "description": "Heavy bottom border on hero header to establish visual separation from content",
+        "when_to_use": [
+          "Below page titles",
+          "Major section demarcation"
+        ],
+        "color": "#0A0F0D",
+        "height": "2px",
+        "style": "solid"
+      },
+      {
+        "name": "List Item Divider",
+        "description": "Subtle top border separating individual list items in the issues feed",
+        "when_to_use": [
+          "Between repeated list items",
+          "Article entry separation"
+        ],
+        "color": "#DCE5E0",
+        "height": "1px",
+        "style": "solid"
+      },
+      {
+        "name": "Section Label Underline",
+        "description": "Light bottom border beneath section labels like 'Latest issues' and 'Browse by month'",
+        "when_to_use": [
+          "Below section headings",
+          "Label/content boundary"
+        ],
+        "color": "#DCE5E0",
+        "height": "1px",
+        "style": "solid"
+      }
+    ]
+  },
+  "icons": [],
+  "assets": {
+    "logos": [
+      {
+        "role": "Favicon",
+        "format": "ICO",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon.ico?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvOTk2MDljODgtNWI3Ny00ZDgyLTg4ZTAtZjM1YmU4YWZlZTJmL3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24uaWNvIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQ2MzM1OCwiZXhwIjoxODAwMDU1MzU4fQ._FT3phXHQsxgCURVn-WzZYK7QmyQ9EHADDX679PEQkQ",
+        "path": "99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon.ico",
+        "origin_url": "https://www.thepaymentsnerd.co/favicon.ico",
+        "description": "Favicon (ICO)"
+      },
+      {
+        "role": "Favicon",
+        "format": "SVG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon.svg?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvOTk2MDljODgtNWI3Ny00ZDgyLTg4ZTAtZjM1YmU4YWZlZTJmL3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24uc3ZnIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQ2MzM1OCwiZXhwIjoxODAwMDU1MzU4fQ.RD6G9t4pAsLLb7MmWFXMT6yDmxH5QIZfaa_W6t90cnE",
+        "path": "99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon.svg",
+        "origin_url": "https://www.thepaymentsnerd.co/icon.svg",
+        "description": "Favicon (SVG)"
+      },
+      {
+        "role": "Favicon",
+        "format": "PNG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon-2.png?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvOTk2MDljODgtNWI3Ny00ZDgyLTg4ZTAtZjM1YmU4YWZlZTJmL3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24tMi5wbmciLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk3NDYzMzU4LCJleHAiOjE4MDAwNTUzNTh9.lXfCV4w4dGdvaoMdPeSkB6L1aZPL9oFZk7BoNa7FZyk",
+        "path": "99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon-2.png",
+        "origin_url": "https://www.thepaymentsnerd.co/favicon-96x96.png",
+        "description": "Favicon (96x96 PNG)"
+      },
+      {
+        "role": "Favicon",
+        "format": "PNG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon.png?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvOTk2MDljODgtNWI3Ny00ZDgyLTg4ZTAtZjM1YmU4YWZlZTJmL3NpdGUtYXNzZXRzL2xvZ29zL2Zhdmljb24ucG5nIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NzQ2MzM1OCwiZXhwIjoxODAwMDU1MzU4fQ.xzASjTOV0xWxzVhwlWxHPY8I1VLJHXY9o8Qj3BIx-_c",
+        "path": "99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/favicon.png",
+        "origin_url": "https://www.thepaymentsnerd.co/apple-touch-icon.png",
+        "description": "Apple Touch Icon"
+      },
+      {
+        "role": "Primary",
+        "format": "SVG",
+        "url": "https://sb.engine.thetaste.ai/storage/v1/object/sign/artifacts/99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/primary-inline.svg?token=eyJraWQiOiIyZjBjNGZkZi0yZjFjLTRhZDUtYjU2MS0yODQ1OWYxNzU3YTAiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJhcnRpZmFjdHMvOTk2MDljODgtNWI3Ny00ZDgyLTg4ZTAtZjM1YmU4YWZlZTJmL3NpdGUtYXNzZXRzL2xvZ29zL3ByaW1hcnktaW5saW5lLnN2ZyIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3OTc0NjMyMTAsImV4cCI6MTgwMDA1NTIxMH0.I7gp7RvXw015vkVA5ALUNcAG3QRnEsTruBgEBDg3DzA",
+        "path": "99609c88-5b77-4d82-88e0-f35be8afee2f/site-assets/logos/primary-inline.svg",
+        "origin_url": null,
+        "description": "The Payments Nerd Primary Logo"
+      }
+    ],
+    "media": []
+  },
+  "brand_assets": {
+    "assets": []
+  },
+  "sections": [
+    {
+      "type": "Navigation",
+      "layout_pattern": "Horizontal split with logo left, links right",
+      "headline": null,
+      "subheadline": null,
+      "components": [
+        {
+          "type": "logo",
+          "description": "Black monospace text '/thepaymentsenerd' with animated green cursor-like box at the end, displayed as SVG"
+        },
+        {
+          "type": "navigation",
+          "description": "Horizontal text links in monospace font (archive, method, about) in gray that turn dark on hover"
+        },
+        {
+          "type": "button",
+          "description": "Green pill-shaped button labeled 'subscribe \u2192' with white text, monospace font"
+        }
+      ]
+    },
+    {
+      "type": "Hero",
+      "layout_pattern": "Centered, left-aligned content",
+      "headline": "Every issue,\non the record.",
+      "subheadline": "Archive",
+      "components": [
+        {
+          "type": "divider",
+          "description": "Thin black horizontal rule (2px) below headline and subtext"
+        }
+      ]
+    },
+    {
+      "type": "Issues List",
+      "layout_pattern": "Left-aligned vertical list with grid layout (date badge + content)",
+      "headline": "Latest issues",
+      "subheadline": null,
+      "components": [
+        {
+          "type": "card",
+          "description": "List items with large date numbers (24px monospace) on left, article headlines in bold (20-22px) on right, gray source citations below, hover state changes background to white"
+        }
+      ]
+    },
+    {
+      "type": "Archive Navigation",
+      "layout_pattern": "Grid 2-column (mobile) to 3-column (desktop)",
+      "headline": "Browse by month",
+      "subheadline": null,
+      "components": [
+        {
+          "type": "card",
+          "description": "Month cards with bold month/year labels and gray issue counts, separated by 1px gray borders forming a grid, white background with hover state"
+        }
+      ]
+    },
+    {
+      "type": "Footer",
+      "layout_pattern": "Grid 4-column layout with logo section spanning 1 column",
+      "headline": null,
+      "subheadline": null,
+      "components": [
+        {
+          "type": "logo",
+          "description": "Black monospace logo repeat '/thepaymentsenerd' as SVG"
+        },
+        {
+          "type": "navigation",
+          "description": "Four columns of text links in monospace font: read (latest issue, archive, subscribe), company (about, the system, advertise), legal (privacy, terms, cookies). Gray text with hover to dark"
+        }
+      ]
+    }
+  ]
+}
