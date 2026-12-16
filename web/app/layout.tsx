@@ -1,23 +1,27 @@
 // web/app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { NavigationBar } from "@/components/NavigationBar";
 import { Analytics } from "@vercel/analytics/react";
 import { StructuredData } from "@/components/StructuredData";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/structuredData";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Fonts are self-hosted (latin subset, variable weight; OFL licences alongside)
+// so production builds never depend on Google Fonts responding correctly.
+// A malformed Google Fonts response failed the 2026-12-16 production build.
+const inter = localFont({
+  src: "./fonts/Inter-latin-var.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-latin-var.woff2",
+  weight: "400 700",
   variable: "--font-jetbrains",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const viewport: Viewport = {

@@ -357,6 +357,52 @@ jobs:
           fi
 
       # =======================================================
+      # STEP 5b: CONFIRM PRODUCTION RUNS TODAY'S COMMIT (ALERT ONLY)
+      # =======================================================
+      # The edition check above passes even when the Vercel build fails,
+      # because the previous deployment renders today's issue from Supabase.
+      # That happened on 2026-12-16: the email went out from the old code.
+      # This never blocks the send; it raises the usual pipeline alert.
+      - name: Check production is running today's commit
+        id: deploy_commit_check
+        if: steps.commit_step.outputs.changes_committed == 'true' && steps.deploy_hook.outcome == 'success' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          PRODUCTION_ORIGIN: https://www.thepaymentsnerd.co
+        run: |
+          set -uo pipefail
+          expected="$(git rev-parse HEAD)"
+          url="${PRODUCTION_ORIGIN}/api/version"
+          deadline=$((SECONDS + 600))
+          live=""
+          while [ "$SECONDS" -le "$deadline" ]; do
+            live="$(curl --silent --max-time 30 -H 'Cache-Control: no-cache' "$url" | jq -r '.commit // empty' 2>/dev/null || true)"
+            if [ "$live" = "$expected" ]; then
+              echo "Production is serving today's commit ${expected}."
+              exit 0
+            fi
+            echo "Production serves ${live:-unknown}; waiting for ${expected}."
+            sleep 20
+          done
+          echo "FAILED: production is still serving ${live:-unknown}, not today's commit ${expected}. The Vercel build probably failed; check its build log."
+          exit 1
+
+      - name: Alert on a stale production deployment
+        if: always() && steps.deploy_commit_check.outcome == 'failure'
+        # Alert-only: a failed alert must not mark today's sent edition as failed.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          ALERT_WORKFLOW: Daily Newsletter Pipeline
+          ALERT_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ALERT_REASON: "Production is not serving today's commit after 10 minutes, so the Vercel build probably failed. The site and today's email ran on the previous deployment's code. Check the Vercel build log and redeploy."
+          ALERT_ATTEMPT: "1"
+          ALERT_WILL_RETRY: "false"
+        run: python scripts/pipeline_alerts.py notify
+
       # STEP 6: WORKFLOW SUMMARY, ALERT, AND ONE RETRY
       # =======================================================
       # Alert email uses RESEND_API_KEY and EMAIL_FROM (the same sender the site
