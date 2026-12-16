@@ -83,3 +83,36 @@ describe("generateDailyNewsletterEmail", () => {
     expect(html).not.toContain("not supplied for verification");
   });
 });
+
+describe("generateDailyNewsletterEmail console layout", () => {
+  const base = {
+    publicationDate: "2026-12-15",
+    perspective: "Consent and market access lead today.",
+    news: [
+      { title: "Lead story", body: "Lead body.", source: { name: "Banking Dive", url: "https://www.bankingdive.com/x" } },
+      { title: "Second story", body: "Second body.", source: { name: "The Block", url: "https://www.theblock.co/y" } },
+    ],
+    curiosity: { text: "A payments fact." },
+    whatsHot: [
+      { flag: "🇬🇧", type: "fundraising" as const, company: "Monzo", description: "Raises $500 million at a reported $9.4 billion valuation.", source_url: "https://example.com/monzo" },
+    ],
+    unsubscribeUrl: "https://thepaymentsnerd.co/unsubscribe?token=t",
+    referralCode: "REF",
+  };
+
+  it("is opt-in: the classic layout stays the default", async () => {
+    const html = await generateDailyNewsletterEmail(base);
+    expect(html).not.toContain("c-container");
+  });
+
+  it("renders a mobile-first, image-free Console layout when selected", async () => {
+    const html = await generateDailyNewsletterEmail({ ...base, layout: "console" });
+    expect(html).toContain("c-container");
+    expect(html).toContain('name="viewport"');
+    expect(html).toContain("prefers-color-scheme: dark");
+    expect(html).not.toMatch(/<img/i);
+    expect(html).toContain("02");
+    expect(html).toMatch(/valuation\.(<!-- -->)?\s*<a/);
+    expect(html).not.toMatch(/\.…|…\./);
+  });
+});
