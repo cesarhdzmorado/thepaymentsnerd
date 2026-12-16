@@ -39,10 +39,30 @@ describe("generateDailyNewsletterEmail", () => {
       curiosity: inlineCuriosity,
       unsubscribeUrl: "https://www.thepaymentsnerd.co/unsubscribe",
       referralCode: "test",
+      layout: "classic",
     });
 
     expect(html).toContain("https://www.nacha.org/content/ach-network-brief-history");
     expect(html).toMatch(/→\s*(?:<!-- -->)?Nacha/);
+    expect(html).not.toContain("Source: Nacha");
+  });
+
+  it("renders an inline curiosity citation as a source link in the Console layout", async () => {
+    const html = await generateDailyNewsletterEmail({
+      publicationDate: "2026-12-08",
+      news: [{
+        title: "Test story",
+        body: "Test body.",
+        source: { name: "PYMNTS", url: "https://www.pymnts.com" },
+      }],
+      curiosity: inlineCuriosity,
+      unsubscribeUrl: "https://www.thepaymentsnerd.co/unsubscribe",
+      referralCode: "test",
+      layout: "console",
+    });
+
+    expect(html).toContain("https://www.nacha.org/content/ach-network-brief-history");
+    expect(html).toMatch(/Nacha\s*(?:<!-- -->)?\s*↗/);
     expect(html).not.toContain("Source: Nacha");
   });
 
@@ -100,9 +120,27 @@ describe("generateDailyNewsletterEmail console layout", () => {
     referralCode: "REF",
   };
 
-  it("is opt-in: the classic layout stays the default", async () => {
-    const html = await generateDailyNewsletterEmail(base);
-    expect(html).not.toContain("c-container");
+  it("is the default layout", async () => {
+    const prev = process.env.DAILY_EMAIL_LAYOUT;
+    delete process.env.DAILY_EMAIL_LAYOUT;
+    try {
+      const html = await generateDailyNewsletterEmail(base);
+      expect(html).toContain("c-container");
+    } finally {
+      if (prev !== undefined) process.env.DAILY_EMAIL_LAYOUT = prev;
+    }
+  });
+
+  it("falls back to the classic layout with DAILY_EMAIL_LAYOUT=classic", async () => {
+    const prev = process.env.DAILY_EMAIL_LAYOUT;
+    process.env.DAILY_EMAIL_LAYOUT = "classic";
+    try {
+      const html = await generateDailyNewsletterEmail(base);
+      expect(html).not.toContain("c-container");
+    } finally {
+      if (prev === undefined) delete process.env.DAILY_EMAIL_LAYOUT;
+      else process.env.DAILY_EMAIL_LAYOUT = prev;
+    }
   });
 
   it("renders a mobile-first, image-free Console layout when selected", async () => {

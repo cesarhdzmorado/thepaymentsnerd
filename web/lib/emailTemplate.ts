@@ -226,9 +226,9 @@ export async function generateDailyNewsletterEmail({
   const processedCuriosity = normalizeCuriosity(cleanCuriosity);
 
   // Render React Email component to HTML string
-  // DAILY_EMAIL_LAYOUT=console switches to the Console brand layout; anything
-  // else (or unset) keeps the classic layout. Callers may also force one.
-  const useConsole = (layout ?? process.env.DAILY_EMAIL_LAYOUT) === "console";
+  // The Console layout is the default. DAILY_EMAIL_LAYOUT=classic is the
+  // rollback switch to the previous layout. Callers may also force one.
+  const useConsole = (layout ?? process.env.DAILY_EMAIL_LAYOUT) !== "classic";
   const Template = useConsole ? DailyNewsletterConsole : DailyNewsletter;
   const html = await render(
     Template({
