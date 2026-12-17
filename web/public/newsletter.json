@@ -1,78 +1,64 @@
 {
   "news": [
     {
-      "title": "European Parliament Approves Payment Rules Addressing Fraud and Hidden Fees",
-      "body": "The European Parliament approved updated payment-services rules addressing fraud and hidden fees. Banks and PSPs should watch the final allocation of fraud-related responsibilities between providers and online platforms as implementation progresses. Official Journal publication, application dates and national transposition requirements are the next milestones for implementation planning.",
+      "title": "Ramp\u2019s $3 Billion Raise Adds Firepower as Its Payments Business Grows",
+      "body": "Ramp raised $3 billion in primary financing as its valuation nearly doubled in six months, alongside disclosed growth in payment volume, customers and revenue. The funding gives Ramp more capital to expand its software portfolio around an already-growing payments business. The next test is whether that expansion sustains payment-volume growth and delivers revenue against its year-end target.",
       "source": {
-        "name": "European Parliament",
-        "url": "https://www.europarl.europa.eu/pdfs/news/expert/2026/12/press_release/20261210IPR49330/20261210IPR49330_en.pdf"
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
       }
     },
     {
-      "title": "Bank of England Finalizes Rules for Systemic Sterling Stablecoin Issuers",
-      "body": "The Bank of England finalized its core framework and Code of Practice for systemic sterling-stablecoin issuers. Prospective issuers now have a final framework against which to assess reserve arrangements and pricing, although the Bank and FCA still plan joint guidance on how their regimes interact in 2027. Systemic-recognition decisions and transitional reserve arrangements are the next tests of how the framework translates into operating economics.",
-      "source": {
-        "name": "Bank of England",
-        "url": "https://www.bankofengland.co.uk/paper/2026/ps/final-sterling-denominated-systemic-stablecoins-ps-and-code-of-practice"
-      }
-    },
-    {
-      "title": "Visa's Billion Tap to Phone Transactions Give Smartphone Acceptance Measurable Scale",
-      "body": "Visa reported that Tap to Phone surpassed one billion transactions globally. That gives acquirers evidence of transaction activity behind smartphone-based acceptance, rather than another deployment announcement, but does not establish merchant profitability or displacement of dedicated terminals. Acquirers evaluating expansion can now focus on merchant retention, transactions per active device and servicing costs\u2014not simply device enrollment.",
+      "title": "HKEX Adds Digital Payments Ahead of Planned Longer Derivatives Trading Hours",
+      "body": "HKEX and HKMA launched a digital payment option for derivatives after-hours trading. The operational launch gives market participants another payment route ahead of a planned March 2027 extension of after-hours trading, which remains subject to regulatory approval and market readiness. Participant registration and actual uptake will show how much of the market incorporates the option into its trading workflows.",
       "source": {
         "name": "Finextra",
-        "url": "https://www.finextra.com/pressarticle/111976/visa-tap-to-phone-surpasses-one-billion-transactions"
+        "url": "https://www.finextra.com/pressarticle/111977/hkex-and-hkma-launch-digital-payments-option-for-derivatives-after-hours-trading"
       }
     },
     {
-      "title": "Evolve's New York Settlement Makes Cybersecurity Remediation Part of Breach Costs",
-      "body": "New York's attorney general secured a $1.1 million settlement and cybersecurity reforms from Evolve Bank over security-monitoring and post-breach investigation failures. The agreement adds remediation obligations to the financial consequences of the breach, separately from previously reported class-action costs. Evolve's next task is to implement independent assessments and incident-response reforms; fintech partners have concrete controls to examine in their bank oversight.",
+      "title": "Klarna\u2019s $16 Million FTC Settlement Puts Buyer Protection Claims Under Scrutiny",
+      "body": "Klarna agreed to pay $16 million to settle an FTC case alleging it falsely represented that every purchase carried buyer protection. The case makes the gap between checkout promises and actual protection a concrete financial risk for BNPL providers. For Klarna, the operational test now runs through protection disclosures, refund completion times and whether customers retain installment obligations after returning merchandise.",
       "source": {
-        "name": "New York Attorney General",
-        "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-secures-11-million-and-cybersecurity-reforms-evolve-bank"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48906/klarna-pays-16m-to-settle-ftc-buyer-protection-case"
       }
     },
     {
-      "title": "Klarna's $16 Million Buyer Protection Settlement Puts Checkout Promises Under Scrutiny",
-      "body": "Klarna agreed to a $16 million settlement over FTC buyer-protection claims, with the proposed order still awaiting approval. The case makes consistency between checkout messaging, virtual-card terms and dispute handling a concrete compliance issue for BNPL providers. Approval and implementation of the order are the next milestones, including any revisions to customer disclosures and how Klarna handles disputes.",
+      "title": "Google Gives Gemini Purchasing Power, Raising Questions About Payment Controls",
+      "body": "Google added purchasing capability to its revamped Gemini agent, extending its role from assistance into commerce. That brings delegated purchase decisions into the checkout process, making user approval and responsibility for erroneous orders practical questions for merchants and payment providers. Merchant availability, credential handling and spending controls are the next details that determine where the capability can work safely.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/klarna-pays-16-million-to-settle-ftc-buyer-protection-claims/"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48907/googles-revamped-gemini-agent-gets-purchasing-power"
+      }
+    },
+    {
+      "title": "Airtel Money and TerraPay Connect Cross-Border Wallet Payments Across Six Markets",
+      "body": "Airtel Money and TerraPay launched a cross-border mobile money service across six African markets using TerraPay\u2019s Xend wallet-interoperability network. The launch extends cross-border payment functionality through mobile wallets rather than requiring customers to leave those services. Its competitiveness against existing remittance options depends on the available sending-and-receiving corridors, transaction limits, FX spreads and completion rates\u2014not the market count alone.",
+      "source": {
+        "name": "Finextra",
+        "url": "https://www.finextra.com/pressarticle/111981/airtel-money-and-terrapay-launch-cross-border-mobile-money-service-across-six-african-markets"
       }
     }
   ],
-  "perspective": "EU payment rules and the Bank of England\u2019s stablecoin framework put fraud liability, customer protection and issuer obligations at the center of payments.",
+  "perspective": "Payment access and control lead today as HKEX adds an after-hours option and Google gives Gemini purchasing capability.",
   "curiosity": {
-    "text": "In 1970, Japan introduced the first widely used bank-issued cash card, allowing customers to withdraw money from automated teller machines without visiting a teller. That shift made authentication by a personal card and PIN part of everyday banking\u2014and helped establish the ATM as a payment-system access point, not just a cash machine. Source: Japan Bankers Association, \u201cHistory of Japanese Banking\u201d \u2014 https://www.zenginkyo.or.jp/en/article/tag-f/"
+    "text": "In 1968, the U.S. Federal Reserve Bank of San Francisco tested a computer-based system called the Special Computerized Delivery (SCD) service to speed the exchange of checks between banks. It was an early experiment in automating payment clearing\u2014long before electronic check images became commonplace. Source: Federal Reserve History, \u201cThe Fed\u2019s Role in the Payment System\u201d \u2014 https://www.federalreservehistory.org/essays/feds-role-in-the-payment-system"
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "fundraising",
-      "company": "Yonder",
-      "description": "Raises \u00a338.6 million in equity and debt to support European expansion.",
-      "source_url": "https://www.finextra.com/newsarticle/48903/rewards-challenger-yonder-raises-funds-for-european-push"
+      "company": "Coinflow",
+      "description": "Raises $42 million in an HSG-led strategic round.",
+      "source_url": "https://coinflow.cash/blog/42m-strategic-round/"
     },
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Atlanticus",
-      "description": "Agrees to acquire Axiom Bancshares in an all-stock transaction priced against closing book value.",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1464343/000143774926039567/ex_1057714.htm"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "expansion",
-      "company": "Circle",
-      "description": "Applies for Brazilian VASP license and opens S\u00e3o Paulo office.",
-      "source_url": "https://www.finextra.com/newsarticle/48898/circle-applies-for-brazilian-license"
-    },
-    {
-      "flag": "\ud83c\udded\ud83c\uddf0",
+      "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "product",
-      "company": "HKEX",
-      "description": "Launches wholesale e-HKD payments for eligible participants\u2019 after-hours derivatives margin deposits.",
-      "source_url": "https://www.hkex.com.hk/News/Market-Communications/2026/2612152news?sc_lang=en"
+      "company": "Revolut",
+      "description": "Begins rolling out five credit cards in the UK.",
+      "source_url": "https://sifted.eu/articles/revolut-launches-credit-cards-in-the-uk/"
     }
   ]
 }
