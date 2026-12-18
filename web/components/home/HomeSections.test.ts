@@ -1,15 +1,14 @@
 import { describe, expect, it, beforeAll } from "vitest";
 import { promises as fs } from "fs";
 import path from "path";
+import { perspectiveLead } from "../../lib/perspective";
+import { formatCountdown, nextDropAfter } from "./NextDrop";
 
-describe("HomeSections console layout", () => {
+describe("HomeSections console v2 layout", () => {
   let fileContent: string;
 
   beforeAll(async () => {
-    fileContent = await fs.readFile(
-      path.join(__dirname, "HomeSections.tsx"),
-      "utf-8"
-    );
+    fileContent = await fs.readFile(path.join(__dirname, "HomeSections.tsx"), "utf-8");
   });
 
   it("does not use the retired gradient, fade, or hero wrappers", () => {
@@ -20,18 +19,55 @@ describe("HomeSections console layout", () => {
     expect(fileContent).not.toContain("AnimateOnScroll");
   });
 
-  it("puts the lead, subscribe panel, and also-worth-knowing stories in the console pattern", () => {
-    expect(fileContent).toContain("export function LeadPanel");
-    expect(fileContent).toContain("export function SubscribePanel");
-    expect(fileContent).toContain("export function AlsoWorthKnowing");
-    expect(fileContent).toContain("read the source");
+  it("has the console v2 sections", () => {
+    for (const name of [
+      "LeadPanel",
+      "SubscribePanel",
+      "PerspectiveNote",
+      "StoryDrawer",
+      "CuriosityPanel",
+      "WhatsHotPanel",
+      "BootSequence",
+    ]) {
+      expect(fileContent).toContain(`export function ${name}`);
+    }
+    expect(fileContent).toContain("why it still matters");
     expect(fileContent).toContain("also worth knowing");
-    expect(fileContent).toContain("sm:grid sm:grid-cols-2");
-    expect(fileContent).toContain("sm:hidden");
-    expect(fileContent).toContain("export function PerspectiveLine");
-    expect(fileContent).toContain("did you know");
-    expect(fileContent).toContain("what&apos;s hot");
-    expect(fileContent).toContain("grid-cols-[34px_1fr]");
     expect(fileContent).toContain("read more ↗");
+  });
+
+  it("shows country codes, not flag emoji, on deal cards", () => {
+    expect(fileContent).toContain("flagToCode(item.flag)");
+    expect(fileContent).not.toMatch(/>\s*\{item\.flag\}\s*</);
+  });
+});
+
+describe("perspectiveLead", () => {
+  it("emphasises the opening clause", () => {
+    expect(perspectiveLead("Today's lead on card tokenisation means issuers own the rails again.")).toEqual([
+      "Today's lead on card tokenisation",
+      "means issuers own the rails again.",
+    ]);
+  });
+
+  it("does not cut a short or missing clause", () => {
+    expect(perspectiveLead("It is a quiet day.")).toEqual(["", "It is a quiet day."]);
+    expect(perspectiveLead("Nothing to cut here")).toEqual(["", "Nothing to cut here"]);
+  });
+});
+
+describe("next drop countdown", () => {
+  it("skips the weekend", () => {
+    // Friday 18 Dec 2026, after the 08:30 drop -> Monday 21 Dec.
+    expect(nextDropAfter(new Date("2026-12-18T09:00:00Z")).toISOString()).toBe("2026-12-21T08:30:00.000Z");
+  });
+
+  it("uses today before 08:30 UTC", () => {
+    expect(nextDropAfter(new Date("2026-12-17T07:00:00Z")).toISOString()).toBe("2026-12-17T08:30:00.000Z");
+  });
+
+  it("formats days when over 24h away", () => {
+    expect(formatCountdown(((2 * 24 + 23) * 3600 + 30 * 60) * 1000)).toBe("2d 23h 30m");
+    expect(formatCountdown((3600 + 61) * 1000)).toBe("01:01:01");
   });
 });

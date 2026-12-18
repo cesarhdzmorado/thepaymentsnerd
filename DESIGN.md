@@ -68,9 +68,9 @@ Loaded with `next/font` (`display: swap`). Mono weights are 400, 500, and 700. T
 
 **Panels.** Surface fill, 1px border, 3px radius. A mono meta row names the story index and the source. The lead headline is mono. Body copy is Inter.
 
-**Home.** Status line, then the tagline. Desktop: lead and subscribe side by side, then a 2 by 2 of the remaining stories. Mobile: lead, then subscribe, then a numbered list. A dashed note says when the next issue drops.
+**Home (Console v2).** A boot sequence plays once per issue per browser (`?boot` replays it, `?noboot` skips it, reduced motion never shows it). Status line with a `⌘K jump` list. The perspective is an editor's note: a mono label column and Inter text behind a 2px accent rule, with the opening clause in `--text-strong`. Lead and subscribe side by side (stacked below 1024px). Stories 02–05 are a list that opens in place. "Did you know" is a fact card: the year large on `--surface-raised`, a country code chip and "years ago", then the hook, "why it still matters" and the source. When the fact has no year, the card is plain text. "What's hot" is a grid of deal cards with country codes, never flag emoji, and a ping that moves from card to card every 2.4s. A dashed strip counts down to the next weekday 08:30 UTC drop.
 
-**Issue.** No repeated home hero. The title is the date. Prev and latest sit on one line and do not wrap at 390px. Then the lead panel, a story list, and a compact subscribe bar.
+**Issue.** No repeated home hero. The title is the date. Prev and latest sit on one line and do not wrap at 390px. Then the perspective note, the lead panel, a compact subscribe bar, a story list with full text, the fact card and the deal cards. No boot, palette or countdown.
 
 **Subscribe.** Mono field on `--bg` with `--border-input`. The primary button is accent, full width in the panel. Focus ring is 2px accent, 2px offset.
 
@@ -80,7 +80,9 @@ Loaded with `next/font` (`display: swap`). Mono weights are 400, 500, and 700. T
 
 ## Email
 
-Light body on a dark header and footer. The header image is `https://www.thepaymentsnerd.co/email/wordmark-header-dark@2x.png`. `wordmark-header-light@2x.png` is hosted beside it. Labels use Menlo, Consolas, Courier New. Headlines and body use Arial. Links are `#0A7A47`. The share and confirm actions are a bulletproof table button (`#0A7A47` cell, white label, 3px radius).
+Console v2 (`web/emails/DailyNewsletterConsoleV2.tsx`) is the default. Tables and inline styles, no images. Light body framed by a dark header and footer; the wordmark is live text with a green slash and cursor block. Order: header with date and a ping dot, "in this issue" index linking to each story, perspective behind a 2px accent rule, the five stories, the fact card, "what's hot" as a dashed deals receipt (country code chip, company, type, shortened amount, regions tally), the share button, the next issue line, footer. Labels and headlines use the SF Mono, Menlo, Consolas stack; body copy uses the system sans stack. Links are `#0A7A47`. The share action is a bulletproof table button (`#0A7A47` cell, white label, 3px radius). The ping dots animate in Apple Mail only.
+
+`DAILY_EMAIL_LAYOUT=console-v1` rolls back to the first Console email (`DailyNewsletterConsole.tsx`), `classic` to the pre-Console one.
 
 Dark mode, including Outlook.com `[data-ogsc]` and `[data-ogsb]`:
 
@@ -107,7 +109,9 @@ Issue images are 1200 by 630, dark `#0A0F0D`, wordmark top left, date top right,
 | `web/app/layout.tsx` | Inter, JetBrains Mono (`--font-jetbrains`), viewport theme color |
 | `web/components/Logo.tsx` | Inline wordmark |
 | `web/components/NavigationBar.tsx` | 60/68px nav |
-| `web/components/home/HomeSections.tsx` | Home and issue panels |
+| `web/components/home/HomeSections.tsx` | Home and issue panels, fact card, deal cards, boot sequence |
+| `web/components/home/DealsTicker.tsx`, `NextDrop.tsx`, `CommandPalette.tsx` | Deal ping, countdown, ⌘K jump list |
+| `web/lib/curiosityFact.ts`, `web/lib/deals.ts` | Fact card parsing, country codes and deal amounts (web and email) |
 | `web/app/issues/[date]/page.tsx` | Issue layout |
 | `web/app/issues/[date]/opengraph-image.tsx` | Issue social image |
 | `web/emails/` | Daily, welcome, confirm, already subscribed, analysis |

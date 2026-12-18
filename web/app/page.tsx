@@ -4,25 +4,26 @@ import { Suspense } from "react";
 import { promises as fs } from "fs";
 import path from "path";
 import { Footer } from "@/components/Footer";
+import { CommandPalette, type PaletteCommand } from "@/components/home/CommandPalette";
 import {
-  AlsoWorthKnowing,
+  BootSequence,
   CuriosityPanel,
   EditionStatus,
   LeadPanel,
-  PerspectiveLine,
+  PerspectiveNote,
+  StoryDrawer,
   SubscribePanel,
-  TomorrowNote,
   WhatsHotPanel,
   editionStatusDate,
-  nextIssueWeekday,
 } from "@/components/home/HomeSections";
+import { NextDrop } from "@/components/home/NextDrop";
 import type {
   Newsletter,
   NewsletterContent,
 } from "@/components/home/HomeSections";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SubscribeForm } from "@/components/SubscribeForm";
-import { sanitizeNewsletterContent } from "@/lib/internalNotes";
+import { sanitizeNewsletterContent, stripInternalNotes } from "@/lib/internalNotes";
 import { getPublishedIssueCount } from "@/lib/issueCount";
 import { getLatestNewsletter, getNewsletterByDate } from "@/lib/newsletters";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
@@ -129,9 +130,21 @@ export default async function HomePage({
   const stories = newsletter.content.news ?? [];
   const heroStory = stories.length > 0 ? stories[0] : null;
   const quickHits = stories.length > 1 ? stories.slice(1) : [];
+  const storyId = (index: number) => `story-${String(index + 1).padStart(2, "0")}`;
+  const commands: PaletteCommand[] = [
+    ...stories.map((story, index) => ({
+      group: `story ${String(index + 1).padStart(2, "0")}`,
+      label: stripInternalNotes(story.title),
+      target: storyId(index),
+    })),
+    { group: "action", label: "subscribe", target: "subscribe", focus: "subscribe-email" },
+    { group: "section", label: "did you know", target: "did-you-know" },
+    { group: "section", label: "what's hot", target: "whats-hot" },
+  ];
 
   return (
     <div className="relative min-h-screen">
+      <BootSequence issueDate={newsletter.publication_date} storyCount={stories.length} />
       {useLocalData && (
         <div className="bg-[var(--accent)] py-2 text-center font-mono text-[12px] text-[var(--accent-ink)]">
           local preview · loading from public/newsletter.json
@@ -143,16 +156,18 @@ export default async function HomePage({
           label={editionStatusDate(newsletter.publication_date)}
           storyCount={stories.length}
           issueCount={issuesShipped}
-        />
-        <p className="mt-[26px] font-mono text-[length:var(--fs-label)] leading-[1.5] text-[var(--muted)]">
-          five critical payments insights. zero noise. daily.
-        </p>
+        >
+          <CommandPalette commands={commands} />
+        </EditionStatus>
 
-        <div className="mt-5 grid items-start gap-4 sm:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] sm:gap-6">
-          <div className="min-w-0">
-            <PerspectiveLine text={newsletter.content.perspective} />
-            {heroStory ? <LeadPanel story={heroStory} total={stories.length} /> : null}
-          </div>
+        <PerspectiveNote text={newsletter.content.perspective} />
+
+        <div className="mt-7 grid items-start gap-4 sm:mt-9 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-6">
+          {heroStory ? (
+            <LeadPanel id={storyId(0)} story={heroStory} total={stories.length} />
+          ) : (
+            <div />
+          )}
           <SubscribePanel proof={proof}>
             <Suspense fallback={null}>
               <SubscribeForm source="homepage" />
@@ -160,10 +175,13 @@ export default async function HomePage({
           </SubscribePanel>
         </div>
 
-        <AlsoWorthKnowing stories={quickHits} total={stories.length} />
-        <CuriosityPanel curiosity={newsletter.content.curiosity} />
+        <StoryDrawer stories={quickHits} total={stories.length} />
+        <CuriosityPanel
+          curiosity={newsletter.content.curiosity}
+          now={new Date(`${newsletter.publication_date}T12:00:00Z`)}
+        />
         <WhatsHotPanel items={newsletter.content.whats_hot} />
-        <TomorrowNote weekday={nextIssueWeekday(newsletter.publication_date)} />
+        <NextDrop />
       </div>
 
       <Footer />

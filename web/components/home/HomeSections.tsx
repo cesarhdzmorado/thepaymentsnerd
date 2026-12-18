@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
+import { parseCuriosityFact } from "@/lib/curiosityFact";
+import { perspectiveLead } from "@/lib/perspective";
+import { dealAmount, dealRegions, flagToCode } from "@/lib/deals";
 import { stripInternalNotes } from "@/lib/internalNotes";
 import { ensureHttps } from "@/lib/publicationNames";
+import { DealsTicker } from "./DealsTicker";
 
 export interface Source {
   name: string;
@@ -117,13 +121,15 @@ export function EditionStatus({
   label,
   storyCount,
   issueCount,
+  children,
 }: {
   label: string;
   storyCount: number;
   issueCount?: number | null;
+  children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap gap-x-[22px] gap-y-1.5 border-b border-dashed border-[var(--border)] py-3.5 font-mono text-[12px] leading-normal text-[var(--muted)]">
+    <div className="flex flex-wrap items-center gap-x-[22px] gap-y-1.5 border-b border-dashed border-[var(--border)] py-3.5 font-mono text-[12px] leading-normal text-[var(--muted)]">
       <span>
         <b className="font-medium text-[var(--accent)]">●</b> {label}
       </span>
@@ -132,6 +138,7 @@ export function EditionStatus({
       </span>
       <span>sources linked</span>
       {typeof issueCount === "number" ? <span>{issueCount} issues</span> : null}
+      {children}
     </div>
   );
 }
@@ -139,13 +146,15 @@ export function EditionStatus({
 export function LeadPanel({
   story,
   total,
+  id,
 }: {
   story: NewsItem;
   total: number;
+  id?: string;
 }) {
   const clean = cleanStory(story);
   return (
-    <article className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
+    <article id={id} className="scroll-mt-24 rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
       <PanelMeta
         index={1}
         total={total}
@@ -154,7 +163,7 @@ export function LeadPanel({
         lead
       />
       <div className="px-[18px] py-5 sm:px-6 sm:py-[26px]">
-        <h1 className="font-mono text-[length:var(--fs-h1)] font-bold leading-[var(--lh-h1)] tracking-[var(--ls-h1)] text-[var(--text-strong)]">
+        <h1 className="font-mono text-[clamp(22px,3vw,36px)] font-bold leading-[1.18] tracking-[-0.035em] text-[var(--text-strong)]">
           {clean.title}
         </h1>
         <p className="mt-4 font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
@@ -190,10 +199,10 @@ export function SubscribePanel({
       </div>
       <div className="px-[18px] py-5 sm:px-6 sm:py-[26px]">
         <h2 className="font-mono text-[20px] font-bold leading-[1.25] tracking-[-0.03em] text-[var(--text-strong)]">
-          Five critical payments insights. Zero noise. Daily.
+          Get tomorrow’s five before 9am.
         </h2>
         <p className="mb-[18px] mt-2.5 font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">
-          The 5-minute briefing for payments professionals who need to know what happened, what it means, and what to do about it, before their 9am.
+          Five critical payments insights. What happened, what it means, and what to do about it. One email, zero noise.
         </p>
         {children}
         {proof ? (
@@ -201,34 +210,6 @@ export function SubscribePanel({
         ) : null}
       </div>
     </section>
-  );
-}
-
-function StoryPanel({
-  story,
-  index,
-  total,
-}: {
-  story: NewsItem;
-  index: number;
-  total: number;
-}) {
-  const clean = cleanStory(story);
-  return (
-    <article className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
-      <PanelMeta
-        index={index}
-        total={total}
-        sourceName={clean.source.name}
-        sourceUrl={clean.source.url}
-      />
-      <div className="px-[18px] py-5 sm:px-6 sm:py-[26px]">
-        <h2 className="mb-2.5 mt-2 font-mono text-[length:var(--fs-h2)] font-semibold leading-[var(--lh-h2)] tracking-[var(--ls-h2)] text-[var(--text-strong)]">
-          {clean.title}
-        </h2>
-        <p className="font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">{clean.body}</p>
-      </div>
-    </article>
   );
 }
 
@@ -262,44 +243,6 @@ function StoryRow({
   );
 }
 
-export function AlsoWorthKnowing({
-  stories,
-  total,
-}: {
-  stories: NewsItem[];
-  total: number;
-}) {
-  if (stories.length === 0) return null;
-  const start = total - stories.length + 1;
-  const end = total;
-
-  return (
-    <section className="mt-[30px] sm:mt-11">
-      <div className="mb-3 flex items-baseline justify-between gap-4 font-mono text-[length:var(--fs-label)] font-medium text-[var(--muted)] sm:mb-4">
-        <span className="text-[var(--text)]">also worth knowing</span>
-        <span>
-          <span className="sm:hidden">
-            {pad(start)}–{pad(end)}
-          </span>
-          <span className="hidden sm:inline">
-            {stories.length} more · {pad(start)}–{pad(end)}
-          </span>
-        </span>
-      </div>
-      <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)] sm:hidden">
-        {stories.map((story, index) => (
-          <StoryRow key={story.title} story={story} index={start + index} />
-        ))}
-      </div>
-      <div className="hidden gap-6 sm:grid sm:grid-cols-2">
-        {stories.map((story, index) => (
-          <StoryPanel key={story.title} story={story} index={start + index} total={total} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function StoryList({
   stories,
   total,
@@ -328,32 +271,186 @@ export function StoryList({
   );
 }
 
-export function PerspectiveLine({ text }: { text?: string | null }) {
+export function PerspectiveNote({ text }: { text?: string | null }) {
   const clean = text ? stripInternalNotes(text).trim() : "";
   if (!clean) return null;
+  const [lead, rest] = perspectiveLead(clean);
   return (
-    <p className="mb-4 font-sans text-[17px] leading-[1.55] text-[var(--text-soft)]">{clean}</p>
+    <section
+      aria-label="Perspective"
+      className="grid gap-2.5 border-b border-[var(--border)] py-[26px] md:grid-cols-[160px_minmax(0,1fr)] md:gap-6 md:pb-9 md:pt-[34px]"
+    >
+      <div className="font-mono text-[length:var(--fs-label)] leading-[1.4] text-[var(--muted)] md:pt-1">
+        <span className="text-[var(--accent)]">{"//"}</span> perspective
+        <span className="block text-[12px]">why today matters</span>
+      </div>
+      <p className="max-w-[64ch] border-l-2 border-[var(--accent)] pl-4 font-sans text-[17px] leading-[1.6] text-[var(--text-soft)] md:pl-5 md:text-[19px]">
+        {lead ? (
+          <>
+            <b className="font-medium text-[var(--text-strong)]">{lead}</b>{" "}
+          </>
+        ) : null}
+        {rest}
+      </p>
+    </section>
   );
 }
 
-export function CuriosityPanel({ curiosity }: { curiosity?: Curiosity | null }) {
-  const text = curiosity?.text ? stripInternalNotes(curiosity.text).trim() : "";
-  if (!text) return null;
+function SectionHead({ title, meta }: { title: string; meta?: ReactNode }) {
+  return (
+    <div className="mb-3.5 mt-10 flex items-baseline justify-between gap-3 sm:mt-14">
+      <h2 className="font-mono text-[14px] font-bold text-[var(--text-strong)]">{title}</h2>
+      {meta ? (
+        <span className="font-mono text-[length:var(--fs-label)] leading-[1.4] text-[var(--muted)]">{meta}</span>
+      ) : null}
+    </div>
+  );
+}
+
+/** Stories 02-05 as a calm list that opens in place. */
+export function StoryDrawer({
+  stories,
+  total,
+}: {
+  stories: NewsItem[];
+  total: number;
+}) {
+  if (stories.length === 0) return null;
+  const start = total - stories.length + 1;
 
   return (
-    <section className="mt-[30px] rounded-[3px] border border-dashed border-[var(--border-strong)] px-6 py-[22px] sm:mt-11">
-      <p className="font-mono text-[12px] leading-snug text-[var(--muted)]">did you know</p>
-      <p className="mt-2.5 font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">{text}</p>
-      {curiosity?.source?.url ? (
-        <a
-          href={ensureHttps(curiosity.source.url)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex min-h-11 items-center font-mono text-[12px] text-[var(--link)]"
-        >
-          {curiosity.source.name} ↗
-        </a>
+    <section>
+      <SectionHead
+        title="also worth knowing"
+        meta={`${stories.length} more · ${pad(start)}–${pad(total)}`}
+      />
+      <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
+        {stories.map((story, index) => {
+          const clean = cleanStory(story);
+          const n = pad(start + index);
+          return (
+            <details
+              key={clean.title}
+              id={`story-${n}`}
+              className="tpn-row group scroll-mt-24 border-t border-[var(--border)] first:border-t-0"
+            >
+              <summary className="grid cursor-pointer grid-cols-[36px_minmax(0,1fr)_18px] items-baseline gap-4 px-[18px] py-4 md:grid-cols-[56px_minmax(0,1fr)_180px_24px] md:px-6 md:py-[18px]">
+                <span className="font-mono text-[length:var(--fs-label)] text-[var(--accent)]">{n}</span>
+                <span className="font-mono text-[17px] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-hover)]">
+                  {clean.title}
+                </span>
+                <span className="hidden text-right font-mono text-[12px] text-[var(--muted)] md:block">
+                  {clean.source.name}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="tpn-row__glyph text-right font-mono text-[var(--muted)] transition-transform"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="px-[18px] pb-[18px] pl-[70px] md:px-6 md:pb-[22px] md:pl-[96px]">
+                <p className="max-w-[68ch] font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
+                  {clean.body}
+                </p>
+                <a
+                  href={ensureHttps(clean.source.url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--link)] underline decoration-1 underline-offset-4"
+                >
+                  read the source ↗
+                </a>
+              </div>
+            </details>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+export function CuriosityPanel({
+  curiosity,
+  now,
+}: {
+  curiosity?: Curiosity | null;
+  /** The date "years ago" counts from. Defaults to today. */
+  now?: Date;
+}) {
+  const text = curiosity?.text ? stripInternalNotes(curiosity.text).trim() : "";
+  if (!text) return null;
+  const fact = parseCuriosityFact(text, curiosity?.source, now);
+  const citationUrl = fact.citation?.url ? ensureHttps(fact.citation.url) : null;
+
+  const body = (
+    <div className="px-5 py-[22px] md:px-[34px] md:py-[30px]">
+      <p className="font-mono text-[18px] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)] md:text-[21px]">
+        {fact.hook}
+      </p>
+      {fact.why ? (
+        <div className="mt-[18px] border-t border-dashed border-[var(--border-strong)] pt-4">
+          <span className="mb-1.5 block font-mono text-[length:var(--fs-label)] text-[var(--muted)]">
+            <span className="text-[var(--accent)]">→</span> why it still matters
+          </span>
+          <p className="max-w-[60ch] font-sans text-[16px] leading-[1.65] text-[var(--text-soft)]">{fact.why}</p>
+        </div>
       ) : null}
+      {fact.citation ? (
+        <p className="mt-[18px] font-mono text-[12px] text-[var(--muted)]">
+          source:{" "}
+          {citationUrl ? (
+            <a
+              href={citationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-[var(--link)] underline decoration-1 underline-offset-4"
+            >
+              {fact.citation.name} ↗
+            </a>
+          ) : (
+            fact.citation.name
+          )}
+        </p>
+      ) : null}
+    </div>
+  );
+
+  return (
+    <section id="did-you-know" className="scroll-mt-24">
+      <SectionHead title="did you know" meta="one fact, every issue" />
+      {fact.year ? (
+        <div className="grid overflow-hidden rounded-[3px] border border-[var(--border)] bg-[var(--surface)] md:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]">
+          <div className="flex flex-row flex-wrap items-end gap-x-[18px] gap-y-3 border-b border-[var(--border)] bg-[var(--surface-raised)] px-5 py-[22px] md:flex-col md:items-start md:border-b-0 md:border-r md:px-[30px] md:pb-[26px] md:pt-[30px]">
+            <div
+              className={`font-mono font-bold leading-[0.85] tracking-[-0.06em] text-[var(--text-strong)] ${
+                fact.year.length > 4
+                  ? "text-[clamp(48px,5.4vw,80px)]"
+                  : "text-[clamp(64px,9vw,128px)]"
+              }`}
+            >
+              {fact.year}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[length:var(--fs-label)] text-[var(--muted)]">
+              {fact.country ? (
+                <>
+                  <span className="tpn-cc">{fact.country.code}</span>
+                  <span>{fact.country.name}</span>
+                </>
+              ) : null}
+              {fact.yearsAgo ? (
+                <span className={fact.country ? "basis-full" : undefined}>
+                  {fact.decade ? "~" : ""}
+                  {fact.yearsAgo} years ago
+                </span>
+              ) : null}
+            </div>
+          </div>
+          {body}
+        </div>
+      ) : (
+        <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">{body}</div>
+      )}
     </section>
   );
 }
@@ -363,44 +460,95 @@ export function WhatsHotPanel({ items }: { items?: WhatsHotItem[] | null }) {
     .map((item) => ({ ...item, description: stripInternalNotes(item.description).trim() }))
     .filter((item) => item.description.length > 0);
   if (visible.length === 0) return null;
+  const regions = dealRegions(visible.map((item) => item.flag));
 
   return (
-    <section className="mt-[30px] sm:mt-11">
-      <h2 className="mb-3 font-mono text-[12px] font-medium leading-snug text-[var(--muted)]">
-        what&apos;s hot
-      </h2>
-      <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
-        {visible.map((item) => (
-          <div
-            key={`${item.company}-${item.type}-${item.description}`}
-            className="grid grid-cols-[34px_1fr] gap-1.5 border-b border-[var(--border)] px-5 py-[18px] last:border-b-0"
-          >
-            <div className="text-[20px] leading-none" aria-hidden="true">
-              {item.flag}
-            </div>
-            <div>
-              <p className="font-mono text-[17px] font-semibold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)]">
-                {item.company}{" "}
-                <span className="text-[12px] font-medium text-[var(--muted)]">({item.type})</span>
+    <section id="whats-hot" className="scroll-mt-24">
+      <SectionHead
+        title="what's hot"
+        meta={`${visible.length} ${visible.length === 1 ? "move" : "moves"} · ${regions.join(" / ")}`}
+      />
+      <DealsTicker count={visible.length}>
+        {visible.map((item) => {
+          const amount = dealAmount(item.description);
+          return (
+            <div
+              key={`${item.company}-${item.type}-${item.description}`}
+              data-deal
+              className="tpn-deal flex flex-col gap-2.5 bg-[var(--surface)] p-5 shadow-[1px_0_0_var(--border),0_1px_0_var(--border)] sm:min-h-[210px]"
+            >
+              <div className="flex items-center justify-between font-mono text-[12px]">
+                <span className="tpn-cc" title={item.flag}>
+                  {flagToCode(item.flag)}
+                </span>
+                <span className="lowercase text-[var(--muted)]">{item.type}</span>
+              </div>
+              <p className="flex items-center gap-2.5 font-mono text-[20px] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--text-strong)] lg:text-[22px]">
+                <span className="tpn-ping" aria-hidden="true">
+                  <i />
+                  <b />
+                </span>
+                {item.company}
               </p>
-              <p className="mt-1.5 font-sans text-[15px] leading-[1.6] text-[var(--text-soft)]">
+              <p className="flex-1 font-sans text-[15px] leading-[1.55] text-[var(--text-soft)]">
                 {item.description}
               </p>
+              {amount ? (
+                <p className="font-mono text-[length:var(--fs-label)] text-[var(--accent)]">{amount}</p>
+              ) : null}
               {item.source_url ? (
                 <a
                   href={ensureHttps(item.source_url)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex min-h-11 items-center font-mono text-[12px] text-[var(--link)]"
+                  className="inline-flex min-h-11 items-center font-mono text-[12px] text-[var(--link)] underline decoration-1 underline-offset-4"
                 >
                   read more ↗
                 </a>
               ) : null}
             </div>
+          );
+        })}
+      </DealsTicker>
+    </section>
+  );
+}
+
+/** Once-per-issue boot sequence. Lines and fade are pure CSS; the inline
+ *  script only decides, before first paint, whether to show it. */
+export function BootSequence({
+  issueDate,
+  storyCount,
+}: {
+  issueDate: string;
+  storyCount: number;
+}) {
+  const lines: Array<[string, boolean]> = [
+    [`mounting issue ${issueDate}`, true],
+    ["scanning sources · ranking · dedupe", true],
+    [`${storyCount} stories survived the editor`, true],
+    [`verifying source links ${storyCount}/${storyCount}`, true],
+    ["good morning.", false],
+  ];
+  const script = `(function(){try{var b=document.getElementById("tpn-boot");if(!b)return;var q=new URLSearchParams(location.search);if(q.has("noboot")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var k="tpn-boot-"+b.getAttribute("data-issue");if(localStorage.getItem(k)&&!q.has("boot"))return;localStorage.setItem(k,"1");b.setAttribute("data-on","");var s=function(){b.setAttribute("data-skip","")};addEventListener("keydown",s,{once:true});b.addEventListener("click",s);}catch(e){}})();`;
+
+  return (
+    <>
+      <div id="tpn-boot" className="tpn-boot" data-issue={issueDate} aria-hidden="true" suppressHydrationWarning>
+        <span className="tpn-boot__skip">skip ↵</span>
+        {lines.map(([text, ok], i) => (
+          <div
+            key={text}
+            className={`tpn-boot__line${i === lines.length - 1 ? " tpn-boot__last" : ""}`}
+            style={{ ["--i" as string]: i }}
+          >
+            &gt; {text}
+            {ok ? <span className="tpn-boot__ok"> ok</span> : null}
           </div>
         ))}
       </div>
-    </section>
+      <script dangerouslySetInnerHTML={{ __html: script }} />
+    </>
   );
 }
 

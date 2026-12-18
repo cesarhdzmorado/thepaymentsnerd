@@ -9,7 +9,7 @@ import {
   CuriosityPanel,
   EditionStatus,
   LeadPanel,
-  PerspectiveLine,
+  PerspectiveNote,
   StoryList,
   TomorrowNote,
   WhatsHotPanel,
@@ -96,10 +96,12 @@ export default async function IssuePage({ params }: IssuePageProps) {
           latestDate={latest?.publication_date ?? null}
           currentDate={date}
         />
-        <div className="mt-7">
-          <PerspectiveLine text={newsletter.content.perspective} />
-          {lead ? <LeadPanel story={lead} total={stories.length} /> : null}
-        </div>
+        <PerspectiveNote text={newsletter.content.perspective} />
+        {lead ? (
+          <div className="mt-7">
+            <LeadPanel story={lead} total={stories.length} />
+          </div>
+        ) : null}
         <div className="mt-9 flex flex-col gap-4 rounded-[3px] border border-[var(--border)] bg-[var(--surface)] p-[18px] sm:flex-row sm:items-center sm:justify-between sm:px-[22px]">
           <div className="min-w-0">
             <div className="font-mono text-[16px] font-bold leading-snug text-[var(--text-strong)]">
@@ -116,7 +118,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
           </div>
         </div>
         <StoryList stories={rest} total={stories.length} />
-        <CuriosityPanel curiosity={newsletter.content.curiosity} />
+        <CuriosityPanel curiosity={newsletter.content.curiosity} now={new Date(`${date}T12:00:00Z`)} />
         <WhatsHotPanel items={newsletter.content.whats_hot} />
         <TomorrowNote weekday={nextIssueWeekday(date)} />
       </div>
