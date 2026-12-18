@@ -1,6 +1,7 @@
 import { render } from "@react-email/render";
 import DailyNewsletter from "../emails/DailyNewsletter";
 import { DailyNewsletterConsole } from "../emails/DailyNewsletterConsole";
+import { DailyNewsletterConsoleV2 } from "../emails/DailyNewsletterConsoleV2";
 import { stripInternalNotes } from "./internalNotes";
 import { ensureHttps } from "./publicationNames";
 import OpenAI from "openai";
@@ -67,6 +68,17 @@ interface Sponsor {
   logoUrl?: string;
 }
 
+/**
+ * "console" (the default) is the Console v2 layout. DAILY_EMAIL_LAYOUT is the
+ * rollback switch: "console-v1" restores the first Console layout and
+ * "classic" the pre-Console one. Any other value means the default.
+ */
+export type DailyEmailLayout = "classic" | "console-v1" | "console";
+
+export function resolveDailyEmailLayout(value: string | undefined): DailyEmailLayout {
+  return value === "classic" || value === "console-v1" ? value : "console";
+}
+
 interface DailyNewsletterParams {
   publicationDate: string;
   news: NewsItem[];
@@ -76,7 +88,7 @@ interface DailyNewsletterParams {
   unsubscribeUrl: string;
   referralCode: string;
   sponsor?: Sponsor;
-  layout?: "classic" | "console";  // Overrides DAILY_EMAIL_LAYOUT (used by previews/tests)
+  layout?: DailyEmailLayout;  // Overrides DAILY_EMAIL_LAYOUT (used by previews/tests)
 }
 
 /**
@@ -225,23 +237,25 @@ export async function generateDailyNewsletterEmail({
 
   const processedCuriosity = normalizeCuriosity(cleanCuriosity);
 
-  // Render React Email component to HTML string
-  // The Console layout is the default. DAILY_EMAIL_LAYOUT=classic is the
-  // rollback switch to the previous layout. Callers may also force one.
-  const useConsole = (layout ?? process.env.DAILY_EMAIL_LAYOUT) !== "classic";
-  const Template = useConsole ? DailyNewsletterConsole : DailyNewsletter;
-  const html = await render(
-    Template({
-      formattedDate,
-      perspective: cleanPerspective,
-      news: processedNews,
-      curiosity: processedCuriosity,
-      whatsHot: cleanWhatsHot,
-      unsubscribeUrl,
-      referralCode,
-      sponsor,
-    })
-  );
+  // Render React Email component to HTML string. Callers may force a layout.
+  const chosen = layout ?? resolveDailyEmailLayout(process.env.DAILY_EMAIL_LAYOUT);
+  const props = {
+    formattedDate,
+    perspective: cleanPerspective,
+    news: processedNews,
+    curiosity: processedCuriosity,
+    whatsHot: cleanWhatsHot,
+    unsubscribeUrl,
+    referralCode,
+    sponsor,
+  };
+  const element =
+    chosen === "classic"
+      ? DailyNewsletter(props)
+      : chosen === "console-v1"
+        ? DailyNewsletterConsole(props)
+        : DailyNewsletterConsoleV2({ ...props, publicationDate });
+  const html = await render(element);
 
   return html;
 }

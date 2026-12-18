@@ -120,37 +120,81 @@ describe("generateDailyNewsletterEmail console layout", () => {
     referralCode: "REF",
   };
 
-  it("is the default layout", async () => {
+  const withLayoutEnv = async (value: string | undefined, run: () => Promise<void>) => {
     const prev = process.env.DAILY_EMAIL_LAYOUT;
-    delete process.env.DAILY_EMAIL_LAYOUT;
+    if (value === undefined) delete process.env.DAILY_EMAIL_LAYOUT;
+    else process.env.DAILY_EMAIL_LAYOUT = value;
     try {
-      const html = await generateDailyNewsletterEmail(base);
-      expect(html).toContain("c-container");
-    } finally {
-      if (prev !== undefined) process.env.DAILY_EMAIL_LAYOUT = prev;
-    }
-  });
-
-  it("falls back to the classic layout with DAILY_EMAIL_LAYOUT=classic", async () => {
-    const prev = process.env.DAILY_EMAIL_LAYOUT;
-    process.env.DAILY_EMAIL_LAYOUT = "classic";
-    try {
-      const html = await generateDailyNewsletterEmail(base);
-      expect(html).not.toContain("c-container");
+      await run();
     } finally {
       if (prev === undefined) delete process.env.DAILY_EMAIL_LAYOUT;
       else process.env.DAILY_EMAIL_LAYOUT = prev;
     }
+  };
+
+  it("uses Console v2 by default and for DAILY_EMAIL_LAYOUT=console", async () => {
+    for (const value of [undefined, "console", "anything-else"]) {
+      await withLayoutEnv(value, async () => {
+        const html = await generateDailyNewsletterEmail(base);
+        expect(html).toContain("in this issue");
+        expect(html).not.toContain("c-container");
+      });
+    }
   });
 
-  it("renders a mobile-first, image-free Console layout when selected", async () => {
-    const html = await generateDailyNewsletterEmail({ ...base, layout: "console" });
+  it("rolls back to the first Console layout with DAILY_EMAIL_LAYOUT=console-v1", async () => {
+    await withLayoutEnv("console-v1", async () => {
+      const html = await generateDailyNewsletterEmail(base);
+      expect(html).toContain("c-container");
+      expect(html).not.toContain("in this issue");
+    });
+  });
+
+  it("falls back to the classic layout with DAILY_EMAIL_LAYOUT=classic", async () => {
+    await withLayoutEnv("classic", async () => {
+      const html = await generateDailyNewsletterEmail(base);
+      expect(html).not.toContain("c-container");
+      expect(html).not.toContain("in this issue");
+    });
+  });
+
+  it("renders the first Console layout when selected", async () => {
+    const html = await generateDailyNewsletterEmail({ ...base, layout: "console-v1" });
     expect(html).toContain("c-container");
+    expect(html).toMatch(/valuation\.(<!-- -->)?\s*<a/);
+  });
+
+  it("renders a mobile-first, image-free Console v2 email", async () => {
+    const html = await generateDailyNewsletterEmail({ ...base, layout: "console" });
     expect(html).toContain('name="viewport"');
     expect(html).toContain("prefers-color-scheme: dark");
     expect(html).not.toMatch(/<img/i);
-    expect(html).toContain("02");
-    expect(html).toMatch(/valuation\.(<!-- -->)?\s*<a/);
+    // index, anchors and stories
+    expect(html).toContain('href="#s2"');
+    expect(html).toContain('id="s2"');
+    expect(html).toContain("Second story");
+    // deals receipt: country code, shortened amount, region tally
+    expect(html).toMatch(/>GB</);
+    expect(html).toContain("$500m");
+    expect(html).toContain("europe");
+    expect(html).not.toContain("🇬🇧");
+    // links
+    expect(html).toContain("https://www.thepaymentsnerd.co/issues/2026-12-15");
+    expect(html).toContain("https://www.thepaymentsnerd.co?ref=REF");
+    expect(html).toContain("https://thepaymentsnerd.co/unsubscribe?token=t");
+    expect(html).toContain("wednesday 16 dec");
     expect(html).not.toMatch(/\.…|…\./);
+  });
+
+  it("renders the fact card from a dated curiosity", async () => {
+    const html = await generateDailyNewsletterEmail({
+      ...base,
+      layout: "console",
+      curiosity: inlineCuriosity,
+    });
+    expect(html).toContain("1974");
+    expect(html).toContain("52 years ago");
+    expect(html).toContain("ACH rules began carrying standardized remittance information.");
+    expect(html).toMatch(/Nacha\s*(?:<!-- -->)?\s*↗/);
   });
 });
