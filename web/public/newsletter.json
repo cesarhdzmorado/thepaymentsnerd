@@ -1,64 +1,78 @@
 {
   "news": [
     {
-      "title": "Ramp\u2019s $3 Billion Raise Adds Firepower as Its Payments Business Grows",
-      "body": "Ramp raised $3 billion in primary financing as its valuation nearly doubled in six months, alongside disclosed growth in payment volume, customers and revenue. The funding gives Ramp more capital to expand its software portfolio around an already-growing payments business. The next test is whether that expansion sustains payment-volume growth and delivers revenue against its year-end target.",
+      "title": "Block\u2019s $964 Million AML Penalty Puts Compliance Control Failures in Focus",
+      "body": "Block admitted criminal conduct and agreed to a $964 million penalty and a three-year deferred prosecution agreement over anti-money-laundering failures. The settlement makes control governance\u2014not just transaction-monitoring technology\u2014a central issue for payment platforms. Compliance teams have concrete questions to test: who can disable controls, who approves exceptions, and whether terminated customers can return through linked accounts.",
       "source": {
-        "name": "TechCrunch",
-        "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"
+        "name": "DOJ",
+        "url": "https://www.justice.gov/opa/pr/block-inc-agrees-964m-penalty-following-anti-money-laundering-compliance-failures-resulted"
       }
     },
     {
-      "title": "HKEX Adds Digital Payments Ahead of Planned Longer Derivatives Trading Hours",
-      "body": "HKEX and HKMA launched a digital payment option for derivatives after-hours trading. The operational launch gives market participants another payment route ahead of a planned March 2027 extension of after-hours trading, which remains subject to regulatory approval and market readiness. Participant registration and actual uptake will show how much of the market incorporates the option into its trading workflows.",
+      "title": "PSD3 Follow-Up Details Implementation Windows for Fraud Refunds and Licensing Changes",
+      "body": "Following Parliament\u2019s December 15 adoption of PSD3 and the PSR, Stibbe details the implementation timetable: most PSR requirements apply 21 months after entry into force, with certain verification and institutional transitions receiving 27 months. Its analysis also clarifies that impersonation refunds do not create a general reimbursement right for investment or romance scams. Banks and payment firms can separate their fraud, verification and licensing workstreams around those windows, while tracking Official Journal publication and EBA technical standards.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/pressarticle/111977/hkex-and-hkma-launch-digital-payments-option-for-derivatives-after-hours-trading"
+        "name": "Stibbe",
+        "url": "https://www.stibbe.com/publications-and-insights/what-changes-now-that-the-european-parliament-has-adopted-psd3-and-the"
       }
     },
     {
-      "title": "Klarna\u2019s $16 Million FTC Settlement Puts Buyer Protection Claims Under Scrutiny",
-      "body": "Klarna agreed to pay $16 million to settle an FTC case alleging it falsely represented that every purchase carried buyer protection. The case makes the gap between checkout promises and actual protection a concrete financial risk for BNPL providers. For Klarna, the operational test now runs through protection disclosures, refund completion times and whether customers retain installment obligations after returning merchandise.",
+      "title": "Senate Cyber Hearing Puts Bank Examinations and Post-Quantum Preparation in Focus",
+      "body": "US senators questioned regulators about banks\u2019 cyber preparedness, with testimony covering resumed examinations, patching and post-quantum preparation. The supervisory discussion reaches across banks and their technology dependencies, rather than a single institution\u2019s security programme. Bank security teams can use examination communications and remediation expectations to prioritise work; the hearing established no new mandatory cryptographic migration date.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48906/klarna-pays-16m-to-settle-ftc-buyer-protection-case"
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/senators-press-regulators-on-banks-cyber-preparedness/886135/"
       }
     },
     {
-      "title": "Google Gives Gemini Purchasing Power, Raising Questions About Payment Controls",
-      "body": "Google added purchasing capability to its revamped Gemini agent, extending its role from assistance into commerce. That brings delegated purchase decisions into the checkout process, making user approval and responsibility for erroneous orders practical questions for merchants and payment providers. Merchant availability, credential handling and spending controls are the next details that determine where the capability can work safely.",
+      "title": "Fintechs Seek Cheaper Bank Due Diligence Without Removing Banks\u2019 Legal Responsibilities",
+      "body": "Fintechs used comment letters on proposed third-party risk-management guidance to seek lower costs for winning bank business. The debate concerns how banks assess suppliers, not a transfer of banks\u2019 existing legal responsibilities to fintech partners. The consequential details in the final guidance will be its treatment of independent certifications, audit rights, subcontractors and data-access relationships.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48907/googles-revamped-gemini-agent-gets-purchasing-power"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/legal/bank-regulation/2026/fintechs-want-to-cut-the-cost-of-winning-bank-business/"
       }
     },
     {
-      "title": "Airtel Money and TerraPay Connect Cross-Border Wallet Payments Across Six Markets",
-      "body": "Airtel Money and TerraPay launched a cross-border mobile money service across six African markets using TerraPay\u2019s Xend wallet-interoperability network. The launch extends cross-border payment functionality through mobile wallets rather than requiring customers to leave those services. Its competitiveness against existing remittance options depends on the available sending-and-receiving corridors, transaction limits, FX spreads and completion rates\u2014not the market count alone.",
+      "title": "U.S. Bank Completes First Stablecoin Fund Subscription, Adds Optional USDC Distributions",
+      "body": "U.S. Bank completed its first stablecoin-enabled fund subscription and reported an optional USDC distribution capability. The transaction connects stablecoins with a traditional investment workflow, but establishes neither recurring usage nor demonstrated cost savings. Fund managers and treasury teams evaluating the service have specific benchmarks to request next: repeat transaction values, conversion charges, processing times and actual distribution usage.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/pressarticle/111981/airtel-money-and-terrapay-launch-cross-border-mobile-money-service-across-six-african-markets"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/cryptocurrency/2026/u-s-bank-connects-stablecoins-with-traditional-investment-products/"
       }
     }
   ],
-  "perspective": "Payment access and control lead today as HKEX adds an after-hours option and Google gives Gemini purchasing capability.",
+  "perspective": "Block\u2019s AML settlement and PSD3 implementation details put compliance controls, fraud obligations and bank oversight at the center of today\u2019s payments agenda.",
   "curiosity": {
-    "text": "In 1968, the U.S. Federal Reserve Bank of San Francisco tested a computer-based system called the Special Computerized Delivery (SCD) service to speed the exchange of checks between banks. It was an early experiment in automating payment clearing\u2014long before electronic check images became commonplace. Source: Federal Reserve History, \u201cThe Fed\u2019s Role in the Payment System\u201d \u2014 https://www.federalreservehistory.org/essays/feds-role-in-the-payment-system"
+    "text": "In the 1970s, U.S. banks developed positive pay to help businesses catch check fraud: companies sent their banks lists of issued checks, and banks flagged presented checks that didn\u2019t match. The idea is an early example of using payment data to verify a transaction before paying it\u2014not merely investigating after a loss."
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "fundraising",
-      "company": "Coinflow",
-      "description": "Raises $42 million in an HSG-led strategic round.",
-      "source_url": "https://coinflow.cash/blog/42m-strategic-round/"
+      "company": "Yonder",
+      "description": "Raises \u00a338 million as it considers international expansion.",
+      "source_url": "https://sifted.eu/articles/credit-card-fintech-yonder-raises-38m-in-fresh-funding-round-as-it-eyes-international-expansion/"
     },
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "Revolut",
-      "description": "Begins rolling out five credit cards in the UK.",
-      "source_url": "https://sifted.eu/articles/revolut-launches-credit-cards-in-the-uk/"
+      "company": "U.S. Bank",
+      "description": "Completes its first live USDC-enabled institutional fund subscription.",
+      "source_url": "https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bank-completes-its-first-stablecoin-enabled-fund-subscription.html"
+    },
+    {
+      "flag": "\ud83c\udde7\ud83c\uddf7",
+      "type": "product",
+      "company": "EBANX",
+      "description": "Partners with Booking.com to offer installment payments to Brazilian travelers.",
+      "source_url": "https://www.pymnts.com/transportation/travel-payments/2026/booking-com-taps-ebanx-to-offer-installment-payments-in-brazil/"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Mercantile",
+      "description": "Launches Michigan lawyers\u2019 business card, issued by Celtic Bank on American Express.",
+      "source_url": "https://www.pymnts.com/credit-cards/2026/american-express-and-mercantile-launch-business-card-for-michigan-law-firms/"
     }
   ]
 }
