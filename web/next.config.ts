@@ -28,6 +28,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The issue social card reads its font and wordmark from web/fonts at
+  // runtime. Those reads are not traced automatically, so without this the
+  // files are missing from the deployed function and the image returns 500.
+  outputFileTracingIncludes: {
+    "/issues/*/opengraph-image": ["./fonts/**/*"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
