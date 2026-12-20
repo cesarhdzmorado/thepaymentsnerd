@@ -159,8 +159,8 @@ current_trends:
       - "Featurespace"
     watch_for: "Detection performance after acquisitions such as BioCatch; breach scope and customer compensation; payee-verification coverage on new schemes; false-positive cost; and liability after account takeover."
 
-    momentum: 53
-    confidence: 53
+    momentum: 64
+    confidence: 89
     effective_priority: 8
   - name: "Real-Time Payments & Cross-Border Infrastructure"
     weight: 8
@@ -181,7 +181,7 @@ current_trends:
       - "Airwallex"
     watch_for: "Active usage and recurring-payment functionality; UPI and Pix expansion, counted on plain Pix as well as Pix Automático; payment-system interoperability; instant-payment rules; cross-border speed and cost by corridor; and bank or fintech multi-rail orchestration. ISO 20022 counts only when an edition shows a real cutover, which this window did not."
 
-    momentum: 64
+    momentum: 35
     confidence: 63
     effective_priority: 8
   - name: "Stablecoins, Tokenized Money & Settlement"
@@ -203,9 +203,9 @@ current_trends:
       - "PayPal"
     watch_for: "Production volumes and recurring use cases; issuer licensing; bank deposit tokens versus nonbank stablecoins; stablecoin-funded cards; merchant adoption; reserve economics; settlement costs; and integration with or displacement of traditional rails."
 
-    momentum: 63
+    momentum: 78
     confidence: 90
-    effective_priority: 8
+    effective_priority: 9
   - name: "Banking Licences, Regulation & Market Access"
     weight: 7
     last_reviewed: "2026-12-15"
@@ -223,11 +223,30 @@ current_trends:
       - "Nubank"
       - "Monzo"
       - "Checkout.com"
-    watch_for: "Approval versus operational launch; capital and compliance requirements; supervisory reviews; national expansion; US charter applications; EU payments legislation; cross-border licensing; and effects on profitability and competitive barriers."
+    watch_for: "Track licence approval versus operational launch, conditional requirements, and abandoned applications; assess how capital, compliance, and supervisory engagement affect product scope, expansion timing, and competitive access."
 
-    momentum: 64
-    confidence: 83
+    momentum: 92
+    confidence: 90
+    effective_priority: 9
+  - name: "Digital Euro & Retail CBDC"
+    weight: 7
+    last_reviewed: "2026-12-15"
+    added: "2026-12-15"
+    status: active
+    description: "The digital euro is a retail central-bank money project. It is not a stablecoin and it is not an existing instant-payment rail. Political agreement, scheme standards, and national build-out are advancing, while the ECB has not taken an issuance decision. Judge progress by the legal text, holding limits, fees, and bank distribution duties rather than by pilot dates."
+    signals:
+      - "digital euro"
+      - "digital-euro"
+      - "cash acceptance"
+    companies_to_watch:
+      - "ECB"
+      - "Bancomat"
+      - "Nexi"
+      - "European Payments Council"
+    watch_for: "Issuance decision versus political agreement; holding limits and fees; cash-acceptance rules; QR and payee-verification standards reused by the scheme; national infrastructure duties; and whether retail use, once live, displaces cards or cash."
     effective_priority: 7
+    momentum: 45
+    confidence: 63
   - name: "Digital Wallets & Checkout Competition"
     weight: 7
     last_reviewed: "2026-12-15"
@@ -246,25 +265,8 @@ current_trends:
       - "Stripe"
     watch_for: "Branded-checkout growth versus overall wallet growth; online and physical-commerce adoption; measured merchant conversion; wallet monetization and funding mix; passkey adoption; distribution partnerships; and shifts from stored cards toward tokenized credentials."
 
-    momentum: 50
-    confidence: 82
-    effective_priority: 7
-  - name: "Digital Euro & Retail CBDC"
-    weight: 7
-    last_reviewed: "2026-12-15"
-    added: "2026-12-15"
-    status: active
-    description: "The digital euro is a retail central-bank money project. It is not a stablecoin and it is not an existing instant-payment rail. Political agreement, scheme standards, and national build-out are advancing, while the ECB has not taken an issuance decision. Judge progress by the legal text, holding limits, fees, and bank distribution duties rather than by pilot dates."
-    signals:
-      - "digital euro"
-      - "digital-euro"
-      - "cash acceptance"
-    companies_to_watch:
-      - "ECB"
-      - "Bancomat"
-      - "Nexi"
-      - "European Payments Council"
-    watch_for: "Issuance decision versus political agreement; holding limits and fees; cash-acceptance rules; QR and payee-verification standards reused by the scheme; national infrastructure duties; and whether retail use, once live, displaces cards or cash."
+    momentum: 29
+    confidence: 90
     effective_priority: 7
   - name: "EU/UK Payments Regulation"
     weight: 7
@@ -284,30 +286,9 @@ current_trends:
       - "European Banking Authority"
       - "Financial Conduct Authority"
     watch_for: "Publication of PSD3 and PSR in the Official Journal and entry into force; national transposition; fraud-liability and reimbursement duties for providers and online platforms; fee transparency; UK payments regulation from the FCA and the Payment Systems Regulator; and interchange or scheme-fee rulings."
-    momentum: 0
-    confidence: 0
+    momentum: 50
+    confidence: 58
     effective_priority: 7
-  - name: "Merchant Acquiring & Payment Orchestration"
-    weight: 6
-    last_reviewed: "2026-12-15"
-    added: "2026-04-26"
-    status: active
-    description: "Merchant payment providers are expanding across online acquiring, in-person acceptance, issuing, orchestration, lending, payouts, and embedded merchant banking. Unified commerce combines channels, data, and settlement while orchestration seeks better authorization performance and routing control. Economics and reliability matter more than feature breadth alone."
-    signals:
-      - "merchant acquiring"
-      - "merchant-acquiring"
-      - "payment orchestration"
-      - "unified commerce"
-    companies_to_watch:
-      - "Stripe"
-      - "Adyen"
-      - "Checkout.com"
-      - "Worldpay"
-    watch_for: "Direct acquiring expansion; online-to-POS convergence; orchestration adoption; measured authorization improvements; pricing pressure; profitability and take rates; payment optimization; and processor M&A."
-
-    momentum: 35
-    confidence: 83
-    effective_priority: 6
   - name: "Agentic Commerce & Autonomous Payments"
     weight: 6
     last_reviewed: "2026-12-15"
@@ -327,9 +308,9 @@ current_trends:
       - "Google"
     watch_for: "Production transaction volume; merchant integrations; protocol interoperability; liability for agent errors; delegated identity and approval; spending controls; agent-operated business payments; and fraud prevention."
 
-    momentum: 77
-    confidence: 83
-    effective_priority: 7
+    momentum: 57
+    confidence: 91
+    effective_priority: 6
   - name: "BNPL & Embedded Credit"
     weight: 6
     last_reviewed: "2026-12-15"
@@ -348,9 +329,30 @@ current_trends:
       - "Affirm"
       - "Block / Afterpay"
     watch_for: "Regulatory implementation; delinquencies and loss rates; funding economics; longer-term financing adoption; wallet distribution; measured merchant conversion; and embedded-capital growth."
-    momentum: 0
-    confidence: 0
-    effective_priority: 6
+    momentum: 79
+    confidence: 92
+    effective_priority: 7
+  - name: "Merchant Acquiring & Payment Orchestration"
+    weight: 6
+    last_reviewed: "2026-12-15"
+    added: "2026-04-26"
+    status: active
+    description: "Merchant payment providers are expanding across online acquiring, in-person acceptance, issuing, orchestration, lending, payouts, and embedded merchant banking. Unified commerce combines channels, data, and settlement while orchestration seeks better authorization performance and routing control. Economics and reliability matter more than feature breadth alone."
+    signals:
+      - "merchant acquiring"
+      - "merchant-acquiring"
+      - "payment orchestration"
+      - "unified commerce"
+    companies_to_watch:
+      - "Stripe"
+      - "Adyen"
+      - "Checkout.com"
+      - "Worldpay"
+    watch_for: "Direct acquiring expansion; online-to-POS convergence; orchestration adoption; measured authorization improvements; pricing pressure; profitability and take rates; payment optimization; and processor M&A."
+
+    momentum: 77
+    confidence: 55
+    effective_priority: 7
   - name: "Open Banking & Embedded Finance Infrastructure"
     weight: 6
     last_reviewed: "2026-12-15"
@@ -370,6 +372,6 @@ current_trends:
       - "Trustly"
     watch_for: "Publication and substance of a revised US data-access rule; pay-by-bank adoption; enterprise API usage; pricing and margins; embedded-finance unit economics; consolidation; and measured card substitution at checkout."
 
-    momentum: 24
+    momentum: 35
     confidence: 70
     effective_priority: 6
