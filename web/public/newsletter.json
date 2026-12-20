@@ -1,78 +1,49 @@
 {
   "news": [
     {
-      "title": "Stripe Tests Agent Referral Fees, Putting Merchant Margins Into AI Checkout",
-      "body": "Stripe is testing infrastructure that uses shared payment tokens to support merchant-negotiated referral commissions for AI shopping agents. The model gives agents a way to earn revenue from purchases while adding another cost for participating merchants. Merchants assessing the preview can compare incremental sales against commissions and returns to determine whether agent referrals generate profitable demand.",
+      "title": "Ramp\u2019s Financing Puts Payment Growth And Account Usage Under The Spotlight",
+      "body": "Crunchbase News ranked Ramp\u2019s financing among the week\u2019s largest venture rounds. The funding gives Ramp more capital to deploy, but the commercial test is whether investment translates into sustained use of its financial platform. Payment-volume growth and checking-account usage are the measures to watch, rather than treating an annualized revenue figure as full-year recognized revenue.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/stripe-lets-ai-shopping-agents-take-a-cut-of-sales/"
+        "name": "Crunchbase News",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/"
       }
     },
     {
-      "title": "Bank Cyber Examinations Put Quantum Readiness and Supplier Oversight on Agenda",
-      "body": "US banking regulators discussed resumed examinations, quantum-readiness work and third-party oversight at a Senate hearing. That places banks\u2019 own security programs and their technology suppliers within the supervisory discussion, rather than treating cyber resilience as an internal technology project. Banks can use examination communications to prioritize remediation and assign supplier responsibilities; the hearing itself established no binding industry-wide migration deadline.",
-      "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/occ-fed-fdic-banks-cybersecurity-examiners-senate-banking/886135/"
-      }
-    },
-    {
-      "title": "DOJ Debanking Findings Put Account Closure Decisions at Five Banks Under Scrutiny",
-      "body": "The US Attorney\u2019s Office released a report concerning five major banks, saying President Trump and other Americans lost financial services because of political or religious views. The findings put the grounds for denying or ending account access at the center of the dispute. Banks reviewing account-exit governance can distinguish discretionary screening criteria from AML and sanctions obligations, while tracking whether Congress translates the findings into new requirements.",
-      "source": {
-        "name": "DOJ",
-        "url": "https://www.justice.gov/usao-dc/pr/us-attorneys-office-releases-debanking-report-finding-president-trump-and-other"
-      }
-    },
-    {
-      "title": "Japan Proposes Stablecoin Reporting Relief to Address Transfers Between External Wallets",
-      "body": "Japan\u2019s ruling parties proposed easing tax reporting for trust-type stablecoins to address restrictions affecting transfers between external wallets. The proposal targets whether these instruments can circulate beyond restricted arrangements, a more consequential question for payments than issuance alone. Issuers assessing external-wallet support must first establish what lawmakers adopt and how implementing guidance treats transfers and redemption.",
+      "title": "Canton Activates Post-Quantum Signatures, Making Wallet Migration The Next Institutional Task",
+      "body": "Canton Network activated post-quantum signatures on December 19, 11 days after fast-tracking the rollout. Asset holders must move holdings to compatible wallets, so network activation does not complete the migration for institutions using it. Banks and custodians using Canton can now map their holdings against wallet compatibility and custody support to schedule the required transfers.",
       "source": {
         "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092"
+        "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221"
       }
     },
     {
-      "title": "Bunq Secures Canadian Licenses, but Customer Launch Remains the Next Milestone",
-      "body": "Bunq secured Canadian licenses and plans domestic and cross-border payments for internationally mobile customers. The permissions advance its Canadian market entry, but do not by themselves establish a live service or payment volumes. For prospective customers comparing Bunq with existing providers, the decisive details are launch availability, supported currencies, funding arrangements and actual FX pricing.",
+      "title": "FBI Warning Puts Fake Recruitment Inside Crypto Firms\u2019 Security Control Perimeter",
+      "body": "The FBI warned that TraderTraitor used a fake company, recruitment approaches and malicious coding tests to target crypto firms. The campaign makes hiring workflows and developer devices an entry point into businesses handling digital assets. Crypto custodians and payment firms can address that exposure through recruiter verification, isolated coding-test environments and tighter privileged-access controls.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080"
+      }
+    },
+    {
+      "title": "Warner Bros. Discovery Deploys Seven AI Agents To Handle Invoice Exceptions",
+      "body": "Warner Bros. Discovery is using seven AI agents for production invoice-exception handling, according to newly published AWS case-study results reported by PYMNTS. The deployment puts AI into a specific accounts-payable workflow; recommendation acceptance does not establish accuracy or autonomous payment execution. Finance teams evaluating similar deployments can compare resolution times, erroneous recommendations and payment delays before expanding agent permissions.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/banking/2026/european-neobank-bunq-secures-canadian-licenses-to-target-cross-border-users/"
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/warner-bros-discovery-hands-invoice-errors-seven-ai-agents/"
+      }
+    },
+    {
+      "title": "Uber And Illumia Plan To Extend Campus Funds Into Meals And Rides",
+      "body": "Uber and Illumia announced a partnership on December 18 to let students spend campus funds on meals and rides, with rollout planned for 2027. The arrangement would extend campus-payment balances into Uber services, although campus participation and eligible balance categories determine its actual reach. For campus payment providers, the next implementation questions are which institutions commit, how transactions settle and which purchases qualify.",
+      "source": {
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/partnerships/2026/uber-and-illumia-to-enable-students-to-spend-campus-funds-on-meals-and-rides/"
       }
     }
   ],
-  "perspective": "Stripe\u2019s agent-fee tests and DOJ debanking findings put payment economics, account access and control at the center of today\u2019s agenda.",
+  "perspective": "Ramp\u2019s financing and Canton\u2019s security rollout put capital deployment, payment workflows and infrastructure readiness at the center of today\u2019s agenda.",
   "curiosity": {
-    "text": "In 1992, the U.S. Treasury began using the Treasury Financial Communications System to send payment instructions electronically between federal agencies and financial institutions, replacing slower paper-based processes for many government transactions. It shows how payment modernization often starts behind the scenes, with better instructions and coordination rather than a new way for consumers to pay."
+    "text": "In 1983, the U.S. Postal Service introduced ZIP+4, adding four digits to ZIP codes to help sort mail more precisely\u2014including checks and other payment documents moving through the postal system. The same address data that speeds delivery can also reduce misdirected payments and returned mail."
   },
-  "whats_hot": [
-    {
-      "flag": "\ud83c\uddf3\ud83c\uddf1",
-      "type": "expansion",
-      "company": "bunq",
-      "description": "Secured Canadian MSB and PSP registrations for planned payments operations.",
-      "source_url": "https://press.bunq.com/releases/278591-bunq-gets-first-green-light-for-canada"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Byline Bancorp",
-      "description": "Agreed to acquire FNBC\u2019s parent in a $66.5 million all-stock transaction.",
-      "source_url": "https://www.bankingdive.com/news/byline-fnbc-66-million-acquisition-10-billion-assets-paracchini-chicago-illinois-wealth/886317/"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Illumia / Uber",
-      "description": "Announced campus-fund payments integration for Uber rides and Uber Eats, targeting 2027 launches.",
-      "source_url": "https://illumiatech.com/about/news-press/2026/12/16/uber-and-illumia-partner-to-advance-innovation-in-campus-dining-and-mobility"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Fiserv",
-      "description": "Announced a post-quantum security practice initially serving existing bank and credit-union clients.",
-      "source_url": "https://www.pymnts.com/news/banking/2026/fiserv-forms-security-unit-to-help-banks-combat-cybersecurity-threats/"
-    }
-  ]
+  "whats_hot": []
 }
