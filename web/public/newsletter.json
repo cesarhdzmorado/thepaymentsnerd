@@ -1,49 +1,57 @@
 {
   "news": [
     {
-      "title": "Ramp\u2019s Financing Puts Payment Growth And Account Usage Under The Spotlight",
-      "body": "Crunchbase News ranked Ramp\u2019s financing among the week\u2019s largest venture rounds. The funding gives Ramp more capital to deploy, but the commercial test is whether investment translates into sustained use of its financial platform. Payment-volume growth and checking-account usage are the measures to watch, rather than treating an annualized revenue figure as full-year recognized revenue.",
-      "source": {
-        "name": "Crunchbase News",
-        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/"
-      }
-    },
-    {
-      "title": "Canton Activates Post-Quantum Signatures, Making Wallet Migration The Next Institutional Task",
-      "body": "Canton Network activated post-quantum signatures on December 19, 11 days after fast-tracking the rollout. Asset holders must move holdings to compatible wallets, so network activation does not complete the migration for institutions using it. Banks and custodians using Canton can now map their holdings against wallet compatibility and custody support to schedule the required transfers.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221"
-      }
-    },
-    {
-      "title": "FBI Warning Puts Fake Recruitment Inside Crypto Firms\u2019 Security Control Perimeter",
-      "body": "The FBI warned that TraderTraitor used a fake company, recruitment approaches and malicious coding tests to target crypto firms. The campaign makes hiring workflows and developer devices an entry point into businesses handling digital assets. Crypto custodians and payment firms can address that exposure through recruiter verification, isolated coding-test environments and tighter privileged-access controls.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080"
-      }
-    },
-    {
-      "title": "Warner Bros. Discovery Deploys Seven AI Agents To Handle Invoice Exceptions",
-      "body": "Warner Bros. Discovery is using seven AI agents for production invoice-exception handling, according to newly published AWS case-study results reported by PYMNTS. The deployment puts AI into a specific accounts-payable workflow; recommendation acceptance does not establish accuracy or autonomous payment execution. Finance teams evaluating similar deployments can compare resolution times, erroneous recommendations and payment delays before expanding agent permissions.",
+      "title": "AI-Powered Card Skimming Puts Merchant Checkout Security Back on the Agenda",
+      "body": "PYMNTS reports a resurgence in AI-powered card-skimming attacks, drawing on InfoHawk findings and merchant fraud-management research. For ecommerce merchants and acquirers, payment-page security remains a direct concern for card-data exposure and incident response. Review payment-page monitoring and supplier access, with clear procedures for identifying affected transaction periods and coordinating customer notifications.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/warner-bros-discovery-hands-invoice-errors-seven-ai-agents/"
+        "url": "https://www.pymnts.com/cybersecurity/2026/credit-card-skimmer-attacks-make-ai-powered-comeback/"
       }
     },
     {
-      "title": "Uber And Illumia Plan To Extend Campus Funds Into Meals And Rides",
-      "body": "Uber and Illumia announced a partnership on December 18 to let students spend campus funds on meals and rides, with rollout planned for 2027. The arrangement would extend campus-payment balances into Uber services, although campus participation and eligible balance categories determine its actual reach. For campus payment providers, the next implementation questions are which institutions commit, how transactions settle and which purchases qualify.",
+      "title": "Senate Confirms CFPB Leadership as Banks Await New Data-Access Rules",
+      "body": "The US Senate confirmed appointments to financial regulatory agencies, including a new CFPB director. For banks and open-banking providers, the appointment puts leadership in place while consumer-data access rules remain under reconsideration; confirmation itself does not settle access rights or pricing. The revised proposal and subsequent supervisory decisions are the next concrete tests, particularly whether banks may charge for consumer-authorised access.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/partnerships/2026/uber-and-illumia-to-enable-students-to-spend-campus-funds-on-meals-and-rides/"
+        "name": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-20/us-senate-confirms-new-wall-street-regulators-cfpb-director"
+      }
+    },
+    {
+      "title": "Equifax Fine Puts Delegated Access to Consumer Credit Data Under Scrutiny",
+      "body": "The FCA fined Equifax \u00a3781,000 after it allowed an unregulated overseas business to access consumer credit information without adequately validating its authority. The case makes delegated-access checks a concrete compliance issue for credit-reference agencies, rather than simply a contractual onboarding step. Agencies should verify authority directly with the purported regulated principal before granting access; the FCA identified fraud and identity-theft risks, not established losses for every consumer searched.",
+      "source": {
+        "name": "FCA",
+        "url": "https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data"
+      }
+    },
+    {
+      "title": "Barclays\u2019 US Transaction Banking Plans Put Corporate Payment Relationships in Play",
+      "body": "Barclays is preparing to expand its US transaction-banking business, Bloomberg reports. The planned expansion would give corporate treasurers another option for payments and cash management, although preparations do not establish live product availability. Treasurers evaluating a switch can use implementation capacity and support for multinational account structures to test the offering before committing payment flows.",
+      "source": {
+        "name": "Bloomberg",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-17/barclays-transaction-banking-business-us-payments-cash-management-trade-finance"
+      }
+    },
+    {
+      "title": "Kakao Pay and Coinbase Pursue Won Stablecoins, Moving Beyond Dollar Tokens",
+      "body": "Kakao Pay and Coinbase are partnering on a won-backed stablecoin initiative, Reuters reports. The partnership brings a payments company and a major crypto platform together around local-currency digital money, but it does not establish a live payment service. Issuer identity, licensing, reserve custody and redemption terms are the next milestones; recurring payment usage and corridor-level costs will determine its commercial relevance.",
+      "source": {
+        "name": "Reuters",
+        "url": "https://www.reuters.com/world/asia-pacific/south-koreas-kakao-pay-partners-with-coinbase-won-backed-stablecoin-initiative-2026-12-21/"
       }
     }
   ],
-  "perspective": "Ramp\u2019s financing and Canton\u2019s security rollout put capital deployment, payment workflows and infrastructure readiness at the center of today\u2019s agenda.",
+  "perspective": "Equifax\u2019s fine and the CFPB leadership confirmation put data access and oversight alongside checkout security, corporate banking expansion and stablecoin development.",
   "curiosity": {
-    "text": "In 1983, the U.S. Postal Service introduced ZIP+4, adding four digits to ZIP codes to help sort mail more precisely\u2014including checks and other payment documents moving through the postal system. The same address data that speeds delivery can also reduce misdirected payments and returned mail."
+    "text": "In 1971, the U.S. Postal Service and Treasury introduced the Postal Money Order Verification System, using a centralized computer to help postal clerks verify money orders and reduce fraud. It brought real-time fraud checks to a paper payment instrument well before online banking became common."
   },
-  "whats_hot": []
+  "whats_hot": [
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Visa",
+      "description": "Plans to remove Traditional Rewards\u2019 prescribed points requirement in April 2027.",
+      "source_url": "https://www.pymnts.com/credit-cards/2026/visa-bets-on-entry-level-credit-for-its-next-wave-of-growth/"
+    }
+  ]
 }
