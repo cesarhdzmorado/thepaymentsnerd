@@ -4,6 +4,8 @@ import { perspectiveLead } from "@/lib/perspective";
 import { dealAmount, dealRegions, flagToCode } from "@/lib/deals";
 import { stripInternalNotes } from "@/lib/internalNotes";
 import { ensureHttps } from "@/lib/publicationNames";
+import type { StoryTrend } from "@/lib/trends";
+import { TrendPills } from "@/components/trends/TrendPills";
 import { DealsTicker } from "./DealsTicker";
 
 export interface Source {
@@ -147,10 +149,12 @@ export function LeadPanel({
   story,
   total,
   id,
+  trends,
 }: {
   story: NewsItem;
   total: number;
   id?: string;
+  trends?: StoryTrend[];
 }) {
   const clean = cleanStory(story);
   return (
@@ -169,14 +173,17 @@ export function LeadPanel({
         <p className="mt-4 font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
           {clean.body}
         </p>
-        <a
-          href={ensureHttps(clean.source.url)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] font-medium leading-none text-[var(--link)] underline decoration-1 underline-offset-4"
-        >
-          read the source ↗
-        </a>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5">
+          <a
+            href={ensureHttps(clean.source.url)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] font-medium leading-none text-[var(--link)] underline decoration-1 underline-offset-4"
+          >
+            read the source ↗
+          </a>
+          <TrendPills trends={trends} />
+        </div>
       </div>
     </article>
   );
@@ -216,9 +223,11 @@ export function SubscribePanel({
 function StoryRow({
   story,
   index,
+  trends,
 }: {
   story: NewsItem;
   index: number;
+  trends?: StoryTrend[];
 }) {
   const clean = cleanStory(story);
   return (
@@ -230,14 +239,17 @@ function StoryRow({
         <h2 className="mb-2 font-mono text-[17px] font-semibold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)]">
           {clean.title}
         </h2>
-        <a
-          href={ensureHttps(clean.source.url)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center py-3 font-mono text-[12px] leading-snug text-[var(--muted)] hover:text-[var(--link)]"
-        >
-          src: {clean.source.name} ↗
-        </a>
+        <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <a
+            href={ensureHttps(clean.source.url)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center py-3 font-mono text-[12px] leading-snug text-[var(--muted)] hover:text-[var(--link)]"
+          >
+            src: {clean.source.name} ↗
+          </a>
+          <TrendPills trends={trends} />
+        </div>
       </div>
     </div>
   );
@@ -246,9 +258,12 @@ function StoryRow({
 export function StoryList({
   stories,
   total,
+  trends,
 }: {
   stories: NewsItem[];
   total: number;
+  /** Trend links per story, in the order of `stories`. */
+  trends?: StoryTrend[][];
 }) {
   if (stories.length === 0) return null;
   const start = total - stories.length + 1;
@@ -264,7 +279,7 @@ export function StoryList({
       </div>
       <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
         {stories.map((story, index) => (
-          <StoryRow key={story.title} story={story} index={start + index} />
+          <StoryRow key={story.title} story={story} index={start + index} trends={trends?.[index]} />
         ))}
       </div>
     </section>
@@ -311,9 +326,12 @@ function SectionHead({ title, meta }: { title: string; meta?: ReactNode }) {
 export function StoryDrawer({
   stories,
   total,
+  trends,
 }: {
   stories: NewsItem[];
   total: number;
+  /** Trend links per story, in the order of `stories`. */
+  trends?: StoryTrend[][];
 }) {
   if (stories.length === 0) return null;
   const start = total - stories.length + 1;
@@ -329,40 +347,43 @@ export function StoryDrawer({
           const clean = cleanStory(story);
           const n = pad(start + index);
           return (
-            <details
-              key={clean.title}
-              id={`story-${n}`}
-              className="tpn-row group scroll-mt-24 border-t border-[var(--border)] first:border-t-0"
-            >
-              <summary className="grid cursor-pointer grid-cols-[36px_minmax(0,1fr)_18px] items-baseline gap-4 px-[18px] py-4 md:grid-cols-[56px_minmax(0,1fr)_180px_24px] md:px-6 md:py-[18px]">
-                <span className="font-mono text-[length:var(--fs-label)] text-[var(--accent)]">{n}</span>
-                <span className="font-mono text-[17px] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-hover)]">
-                  {clean.title}
-                </span>
-                <span className="hidden text-right font-mono text-[12px] text-[var(--muted)] md:block">
-                  {clean.source.name}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="tpn-row__glyph text-right font-mono text-[var(--muted)] transition-transform"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="px-[18px] pb-[18px] pl-[70px] md:px-6 md:pb-[22px] md:pl-[96px]">
-                <p className="max-w-[68ch] font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
-                  {clean.body}
-                </p>
-                <a
-                  href={ensureHttps(clean.source.url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--link)] underline decoration-1 underline-offset-4"
-                >
-                  read the source ↗
-                </a>
-              </div>
-            </details>
+            <div key={clean.title} className="border-t border-[var(--border)] first:border-t-0">
+              <details
+                id={`story-${n}`}
+                className="tpn-row group scroll-mt-24"
+              >
+                <summary className="grid cursor-pointer grid-cols-[36px_minmax(0,1fr)_18px] items-baseline gap-4 px-[18px] py-4 md:grid-cols-[56px_minmax(0,1fr)_180px_24px] md:px-6 md:py-[18px]">
+                  <span className="font-mono text-[length:var(--fs-label)] text-[var(--accent)]">{n}</span>
+                  <span className="font-mono text-[17px] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-hover)]">
+                    {clean.title}
+                  </span>
+                  <span className="hidden text-right font-mono text-[12px] text-[var(--muted)] md:block">
+                    {clean.source.name}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="tpn-row__glyph text-right font-mono text-[var(--muted)] transition-transform"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="px-[18px] pb-[18px] pl-[70px] md:px-6 md:pb-[22px] md:pl-[96px]">
+                  <p className="max-w-[68ch] font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
+                    {clean.body}
+                  </p>
+                  <a
+                    href={ensureHttps(clean.source.url)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--link)] underline decoration-1 underline-offset-4"
+                  >
+                    read the source ↗
+                  </a>
+                </div>
+              </details>
+              {/* Beside the row, not in its <summary>: a link there would sit inside a button. */}
+              <TrendPills trends={trends?.[index]} className="-mt-3 pb-2 pl-[70px] pr-[18px] md:pl-[96px] md:pr-6" />
+            </div>
           );
         })}
       </div>

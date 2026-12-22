@@ -26,6 +26,7 @@ import { SubscribeForm } from "@/components/SubscribeForm";
 import { sanitizeNewsletterContent, stripInternalNotes } from "@/lib/internalNotes";
 import { getPublishedIssueCount } from "@/lib/issueCount";
 import { getLatestNewsletter, getNewsletterByDate } from "@/lib/newsletters";
+import { loadStoryTrends } from "@/lib/trendArchive";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -128,6 +129,7 @@ export default async function HomePage({
   }
 
   const stories = newsletter.content.news ?? [];
+  const trends = await loadStoryTrends(stories);
   const heroStory = stories.length > 0 ? stories[0] : null;
   const quickHits = stories.length > 1 ? stories.slice(1) : [];
   const storyId = (index: number) => `story-${String(index + 1).padStart(2, "0")}`;
@@ -164,7 +166,7 @@ export default async function HomePage({
 
         <div className="mt-7 grid items-start gap-4 sm:mt-9 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-6">
           {heroStory ? (
-            <LeadPanel id={storyId(0)} story={heroStory} total={stories.length} />
+            <LeadPanel id={storyId(0)} story={heroStory} total={stories.length} trends={trends[0]} />
           ) : (
             <div />
           )}
@@ -175,7 +177,7 @@ export default async function HomePage({
           </SubscribePanel>
         </div>
 
-        <StoryDrawer stories={quickHits} total={stories.length} />
+        <StoryDrawer stories={quickHits} total={stories.length} trends={trends.slice(1)} />
         <CuriosityPanel
           curiosity={newsletter.content.curiosity}
           now={new Date(`${newsletter.publication_date}T12:00:00Z`)}

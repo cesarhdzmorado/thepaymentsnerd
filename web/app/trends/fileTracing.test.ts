@@ -14,7 +14,7 @@ describe("trend route assets", () => {
     for (const file of ["../ai/config.yml", "../ai/calendar.yml"]) {
       expect(existsSync(path.join(web, file))).toBe(true);
       expect(readFileSync(path.join(web, "lib/trendArchive.ts"), "utf-8")).toContain(file);
-      for (const route of ["/trends", "/trends/*", "/trends/opengraph-image", "/trends/*/opengraph-image", "/api/search", "/sitemap.xml"]) {
+      for (const route of ["/", "/issues/*", "/trends", "/trends/*", "/trends/opengraph-image", "/trends/*/opengraph-image", "/api/search", "/sitemap.xml"]) {
         expect(includes[route]).toContain(file);
       }
     }
