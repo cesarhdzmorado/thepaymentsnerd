@@ -7,7 +7,8 @@ vi.mock("@/lib/trendArchive", () => ({ getTrendArchive }));
 import { buildSearchIndex, buildTrendArchive, normalizeIssue } from "@/lib/trends";
 import { GET } from "./route";
 
-const get = (query: string) => GET(new NextRequest(`https://example.com/api/search${query}`));
+const get = (query: string, ip?: string) =>
+  GET(new NextRequest(`https://example.com/api/search${query}`, ip ? { headers: { "x-forwarded-for": `${ip}, 10.0.0.1` } } : undefined));
 
 describe("GET /api/search", () => {
   beforeEach(() => {
@@ -41,5 +42,26 @@ describe("GET /api/search", () => {
     expect(response.status).toBe(503);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(JSON.stringify(await response.json())).not.toContain("password");
+  });
+
+  it("limits each address to 60 searches a minute", async () => {
+    vi.useFakeTimers({ now: new Date("2026-12-22T09:00:00Z") });
+    try {
+      for (let i = 0; i < 60; i += 1) expect((await get(`?q=pix${i}`, "203.0.113.7")).status).toBe(200);
+      getTrendArchive.mockClear();
+
+      const limited = await get("?q=another", "203.0.113.7");
+      expect(limited.status).toBe(429);
+      expect(limited.headers.get("cache-control")).toBe("no-store");
+      expect(limited.headers.get("retry-after")).toBe("60");
+      expect(await limited.json()).toMatchObject({ ok: false });
+      expect(getTrendArchive).not.toHaveBeenCalled();
+
+      expect((await get("?q=pix", "203.0.113.8")).status).toBe(200);
+      vi.advanceTimersByTime(60_000);
+      expect((await get("?q=pix", "203.0.113.7")).status).toBe(200);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
