@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import { useSearchParams } from "next/navigation";
 import { track } from "@vercel/analytics";
 import { CheckCircle2, AlertCircle, Loader2, Copy, Share2 } from "lucide-react";
+import { attributedSource } from "@/lib/attribution";
 import { Button, LinkButton, Input, cardClasses } from "./ui";
 import { TurnstileWidget, TURNSTILE_SITE_KEY } from "./TurnstileWidget";
 
@@ -39,7 +40,7 @@ function ShareLink({
 }
 
 export function SubscribeForm({
-  source = "homepage",
+  source: formSource = "homepage",
   idPrefix = "subscribe",
   variant = "panel",
 }: {
@@ -48,6 +49,8 @@ export function SubscribeForm({
   variant?: "panel" | "bar";
 }) {
   const searchParams = useSearchParams();
+  // A tagged link (?utm_source=x&utm_campaign=share_story) outranks the form's own name.
+  const source = attributedSource(searchParams, formSource);
 
   const subscribedFlag = searchParams.get("subscribed");
   const unsubscribedFlag = searchParams.get("unsubscribed");

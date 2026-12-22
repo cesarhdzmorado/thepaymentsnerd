@@ -5,6 +5,7 @@ import { dealAmount, dealRegions, flagToCode } from "@/lib/deals";
 import { stripInternalNotes } from "@/lib/internalNotes";
 import { ensureHttps } from "@/lib/publicationNames";
 import type { StoryTrend } from "@/lib/trends";
+import { ShareCardLink } from "@/components/share/ShareCardLink";
 import { TrendPills } from "@/components/trends/TrendPills";
 import { DealsTicker } from "./DealsTicker";
 
@@ -150,11 +151,14 @@ export function LeadPanel({
   total,
   id,
   trends,
+  issueDate,
 }: {
   story: NewsItem;
   total: number;
   id?: string;
   trends?: StoryTrend[];
+  /** The published issue, for the share card link. No date, no link. */
+  issueDate?: string;
 }) {
   const clean = cleanStory(story);
   return (
@@ -174,14 +178,17 @@ export function LeadPanel({
           {clean.body}
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-5">
-          <a
-            href={ensureHttps(clean.source.url)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] font-medium leading-none text-[var(--link)] underline decoration-1 underline-offset-4"
-          >
-            read the source ↗
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5">
+            <a
+              href={ensureHttps(clean.source.url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] font-medium leading-none text-[var(--link)] underline decoration-1 underline-offset-4"
+            >
+              read the source ↗
+            </a>
+            {issueDate ? <ShareCardLink target={{ kind: "story", date: issueDate, story: 1 }} subject={clean.title} /> : null}
+          </div>
           <TrendPills trends={trends} />
         </div>
       </div>
@@ -224,10 +231,12 @@ function StoryRow({
   story,
   index,
   trends,
+  issueDate,
 }: {
   story: NewsItem;
   index: number;
   trends?: StoryTrend[];
+  issueDate?: string;
 }) {
   const clean = cleanStory(story);
   return (
@@ -240,14 +249,17 @@ function StoryRow({
           {clean.title}
         </h2>
         <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <a
-            href={ensureHttps(clean.source.url)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center py-3 font-mono text-[12px] leading-snug text-[var(--muted)] hover:text-[var(--link)]"
-          >
-            src: {clean.source.name} ↗
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5">
+            <a
+              href={ensureHttps(clean.source.url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center py-3 font-mono text-[12px] leading-snug text-[var(--muted)] hover:text-[var(--link)]"
+            >
+              src: {clean.source.name} ↗
+            </a>
+            {issueDate ? <ShareCardLink target={{ kind: "story", date: issueDate, story: index }} subject={clean.title} /> : null}
+          </div>
           <TrendPills trends={trends} />
         </div>
       </div>
@@ -259,11 +271,14 @@ export function StoryList({
   stories,
   total,
   trends,
+  issueDate,
 }: {
   stories: NewsItem[];
   total: number;
   /** Trend links per story, in the order of `stories`. */
   trends?: StoryTrend[][];
+  /** The published issue, for the share card links. No date, no links. */
+  issueDate?: string;
 }) {
   if (stories.length === 0) return null;
   const start = total - stories.length + 1;
@@ -279,7 +294,7 @@ export function StoryList({
       </div>
       <div className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
         {stories.map((story, index) => (
-          <StoryRow key={story.title} story={story} index={start + index} trends={trends?.[index]} />
+          <StoryRow key={story.title} story={story} index={start + index} trends={trends?.[index]} issueDate={issueDate} />
         ))}
       </div>
     </section>
@@ -327,11 +342,14 @@ export function StoryDrawer({
   stories,
   total,
   trends,
+  issueDate,
 }: {
   stories: NewsItem[];
   total: number;
   /** Trend links per story, in the order of `stories`. */
   trends?: StoryTrend[][];
+  /** The published issue, for the share card links. No date, no links. */
+  issueDate?: string;
 }) {
   if (stories.length === 0) return null;
   const start = total - stories.length + 1;
@@ -371,14 +389,19 @@ export function StoryDrawer({
                   <p className="max-w-[68ch] font-sans text-[length:var(--fs-body)] leading-[var(--lh-body)] text-[var(--text-soft)]">
                     {clean.body}
                   </p>
-                  <a
-                    href={ensureHttps(clean.source.url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--link)] underline decoration-1 underline-offset-4"
-                  >
-                    read the source ↗
-                  </a>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-5">
+                    <a
+                      href={ensureHttps(clean.source.url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--link)] underline decoration-1 underline-offset-4"
+                    >
+                      read the source ↗
+                    </a>
+                    {issueDate ? (
+                      <ShareCardLink target={{ kind: "story", date: issueDate, story: start + index }} subject={clean.title} />
+                    ) : null}
+                  </div>
                 </div>
               </details>
               {/* Beside the row, not in its <summary>: a link there would sit inside a button. */}
@@ -394,10 +417,13 @@ export function StoryDrawer({
 export function CuriosityPanel({
   curiosity,
   now,
+  issueDate,
 }: {
   curiosity?: Curiosity | null;
   /** The date "years ago" counts from. Defaults to today. */
   now?: Date;
+  /** The published issue, for the share card link. No date, no link. */
+  issueDate?: string;
 }) {
   const text = curiosity?.text ? stripInternalNotes(curiosity.text).trim() : "";
   if (!text) return null;
@@ -417,22 +443,27 @@ export function CuriosityPanel({
           <p className="max-w-[60ch] font-sans text-[16px] leading-[1.65] text-[var(--text-soft)]">{fact.why}</p>
         </div>
       ) : null}
-      {fact.citation ? (
-        <p className="mt-[18px] font-mono text-[12px] text-[var(--muted)]">
-          source:{" "}
-          {citationUrl ? (
-            <a
-              href={citationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center text-[var(--link)] underline decoration-1 underline-offset-4"
-            >
-              {fact.citation.name} ↗
-            </a>
-          ) : (
-            fact.citation.name
-          )}
-        </p>
+      {fact.citation || issueDate ? (
+        <div className="mt-[18px] flex flex-wrap items-center justify-between gap-x-5 font-mono text-[12px] text-[var(--muted)]">
+          {fact.citation ? (
+            <p>
+              source:{" "}
+              {citationUrl ? (
+                <a
+                  href={citationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-[var(--link)] underline decoration-1 underline-offset-4"
+                >
+                  {fact.citation.name} ↗
+                </a>
+              ) : (
+                fact.citation.name
+              )}
+            </p>
+          ) : null}
+          {issueDate ? <ShareCardLink target={{ kind: "curiosity", date: issueDate }} subject="this fact" /> : null}
+        </div>
       ) : null}
     </div>
   );

@@ -79,9 +79,13 @@ Loaded with `next/font` (`display: swap`). Mono weights are 400, 500, and 700. T
 
 **Search palette.** ⌘K or Ctrl+K on home, trends and the archive. Page jumps first, then trends, then past stories. Matches are set in `--accent`. The result list has a fixed height, so the panel never resizes. The page behind sits under `--scrim` and does not scroll. On trends and the archive the button is also there on touch screens.
 
+**Share studio (`/share`).** Controls and the post on the right, the card on the left in a panel; on a phone the order is controls, card, post. Choices are rows of radio buttons: `--surface` cells, the chosen one on `--surface-raised` with a 2px accent line under it. The preview frame takes the card's shape before the image arrives. Download is the accent button; the other three are secondary. Feedback replaces the hint line under the buttons.
+
+**Share card link.** `share card ↗`, 12px mono in `--muted`, 44px tall, after the source link on a story, under a fact and beside "all trends" on a dossier. Never inside a `<summary>`.
+
 **Subscribe.** Mono field on `--bg` with `--border-input`. The primary button is accent, full width in the panel. Focus ring is 2px accent, 2px offset.
 
-**Footer.** Wordmark, a short dek, and three mono link columns: read, company, legal.
+**Footer.** Wordmark, a short dek, and three mono link columns: read (which carries `share`), company, legal.
 
 **Icons.** `web/app/favicon.ico` and `web/app/icon.svg` are the favicon. `web/public/` holds `favicon-96x96.png`, `apple-touch-icon.png`, and the 192, 512, and maskable 512 icons under the names `layout.tsx` and `manifest.ts` already use. The manifest names The Payments Nerd, uses `#0A0F0D` for theme and background, and points the maskable purpose at the maskable file.
 
@@ -108,6 +112,12 @@ Section labels do not use emoji.
 
 Issue images are 1200 by 630, dark `#0A0F0D`, wordmark top left, date top right, mono headline, footer rule. Headline size is 60px up to 70 characters, 52px up to 100, and 46px after that. Satori loads `web/fonts/JetBrainsMono-Bold.ttf`. The trend cards (`web/lib/trendOg.tsx`) use the same frame and headline steps, add the weekly bars above the footer rule, and cut a name past 130 characters at a word. The default card is `web/public/og-image.png`.
 
+## Share cards
+
+`/api/share-card` draws a story, an issue, a trend or a "did you know" as a PNG: square 1080×1080 (default), landscape 1200×630 or portrait 1080×1350, dark (default) or light. Same frame as the Open Graph cards: wordmark top left, date top right, footer rule with the site address. All type is JetBrains Mono Bold; colour carries the hierarchy. Colours come from `web/lib/consolePalette.ts`, which a test holds to `globals.css`. The PNG wordmark is for dark; light sets it as text.
+
+Every glyph has the same width, so lines are broken before drawing and a headline takes the largest size that fits the height left over. It is cut only when the smallest size does not fit. Cards state dates, never countdowns: a saved image does not update.
+
 ## File reference
 
 | File | What it defines |
@@ -119,6 +129,8 @@ Issue images are 1200 by 630, dark `#0A0F0D`, wordmark top left, date top right,
 | `web/components/home/HomeSections.tsx` | Home and issue panels, fact card, deal cards, boot sequence |
 | `web/components/home/DealsTicker.tsx`, `NextDrop.tsx`, `CommandPalette.tsx` | Deal ping, countdown, ⌘K search palette |
 | `web/components/trends/` | Weekly bars, milestone rail, coverage timeline, subscribe bar, story trend pills |
+| `web/components/share/`, `web/app/share/page.tsx` | Share studio, share card link |
+| `web/lib/shareCards.tsx`, `web/lib/consolePalette.ts` | Share card images, Console colours for images |
 | `web/lib/curiosityFact.ts`, `web/lib/deals.ts` | Fact card parsing, country codes and deal amounts (web and email) |
 | `web/app/issues/[date]/page.tsx` | Issue layout |
 | `web/app/issues/[date]/opengraph-image.tsx` | Issue social image |

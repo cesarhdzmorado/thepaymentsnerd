@@ -129,6 +129,8 @@ export default async function HomePage({
   }
 
   const stories = newsletter.content.news ?? [];
+  // The local preview is not a published issue, so there is no card to link to.
+  const issueDate = useLocalData ? undefined : newsletter.publication_date;
   const trends = await loadStoryTrends(stories);
   const heroStory = stories.length > 0 ? stories[0] : null;
   const quickHits = stories.length > 1 ? stories.slice(1) : [];
@@ -166,7 +168,7 @@ export default async function HomePage({
 
         <div className="mt-7 grid items-start gap-4 sm:mt-9 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-6">
           {heroStory ? (
-            <LeadPanel id={storyId(0)} story={heroStory} total={stories.length} trends={trends[0]} />
+            <LeadPanel id={storyId(0)} story={heroStory} total={stories.length} trends={trends[0]} issueDate={issueDate} />
           ) : (
             <div />
           )}
@@ -177,10 +179,11 @@ export default async function HomePage({
           </SubscribePanel>
         </div>
 
-        <StoryDrawer stories={quickHits} total={stories.length} trends={trends.slice(1)} />
+        <StoryDrawer stories={quickHits} total={stories.length} trends={trends.slice(1)} issueDate={issueDate} />
         <CuriosityPanel
           curiosity={newsletter.content.curiosity}
           now={new Date(`${newsletter.publication_date}T12:00:00Z`)}
+          issueDate={issueDate}
         />
         <WhatsHotPanel items={newsletter.content.whats_hot} />
         <NextDrop />
