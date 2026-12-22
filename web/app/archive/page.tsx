@@ -3,6 +3,7 @@ export const revalidate = 900;
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
+import { CommandPalette } from "@/components/home/CommandPalette";
 import { ArchiveIssueList } from "@/components/ArchiveIssueList";
 import { StructuredData } from "@/components/StructuredData";
 import { supabase } from "@/lib/supabaseClient";
@@ -75,7 +76,10 @@ export default async function ArchivePage() {
       />
       <div className="mx-auto w-full max-w-[1240px] px-4 pt-12 sm:px-8 sm:pt-16 lg:px-16">
         <header className="mb-12 border-b-2 border-[var(--ink)] pb-6">
-          <p className="label-mono label-mono--accent mb-3">Archive</p>
+          <div className="mb-3 flex items-center gap-4">
+            <p className="label-mono label-mono--accent">Archive</p>
+            <CommandPalette commands={[]} showOnTouch />
+          </div>
           <h1 className="text-[40px] font-extrabold leading-[0.98] tracking-[-0.03em] text-[var(--ink)] sm:text-[64px] lg:text-[80px]">Every issue,<br />on the record.</h1>
           <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.6] text-[var(--ink-3)]">Every daily briefing since we started publishing.{issueCount != null ? ` ${issueCount} issues archived.` : null}</p>
         </header>

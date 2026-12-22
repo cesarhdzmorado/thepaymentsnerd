@@ -26,13 +26,23 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
 
+const TREND_SOURCES = ["../ai/config.yml", "../ai/calendar.yml"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The issue social card reads its font and wordmark from web/fonts at
   // runtime. Those reads are not traced automatically, so without this the
   // files are missing from the deployed function and the image returns 500.
+  // The trend pages, search and sitemap also read the tracked themes and the
+  // milestone calendar, which live outside web/ in the Python project.
   outputFileTracingIncludes: {
     "/issues/*/opengraph-image": ["./fonts/**/*"],
+    "/trends/opengraph-image": ["./fonts/**/*", ...TREND_SOURCES],
+    "/trends/*/opengraph-image": ["./fonts/**/*", ...TREND_SOURCES],
+    "/trends": TREND_SOURCES,
+    "/trends/*": TREND_SOURCES,
+    "/api/search": TREND_SOURCES,
+    "/sitemap.xml": TREND_SOURCES,
   },
   async headers() {
     return [

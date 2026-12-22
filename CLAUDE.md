@@ -45,12 +45,14 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 ### Key Directories
 - `ai/config.yml` — RSS feeds, search sources, industry trends (weights, signals, companies)
 - `ai/src/main.py` — Agent orchestration (Researcher -> Writer -> Editor)
-- `web/app/api/` — API routes: subscribe, confirm, unsubscribe, send-daily, send-analysis, test-email, webhooks/resend
+- `web/app/api/` — API routes: subscribe, confirm, unsubscribe, send-daily, send-analysis, search, test-email, webhooks/resend
 - `web/emails/` — React Email templates
 - `web/lib/` — Supabase clients, email token utils, referrals, animationConfig
 - `web/hooks/` — Custom React hooks (useInView for IntersectionObserver viewport detection)
 - `web/components/` — React components
 - `web/components/home/` — Homepage sections (HomeSections, HeroAnimations) and their tests
+- `web/components/trends/`, `web/app/trends/` — Trend index and dossiers, built from `ai/config.yml` and `ai/calendar.yml`
+- `web/lib/trends.ts` — Deterministic trend tagging, coverage stats and archive search (no model calls). Aliases live in `trendRules.ts`, loading and caching in `trendArchive.ts`
 - `web/scripts/` — Helper scripts (syncToSupabase, previewEmail, sendTestEmail)
 
 ### Database (Supabase/PostgreSQL)
@@ -63,6 +65,9 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 - **Homepage ISR cache is 15 minutes** (`revalidate = 900`). New content won't appear instantly.
 - **`?local=true` query param** loads homepage from `public/newsletter.json` instead of Supabase — useful for local dev.
 - **Chroma/SQLite hack**: `ai/src/main.py` replaces sqlite3 with pysqlite3 at import time. Don't remove it.
+- **Trend slugs come from trend names**: renaming a `current_trends` entry in `ai/config.yml` changes its `/trends/[slug]` URL. Add a redirect in `web/next.config.ts` and move its key in `web/lib/trendRules.ts`.
+- **Trend copy is public**: `description` and `watch_for` in `ai/config.yml` appear on `/trends/[slug]`. `publicTrendCopy` drops sentences that brief the agents; calendar `notes` are never shown.
+- **`ai/*.yml` ships with the web functions** through `outputFileTracingIncludes` in `web/next.config.ts`. A new route that loads trends must be added there.
 - **Email tokens**: HMAC-SHA256 with `SUBSCRIBE_TOKEN_SECRET`. Confirmation expires in 48h, unsubscribe in 1 year.
 - **Subscribe rate limit**: `/api/subscribe` enforces 5 requests per 15 min per IP (in-memory store, resets on cold start), plus a durable per-address cap of 1 email per 10 min and 3 per day via the `claim_subscribe_email_slot` Postgres function (`db/migrations/add_subscribe_email_throttle.sql`). Optional Turnstile when `TURNSTILE_SECRET_KEY` is set.
 - **Confirmation is two-step**: `GET /api/confirm` only redirects to `/confirm`; the page POSTs to activate. Never activate on GET — email scanners pre-fetch links.

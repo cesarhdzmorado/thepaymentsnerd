@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Newsletter } from "@/components/home/HomeSections";
-import { breadcrumbJsonLd, collectionPageJsonLd, issueArticleJsonLd, organizationJsonLd, websiteJsonLd } from "./structuredData";
+import { breadcrumbJsonLd, collectionPageJsonLd, issueArticleJsonLd, organizationJsonLd, trendCollectionJsonLd, websiteJsonLd } from "./structuredData";
 
 const newsletter: Newsletter = {
   publication_date: "2026-10-15",
@@ -30,5 +30,43 @@ describe("structured data", () => {
     expect(breadcrumbJsonLd([{ name: "Home", url: "https://www.thepaymentsnerd.co" }])).toMatchObject({
       itemListElement: [{ position: 1, name: "Home" }],
     });
+  });
+
+  it("describes a trend dossier as a dated collection of its stories", () => {
+    const url = "https://www.thepaymentsnerd.co/trends/stablecoins";
+    expect(
+      trendCollectionJsonLd({
+        name: "Stablecoins",
+        url,
+        description: "Every story.",
+        about: ["Stablecoins"],
+        dateModified: "2026-12-22",
+        items: [
+          { name: "First", url: "https://www.thepaymentsnerd.co/issues/2026-12-22" },
+          { name: "Second", url: "https://www.thepaymentsnerd.co/issues/2026-12-20" },
+        ],
+      }),
+    ).toMatchObject({
+      "@type": "CollectionPage",
+      "@id": `${url}/#collection`,
+      about: [{ "@type": "Thing", name: "Stablecoins" }],
+      dateModified: "2026-12-22T07:00:00Z",
+      image: `${url}/opengraph-image`,
+      isPartOf: { "@id": "https://www.thepaymentsnerd.co/#website" },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: 2,
+        itemListElement: [
+          { position: 1, name: "First", url: "https://www.thepaymentsnerd.co/issues/2026-12-22" },
+          { position: 2, name: "Second" },
+        ],
+      },
+    });
+  });
+
+  it("leaves out trend fields it has no value for", () => {
+    const empty = trendCollectionJsonLd({ name: "T", url: "https://x.test/t", description: "D", items: [], dateModified: null });
+    expect(empty).not.toHaveProperty("dateModified");
+    expect(empty).not.toHaveProperty("about");
   });
 });
