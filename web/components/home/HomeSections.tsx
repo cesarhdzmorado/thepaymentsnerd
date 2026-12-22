@@ -442,12 +442,15 @@ export function CuriosityPanel({
       <SectionHead title="did you know" meta="one fact, every issue" />
       {fact.year ? (
         <div className="grid overflow-hidden rounded-[3px] border border-[var(--border)] bg-[var(--surface)] md:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]">
-          <div className="flex flex-row flex-wrap items-end gap-x-[18px] gap-y-3 border-b border-[var(--border)] bg-[var(--surface-raised)] px-5 py-[22px] md:flex-col md:items-start md:border-b-0 md:border-r md:px-[30px] md:pb-[26px] md:pt-[30px]">
+          {/* From md up the year is sized from this column (cqi), not the viewport, because
+              the issue page is narrower than home. JetBrains Mono at -0.06em tracking is
+              0.54em per character: 4 characters fit up to 46cqi, a decade up to 37cqi. */}
+          <div className="@container flex flex-row flex-wrap items-end gap-x-[18px] gap-y-3 border-b border-[var(--border)] bg-[var(--surface-raised)] px-5 py-[22px] md:flex-col md:items-start md:border-b-0 md:border-r md:px-[30px] md:pb-[26px] md:pt-[30px]">
             <div
               className={`font-mono font-bold leading-[0.85] tracking-[-0.06em] text-[var(--text-strong)] ${
                 fact.year.length > 4
-                  ? "text-[clamp(48px,5.4vw,80px)]"
-                  : "text-[clamp(64px,9vw,128px)]"
+                  ? "text-[48px] md:text-[min(35cqi,80px)]"
+                  : "text-[64px] md:text-[min(44cqi,128px)]"
               }`}
             >
               {fact.year}
