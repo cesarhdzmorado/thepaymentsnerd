@@ -8,6 +8,7 @@ interface FooterLink {
 
 const READ_LINKS: FooterLink[] = [
   { name: "latest issue", href: "/" },
+  { name: "trends", href: "/trends" },
   { name: "archive", href: "/archive" },
   { name: "subscribe", href: "/#subscribe" },
 ];

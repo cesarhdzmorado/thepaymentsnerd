@@ -78,6 +78,48 @@ export function collectionPageJsonLd(
   };
 }
 
+/** A CollectionPage whose list items carry their own URLs (trend index and dossiers). */
+export function trendCollectionJsonLd({
+  name,
+  url,
+  description,
+  items,
+  about = [],
+  dateModified,
+}: {
+  name: string;
+  url: string;
+  description: string;
+  items: Array<{ name: string; url: string }>;
+  about?: string[];
+  dateModified?: string | null;
+}): JsonLdValue {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}/#collection`,
+    name,
+    url,
+    description,
+    inLanguage: "en-GB",
+    ...(dateModified ? { dateModified: `${dateModified}T07:00:00Z` } : {}),
+    ...(about.length ? { about: about.map((thing) => ({ "@type": "Thing", name: thing })) } : {}),
+    image: `${url}/opengraph-image`,
+    isPartOf: { "@id": WEBSITE_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
+  };
+}
+
 export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>): JsonLdValue {
   return {
     "@context": "https://schema.org",
