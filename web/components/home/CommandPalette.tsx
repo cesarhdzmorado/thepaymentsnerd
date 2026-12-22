@@ -25,6 +25,7 @@ const PAGES: PaletteCommand[] = [
   { group: "page", label: "all trends", href: "/trends" },
   { group: "page", label: "archive by month", href: "/archive" },
   { group: "page", label: "latest issue", href: "/" },
+  { group: "page", label: "share card studio", href: "/share" },
 ];
 
 const DEBOUNCE_MS = 140;

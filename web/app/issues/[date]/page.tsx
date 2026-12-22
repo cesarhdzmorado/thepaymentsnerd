@@ -101,7 +101,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
         <PerspectiveNote text={newsletter.content.perspective} />
         {lead ? (
           <div className="mt-7">
-            <LeadPanel story={lead} total={stories.length} trends={trends[0]} />
+            <LeadPanel story={lead} total={stories.length} trends={trends[0]} issueDate={date} />
           </div>
         ) : null}
         <div className="mt-9 flex flex-col gap-4 rounded-[3px] border border-[var(--border)] bg-[var(--surface)] p-[18px] sm:flex-row sm:items-center sm:justify-between sm:px-[22px]">
@@ -119,8 +119,8 @@ export default async function IssuePage({ params }: IssuePageProps) {
             </Suspense>
           </div>
         </div>
-        <StoryList stories={rest} total={stories.length} trends={trends.slice(1)} />
-        <CuriosityPanel curiosity={newsletter.content.curiosity} now={new Date(`${date}T12:00:00Z`)} />
+        <StoryList stories={rest} total={stories.length} trends={trends.slice(1)} issueDate={date} />
+        <CuriosityPanel curiosity={newsletter.content.curiosity} now={new Date(`${date}T12:00:00Z`)} issueDate={date} />
         <WhatsHotPanel items={newsletter.content.whats_hot} />
         <TomorrowNote weekday={nextIssueWeekday(date)} />
       </div>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/home/CommandPalette";
 import { EditionStatus, editionStatusDate } from "@/components/home/HomeSections";
+import { ShareCardLink } from "@/components/share/ShareCardLink";
 import { StructuredData } from "@/components/StructuredData";
 import { CoverageTimeline } from "@/components/trends/CoverageTimeline";
 import { MilestoneRail } from "@/components/trends/MilestoneRail";
@@ -110,9 +111,12 @@ export default async function TrendPage({ params }: TrendPageProps) {
 
         <header className="grid gap-x-10 gap-y-6 py-[26px] sm:py-[34px] lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
           <div className="min-w-0">
-            <Link href="/trends" className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--muted)] hover:text-[var(--link)]">
-              ← all trends
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-5">
+              <Link href="/trends" className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--muted)] hover:text-[var(--link)]">
+                ← all trends
+              </Link>
+              <ShareCardLink target={{ kind: "trend", slug }} subject={trend.name} />
+            </div>
             <h1 className="mt-1 font-mono text-[length:var(--fs-display)] font-bold leading-[var(--lh-display)] tracking-[var(--ls-display)] text-[var(--text-strong)] [overflow-wrap:anywhere]">
               {trend.name}
             </h1>

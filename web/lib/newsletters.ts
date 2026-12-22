@@ -42,6 +42,17 @@ export const getNewsletterByDate = cache(async (date: string): Promise<Newslette
   return presentNewsletter(data as Newsletter);
 });
 
+/** The latest issues, newest first. Throws on a failed read. */
+export async function getRecentNewsletters(limit: number): Promise<Newsletter[]> {
+  const { data, error } = await supabase
+    .from("newsletters")
+    .select("publication_date, content")
+    .order("publication_date", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`Unable to fetch recent newsletters: ${error.message}`);
+  return (data ?? []).map((row) => presentNewsletter(row as Newsletter));
+}
+
 export async function getAdjacentDates(
   currentDate: string
 ): Promise<{ prev: string | null; next: string | null }> {

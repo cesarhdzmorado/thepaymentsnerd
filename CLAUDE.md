@@ -45,7 +45,7 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 ### Key Directories
 - `ai/config.yml` — RSS feeds, search sources, industry trends (weights, signals, companies)
 - `ai/src/main.py` — Agent orchestration (Researcher -> Writer -> Editor)
-- `web/app/api/` — API routes: subscribe, confirm, unsubscribe, send-daily, send-analysis, search, test-email, webhooks/resend
+- `web/app/api/` — API routes: subscribe, confirm, unsubscribe, send-daily, send-analysis, search, share-card, test-email, webhooks/resend
 - `web/emails/` — React Email templates
 - `web/lib/` — Supabase clients, email token utils, referrals, animationConfig
 - `web/hooks/` — Custom React hooks (useInView for IntersectionObserver viewport detection)
@@ -53,6 +53,7 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 - `web/components/home/` — Homepage sections (HomeSections, HeroAnimations) and their tests
 - `web/components/trends/`, `web/app/trends/` — Trend index and dossiers, built from `ai/config.yml` and `ai/calendar.yml`
 - `web/lib/trends.ts` — Deterministic trend tagging, coverage stats and archive search (no model calls). Aliases live in `trendRules.ts`, loading and caching in `trendArchive.ts`
+- `web/components/share/`, `web/app/share/` — Share card studio. `web/lib/shareCopy.ts` is pure (parameters, URLs, X posts, line breaking), `shareData.ts` loads records, `shareCards.tsx` draws them, `shareStudio.ts` holds the studio's state rules
 - `web/scripts/` — Helper scripts (syncToSupabase, previewEmail, sendTestEmail)
 
 ### Database (Supabase/PostgreSQL)
@@ -70,6 +71,8 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 - **`ai/*.yml` ships with the web functions** through `outputFileTracingIncludes` in `web/next.config.ts`. A new route that loads trends must be added there.
 - **Email tokens**: HMAC-SHA256 with `SUBSCRIBE_TOKEN_SECRET`. Confirmation expires in 48h, unsubscribe in 1 year.
 - **Search rate limit**: `/api/search` allows 60 requests per minute per IP (`web/lib/rateLimit.ts`, in-memory per instance). It answers 503 `no-store`, never an empty cacheable list, when `ai/config.yml` cannot be read.
+- **Share cards draw stored records only**: `/api/share-card` never renders text from the URL, answers 400 to any parameter a card does not take, and allows 30 requests per minute per IP. Colours come from `web/lib/consolePalette.ts`, which must match `globals.css`.
+- **Subscriber `source`**: `utm_source` / `utm_campaign` on the page the visitor subscribes from replace the form's own source (`x:share_story`, `utm:<source>:<campaign>`), see `web/lib/attribution.ts`.
 - **Subscribe rate limit**: `/api/subscribe` enforces 5 requests per 15 min per IP (in-memory store, resets on cold start), plus a durable per-address cap of 1 email per 10 min and 3 per day via the `claim_subscribe_email_slot` Postgres function (`db/migrations/add_subscribe_email_throttle.sql`). Optional Turnstile when `TURNSTILE_SECRET_KEY` is set.
 - **Confirmation is two-step**: `GET /api/confirm` only redirects to `/confirm`; the page POSTs to activate. Never activate on GET — email scanners pre-fetch links.
 - **Fail-closed auth**: cron routes use `isCronAuthorized` (`web/lib/cronAuth.ts`); the Resend webhook requires a Svix signature (`RESEND_WEBHOOK_SECRET`).
