@@ -6,6 +6,7 @@ import {
   isShareKind,
   isShareTheme,
   parseStoryNumber,
+  type PostDrafts,
   type ShareKind,
   type ShareLook,
   type ShareTarget,
@@ -14,20 +15,20 @@ import {
 export interface StudioStory {
   story: number;
   title: string;
-  draft: string;
+  draft: PostDrafts;
 }
 
 export interface StudioIssue {
   date: string;
-  draft: string;
-  curiosityDraft: string | null;
+  draft: PostDrafts;
+  curiosityDraft: PostDrafts | null;
   stories: StudioStory[];
 }
 
 export interface StudioTrend {
   slug: string;
   name: string;
-  draft: string;
+  draft: PostDrafts;
 }
 
 /** Every control's value. Those the current kind does not use are kept for when it is changed back. */
@@ -92,7 +93,7 @@ export function selectedCard(
   { kind, date, story, slug }: StudioSelection,
   issues: StudioIssue[],
   trends: StudioTrend[],
-): { target: ShareTarget; draft: string } | null {
+): { target: ShareTarget; draft: PostDrafts } | null {
   if (kind === "trend") {
     const trend = trends.find((item) => item.slug === slug);
     return trend ? { target: { kind, slug }, draft: trend.draft } : null;

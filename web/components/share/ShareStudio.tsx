@@ -1,16 +1,22 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui";
 import {
+  buildXReply,
   cardDate,
+  DEFAULT_LINK_PLACEMENT,
   padStory,
+  placeLink,
   SHARE_FORMATS,
   shareCardPath,
+  shareDestination,
   shareFileName,
   shareStudioPath,
   X_POST_LIMIT,
   xIntentUrl,
+  xPostLength,
+  type LinkPlacement,
   type ShareFormat,
   type ShareKind,
   type ShareTheme,
@@ -32,6 +38,10 @@ const THEMES: Array<Option<ShareTheme>> = [
   { value: "dark", label: "dark" },
   { value: "light", label: "light" },
 ];
+const PLACEMENTS: Array<Option<LinkPlacement>> = [
+  { value: "reply", label: "link in reply" },
+  { value: "post", label: "link in post" },
+];
 
 /** Widths that keep the three formats at a similar visual size. */
 const PREVIEW_WIDTH: Record<ShareFormat, string> = {
@@ -52,8 +62,9 @@ interface Option<Value extends string> {
 const LABEL = "mb-2 block font-mono text-[length:var(--fs-label)] text-[var(--muted)]";
 
 /** A row of choices built on radio buttons, so arrow keys and screen readers work as usual. */
-function Segmented<Value extends string>({ legend, options, value, onChange }: {
+function Segmented<Value extends string>({ legend, hideLegend = false, options, value, onChange }: {
   legend: string;
+  hideLegend?: boolean;
   options: Array<Option<Value>>;
   value: Value;
   onChange: (value: Value) => void;
@@ -61,7 +72,7 @@ function Segmented<Value extends string>({ legend, options, value, onChange }: {
   const name = useId();
   return (
     <fieldset className="min-w-0">
-      <legend className={LABEL}>{legend}</legend>
+      <legend className={hideLegend ? "sr-only" : LABEL}>{legend}</legend>
       <div className="flex gap-px rounded-[3px] border border-[var(--border-strong)] bg-[var(--border-strong)]">
         {options.map((option) => (
           <label
@@ -153,12 +164,25 @@ function saveBlobUrl(url: string, fileName: string) {
   link.remove();
 }
 
+type ImageCopy = "copied" | "unsupported" | "failed";
+
+async function writeImage(blob: Blob): Promise<ImageCopy> {
+  if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) return "unsupported";
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    return "copied";
+  } catch {
+    return "failed";
+  }
+}
+
 const ACTION = "min-h-12 w-full px-3 text-[14px]";
 
 export function ShareStudio({ issues, trends, initial }: { issues: StudioIssue[]; trends: StudioTrend[]; initial: StudioSelection }) {
   const [selection, setSelection] = useState(initial);
   const [attempt, setAttempt] = useState(0);
-  // An edit belongs to the draft it was made from; choosing another record drops it.
+  const [placement, setPlacement] = useState(DEFAULT_LINK_PLACEMENT);
+  // An edit belongs to the record it was made for; choosing another one drops it.
   const [edit, setEdit] = useState<{ from: string; text: string } | null>(null);
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef<number | undefined>(undefined);
@@ -173,9 +197,11 @@ export function ShareStudio({ issues, trends, initial }: { issues: StudioIssue[]
   const render = useCardImage(path, attempt);
   const image = render?.image;
 
-  const draft = card?.draft ?? "";
-  const edited = edit !== null && edit.from === draft && edit.text !== draft;
+  const record = card ? shareStudioPath(card.target) : "";
+  const draft = card?.draft[placement] ?? "";
+  const edited = edit !== null && edit.from === record && edit.text !== draft;
   const text = edited ? edit.text : draft;
+  const length = xPostLength(text);
   const issue = issues.find(({ date }) => date === selection.date);
   const story = issue?.stories.find((item) => item.story === selection.story);
 
@@ -188,30 +214,62 @@ export function ShareStudio({ issues, trends, initial }: { issues: StudioIssue[]
     if (target) window.history.replaceState(null, "", shareStudioPath(target, next));
   }
 
-  function say(message: string) {
+  function moveLink(next: LinkPlacement) {
+    if (card) setEdit(edited ? { from: record, text: placeLink(text, shareDestination(card.target), next) } : null);
+    setPlacement(next);
+    setNotice("");
+  }
+
+  /** `stay` is for a note that has to be there when the reader comes back from another tab. */
+  function say(message: string, stay = false) {
     window.clearTimeout(noticeTimer.current);
     setNotice(message);
-    noticeTimer.current = window.setTimeout(() => setNotice(""), 6000);
+    if (!stay) noticeTimer.current = window.setTimeout(() => setNotice(""), 6000);
   }
 
   async function copyImage() {
     if (!image) return;
-    if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) {
-      say("this browser cannot copy images. use download png.");
+    const result = await writeImage(image.blob);
+    if (result === "copied") say("image copied. paste it into your post.");
+    else if (result === "unsupported") say("this browser cannot copy images. use download png.");
+    else say("the image could not be copied. use download png.");
+  }
+
+  /** X takes no image from a link, so the card goes to the clipboard on the way there. */
+  async function postOnX(event: MouseEvent<HTMLAnchorElement>) {
+    if (!image) {
+      say("no card to copy yet — use download png, then attach it in X", true);
       return;
     }
+    // A browser only writes to the clipboard from the tab in front, so X opens after the copy.
+    // A modified click opens behind this tab and can go ahead.
+    const inBackground = event.metaKey || event.ctrlKey;
+    const { href } = event.currentTarget;
+    if (!inBackground) event.preventDefault();
+    const result = await writeImage(image.blob);
+    say(
+      result === "copied"
+        ? "image copied — press ⌘V / Ctrl+V in X to attach"
+        : "this browser blocked the image copy — use download png, then attach it in X",
+      true,
+    );
+    if (!inBackground) window.open(href, "_blank", "noopener,noreferrer");
+  }
+
+  async function copyReply() {
+    if (!card) return;
     try {
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": image.blob })]);
-      say("image copied. paste it into your post.");
+      await navigator.clipboard.writeText(buildXReply(card.target));
+      say("reply link copied. paste it as the first reply.");
     } catch {
-      say("the image could not be copied. use download png.");
+      say("the reply link could not be copied. choose link in post instead.");
     }
   }
 
   async function copyPost() {
     try {
       await navigator.clipboard.writeText(text);
-      say("post copied, link included.");
+      say(placement === "post" ? "post copied, link included." : "post copied. the link goes in a reply.");
     } catch {
       const field = document.getElementById(draftId);
       if (field instanceof HTMLTextAreaElement) field.select();
@@ -294,18 +352,25 @@ export function ShareStudio({ issues, trends, initial }: { issues: StudioIssue[]
                 reset
               </button>
             ) : null}
-            <span className={`tabular-nums ${text.length > X_POST_LIMIT ? "text-[var(--error)]" : ""}`}>
-              {text.length} / {X_POST_LIMIT}
+            <span className={`tabular-nums ${length > X_POST_LIMIT ? "text-[var(--error)]" : ""}`}>
+              {length} / {X_POST_LIMIT}
             </span>
           </span>
         </div>
+        {/* Above the draft, whose height depends on it, so the toggle never moves under the pointer. */}
+        <Segmented legend="link" hideLegend options={PLACEMENTS} value={placement} onChange={moveLink} />
         <textarea
           id={draftId}
           value={text}
-          onChange={(event) => setEdit({ from: draft, text: event.target.value })}
-          className="block h-[326px] w-full resize-y rounded-[3px] border border-[var(--border-input)] bg-[var(--bg)] px-3.5 py-3 font-sans text-[16px] leading-[1.55] text-[var(--text)] [overflow-wrap:anywhere] sm:h-[260px] sm:text-[15px]"
+          onChange={(event) => setEdit({ from: record, text: event.target.value })}
+          className={`mt-2.5 block w-full resize-y rounded-[3px] border border-[var(--border-input)] bg-[var(--bg)] px-3.5 py-3 font-sans text-[16px] leading-[1.55] text-[var(--text)] [overflow-wrap:anywhere] sm:text-[15px] ${placement === "reply" ? "h-[262px] sm:h-[214px]" : "h-[376px] sm:h-[284px]"}`}
         />
-        <div className="mt-3 grid grid-cols-2 gap-2.5">
+        {placement === "reply" ? (
+          <button type="button" disabled={!card} onClick={copyReply} className={buttonClasses({ variant: "secondary", className: `mt-2.5 ${ACTION}` })}>
+            Copy reply link
+          </button>
+        ) : null}
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
           <button
             type="button"
             disabled={!image}
@@ -323,7 +388,7 @@ export function ShareStudio({ issues, trends, initial }: { issues: StudioIssue[]
             Copy X post
           </button>
           {text.trim() ? (
-            <a href={xIntentUrl(text)} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "secondary", className: ACTION })}>
+            <a href={xIntentUrl(text)} target="_blank" rel="noopener noreferrer" onClick={postOnX} className={buttonClasses({ variant: "secondary", className: ACTION })}>
               Post on X ↗
             </a>
           ) : (
@@ -332,7 +397,7 @@ export function ShareStudio({ issues, trends, initial }: { issues: StudioIssue[]
         </div>
         {/* One line that is always there, so feedback replaces the hint instead of pushing the page. */}
         <p role="status" className={`mt-3 min-h-[38px] font-mono text-[12px] leading-[19px] ${notice ? "text-[var(--text)]" : "text-[var(--muted)]"}`}>
-          {notice || "x does not take an image from a link. copy or download it, then attach it to the post."}
+          {notice || "post on x copies the image first, so you can paste it into the post."}
         </p>
       </section>
     </div>

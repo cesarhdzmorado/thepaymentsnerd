@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   buildXPostDraft,
+  buildXPostDrafts,
+  buildXReply,
   clampLines,
   excerptLines,
   fitHeadline,
   HEADLINE_TRACKING,
   monoColumns,
   parseShareRequest,
+  placeLink,
   shareCardPath,
   shareDestination,
   shareFileName,
@@ -15,71 +18,116 @@ import {
   wrapLines,
   X_POST_LIMIT,
   xIntentUrl,
+  xPostLength,
   type ShareCard,
 } from "./shareCopy";
 
 const DATE = "2026-12-22";
-const STORY: ShareCard = {
+const STORY = {
   kind: "story", date: DATE, story: 1, total: 5, title: "Bridge Gets OCC Clearance",
   body: "The OCC cleared it. More follows.", sourceName: "PYMNTS", trends: ["stablecoins"],
-};
-const ISSUE: ShareCard = { kind: "issue", date: DATE, titles: ["Bridge Gets OCC Clearance", "b", "c", "d", "e"] };
-const TREND: ShareCard = {
+} satisfies ShareCard;
+const ISSUE = { kind: "issue", date: DATE, titles: ["Bridge Gets OCC Clearance", "b", "c", "d", "e"] } satisfies ShareCard;
+const TREND = {
   kind: "trend", slug: "digital-euro-retail-cbdc", name: "Digital Euro & Retail CBDC", total: 42, latestDate: DATE, weekly: [1, 2],
   next: { date: "15 Jan 2027", status: "confirmed", event: "ECB progress report" },
-};
-const CURIOSITY: ShareCard = {
+  overview: "The digital euro is a retail central-bank money project. It is not a stablecoin.",
+} satisfies ShareCard;
+const CURIOSITY = {
   kind: "curiosity", date: DATE, year: "1971", country: { code: "US", name: "united states" },
   hook: "Banks linked their computers.", sourceName: "Federal Reserve History",
-};
-const CARDS = [STORY, ISSUE, TREND, CURIOSITY];
+} satisfies ShareCard;
+const CARDS: ShareCard[] = [STORY, ISSUE, TREND, CURIOSITY];
 const LONG = "Interoperable settlement infrastructure, with a clause or two, and then some more words ".repeat(8).trim();
 
 describe("buildXPostDraft", () => {
-  it("writes each kind from its record, ending in the link", () => {
-    expect(buildXPostDraft(STORY)).toBe(
-      `Bridge Gets OCC Clearance\n\nThe OCC cleared it.\n\nStory 1 of 5, 22 December 2026. Source: PYMNTS.\n\n${shareDestination(STORY)}`,
-    );
+  it("says what happened, for each kind, and leaves the link out by default", () => {
+    expect(buildXPostDraft(STORY)).toBe("Bridge Gets OCC Clearance\n\nThe OCC cleared it.");
     expect(buildXPostDraft(ISSUE)).toBe(
-      `Payments briefing, 22 December 2026.\n\nBridge Gets OCC Clearance\n\nFour more stories inside, sources linked.\n\n${shareDestination(ISSUE)}`,
+      "Payments briefing, 22 December 2026.\n\nBridge Gets OCC Clearance\n\nFour more stories in the issue, sources linked.",
     );
-    expect(buildXPostDraft(TREND)).toBe(
-      `Digital Euro & Retail CBDC\n\nNext: ECB progress report, 15 Jan 2027 (confirmed).\n\n42 stories tracked, latest 22 December 2026.\n\n${shareDestination(TREND)}`,
-    );
-    expect(buildXPostDraft(CURIOSITY)).toBe(
-      `1971. Banks linked their computers.\n\nSource: Federal Reserve History\n\n${shareDestination(CURIOSITY)}`,
-    );
+    expect(buildXPostDraft(TREND)).toBe("Digital Euro & Retail CBDC\n\nThe digital euro is a retail central-bank money project.");
+    expect(buildXPostDraft(CURIOSITY)).toBe("1971. Banks linked their computers.");
   });
 
-  it("stays within 280 characters and keeps the whole link, however long the record", () => {
-    const long: ShareCard[] = [
-      { ...STORY, title: LONG, body: LONG, sourceName: LONG },
-      { ...ISSUE, titles: [LONG, LONG] },
-      { ...TREND, name: LONG, next: { date: "Q1 2027", status: "expected", event: LONG } },
-      { ...CURIOSITY, hook: LONG, sourceName: LONG },
-      { ...STORY, title: "x".repeat(400) },
-    ];
-    for (const card of [...CARDS, ...long]) {
-      const draft = buildXPostDraft(card);
-      expect(draft.length).toBeLessThanOrEqual(X_POST_LIMIT);
-      expect(draft.endsWith(`\n\n${shareDestination(card)}`)).toBe(true);
+  it("ends in the tagged link when the link goes in the post", () => {
+    for (const card of CARDS) {
+      expect(buildXPostDraft(card, "post")).toBe(`${buildXPostDraft(card, "reply")}\n\n${shareDestination(card)}`);
+      expect(buildXPostDrafts(card)).toEqual({ reply: buildXPostDraft(card, "reply"), post: buildXPostDraft(card, "post") });
     }
   });
 
-  it("drops extras before it cuts the headline", () => {
+  it("stays within 280 as X counts, with the whole link, however long the record", () => {
+    const long: ShareCard[] = [
+      { ...STORY, title: LONG, body: LONG },
+      { ...STORY, body: LONG },
+      { ...STORY, title: "x".repeat(400) },
+      { ...STORY, title: "Cars.com €5 → ".repeat(40), body: "" },
+      { ...ISSUE, titles: [LONG, LONG] },
+      { ...TREND, name: LONG, overview: LONG },
+      { ...CURIOSITY, hook: LONG },
+    ];
+    for (const card of [...CARDS, ...long]) {
+      expect(xPostLength(buildXPostDraft(card, "reply"))).toBeLessThanOrEqual(X_POST_LIMIT);
+      const linked = buildXPostDraft(card, "post");
+      expect(xPostLength(linked)).toBeLessThanOrEqual(X_POST_LIMIT);
+      expect(linked.endsWith(`\n\n${shareDestination(card)}`)).toBe(true);
+    }
+  });
+
+  it("cuts the sentence, never the headline, and drops it when too little would be left", () => {
     const title = "A Headline of an Ordinary Length for This Newsletter, Seventy or So Long";
-    expect(buildXPostDraft({ ...STORY, title, body: LONG })).toBe(
-      `${title}\n\nStory 1 of 5, 22 December 2026. Source: PYMNTS.\n\n${shareDestination(STORY)}`,
-    );
+    const [head, line] = buildXPostDraft({ ...STORY, title, body: LONG }).split("\n\n");
+    expect(head).toBe(title);
+    expect(line).toMatch(/^Interoperable settlement .*[a-z]…$/);
+    expect(buildXPostDraft({ ...STORY, title: LONG.slice(0, 220).trim(), body: LONG })).toBe(LONG.slice(0, 220).trim());
   });
 
   it("carries no emoji or hashtag over from the record", () => {
-    const text = buildXPostDraft({ ...STORY, title: "🚀 Bridge ships #stablecoins 🇺🇸", body: "" }).split("\n\n")[0];
-    expect(text).toBe("Bridge ships stablecoins");
+    expect(buildXPostDraft({ ...STORY, title: "🚀 Bridge ships #stablecoins 🇺🇸", body: "" })).toBe("Bridge ships stablecoins");
   });
 
   it("does not say a year twice", () => {
-    expect(buildXPostDraft({ ...CURIOSITY, hook: "The first ATM opened in 1971." })).toMatch(/^The first ATM opened in 1971\./);
+    expect(buildXPostDraft({ ...CURIOSITY, hook: "The first ATM opened in 1971." })).toBe("The first ATM opened in 1971.");
+  });
+});
+
+describe("link placement", () => {
+  const url = shareDestination(STORY);
+
+  it("writes the reply that carries the link", () => {
+    expect(buildXReply(STORY)).toBe(
+      "Full breakdown: https://www.thepaymentsnerd.co/issues/2026-12-22?utm_source=x&utm_medium=social&utm_campaign=share_story",
+    );
+  });
+
+  it("moves the link without touching edited words", () => {
+    expect(placeLink("My words", url, "post")).toBe(`My words\n\n${url}`);
+    expect(placeLink(`My words\n\n${url}`, url, "post")).toBe(`My words\n\n${url}`);
+    expect(placeLink(`My words\n\n${url}`, url, "reply")).toBe("My words");
+    expect(placeLink(`Before ${url} after`, url, "reply")).toBe("Before\n\nafter");
+    expect(placeLink("My words ", url, "reply")).toBe("My words ");
+    expect(placeLink("", url, "post")).toBe(url);
+  });
+});
+
+describe("xPostLength", () => {
+  // Expected values are those of X's own twitter-text library.
+  it.each([
+    ["", 0],
+    ["Félix “moves” – fast", 20],
+    [shareDestination(STORY), 23],
+    [`a\n\n${shareDestination(TREND)}`, 26],
+    ["https://a.com https://b.com/c?d=e", 47],
+    ["(http://a.co/x).", 26],
+    ["Cars.com’s deal", 30],
+    ["foo.co.uk/bar baz", 27],
+    ["The U.S. paid $1.5 million, a.b@c.com", 37],
+    ["cut…", 5],
+    ["€5", 3],
+    ["👩‍💻🇺🇸👍🏽", 6],
+  ])("counts %j as %i", (text, length) => {
+    expect(xPostLength(text)).toBe(length);
   });
 });
 
