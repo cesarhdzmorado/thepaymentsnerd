@@ -19,6 +19,7 @@ import {
 import { StructuredData } from "@/components/StructuredData";
 import { isIssueDate, issueDescription, issuePath, issueTitle, issueUrl } from "@/lib/seo";
 import { breadcrumbJsonLd, issueArticleJsonLd } from "@/lib/structuredData";
+import { loadStoryTrends } from "@/lib/trendArchive";
 
 export const revalidate = 900;
 
@@ -71,6 +72,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
   if (!newsletter) notFound();
 
   const stories = newsletter.content.news ?? [];
+  const trends = await loadStoryTrends(stories);
   const lead = stories[0];
   const rest = stories.slice(1);
 
@@ -99,7 +101,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
         <PerspectiveNote text={newsletter.content.perspective} />
         {lead ? (
           <div className="mt-7">
-            <LeadPanel story={lead} total={stories.length} />
+            <LeadPanel story={lead} total={stories.length} trends={trends[0]} />
           </div>
         ) : null}
         <div className="mt-9 flex flex-col gap-4 rounded-[3px] border border-[var(--border)] bg-[var(--surface)] p-[18px] sm:flex-row sm:items-center sm:justify-between sm:px-[22px]">
@@ -117,7 +119,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
             </Suspense>
           </div>
         </div>
-        <StoryList stories={rest} total={stories.length} />
+        <StoryList stories={rest} total={stories.length} trends={trends.slice(1)} />
         <CuriosityPanel curiosity={newsletter.content.curiosity} now={new Date(`${date}T12:00:00Z`)} />
         <WhatsHotPanel items={newsletter.content.whats_hot} />
         <TomorrowNote weekday={nextIssueWeekday(date)} />

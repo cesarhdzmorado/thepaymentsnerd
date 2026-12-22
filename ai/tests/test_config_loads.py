@@ -115,6 +115,18 @@ class TestConfigLoads(unittest.TestCase):
         self.assertIn("Momentum: 81/100", rendered)
         self.assertIn("Evidence confidence: 72/100", rendered)
 
+    def test_public_copy_stays_out_of_the_agent_prompt(self):
+        """public_summary / public_watch_for are for the website only."""
+        rendered = format_trends_for_prompt(self.trends)
+        for trend in self.trends:
+            self.assertIn(trend["description"], rendered)
+            self.assertIn(trend["watch_for"], rendered)
+            for field in ("public_summary", "public_watch_for"):
+                if field in trend:
+                    self.assertIsInstance(trend[field], str)
+                    self.assertTrue(trend[field].strip(), f"{trend['name']}: empty {field}")
+                    self.assertNotIn(trend[field], rendered)
+
     def test_every_trend_has_required_fields(self):
         for i, trend in enumerate(self.trends):
             missing = REQUIRED_TREND_FIELDS - set(trend.keys())

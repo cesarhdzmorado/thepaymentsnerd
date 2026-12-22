@@ -15,6 +15,9 @@ export function NavigationBar() {
           <Logo className="w-[176px] lg:w-[236px]" />
         </Link>
         <div className="flex shrink-0 items-center gap-4 lg:gap-7">
+          <Link href="/trends" className={NAV_LINK}>
+            trends
+          </Link>
           <Link href="/archive" className={NAV_LINK}>
             archive
           </Link>

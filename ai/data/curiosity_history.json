@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-22",
+    "text": "In 1971, the U.S. launched the first general-purpose credit card authorization network, linking computers at participating banks so merchants could check whether a card had available credit before completing a sale. It shifted fraud control from paper-based calls and later review toward electronic decisions at the point of purchase."
+  },
+  {
+    "date": "2026-12-21",
+    "text": "In 1971, the U.S. Postal Service and Treasury introduced the Postal Money Order Verification System, using a centralized computer to help postal clerks verify money orders and reduce fraud. It brought real-time fraud checks to a paper payment instrument well before online banking became common."
+  },
+  {
     "date": "2026-12-20",
     "text": "In 1983, the U.S. Postal Service introduced ZIP+4, adding four digits to ZIP codes to help sort mail more precisely—including checks and other payment documents moving through the postal system. The same address data that speeds delivery can also reduce misdirected payments and returned mail."
   },

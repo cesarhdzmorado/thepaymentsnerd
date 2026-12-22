@@ -1,49 +1,78 @@
 {
   "news": [
     {
-      "title": "Ramp\u2019s Financing Puts Payment Growth And Account Usage Under The Spotlight",
-      "body": "Crunchbase News ranked Ramp\u2019s financing among the week\u2019s largest venture rounds. The funding gives Ramp more capital to deploy, but the commercial test is whether investment translates into sustained use of its financial platform. Payment-volume growth and checking-account usage are the measures to watch, rather than treating an annualized revenue figure as full-year recognized revenue.",
-      "source": {
-        "name": "Crunchbase News",
-        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/"
-      }
-    },
-    {
-      "title": "Canton Activates Post-Quantum Signatures, Making Wallet Migration The Next Institutional Task",
-      "body": "Canton Network activated post-quantum signatures on December 19, 11 days after fast-tracking the rollout. Asset holders must move holdings to compatible wallets, so network activation does not complete the migration for institutions using it. Banks and custodians using Canton can now map their holdings against wallet compatibility and custody support to schedule the required transfers.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/ecosystems/2026-12-19-canton-network-activates-post-quantum-signatures-11-days-after-fast-tracking-rollout-456221"
-      }
-    },
-    {
-      "title": "FBI Warning Puts Fake Recruitment Inside Crypto Firms\u2019 Security Control Perimeter",
-      "body": "The FBI warned that TraderTraitor used a fake company, recruitment approaches and malicious coding tests to target crypto firms. The campaign makes hiring workflows and developer devices an entry point into businesses handling digital assets. Crypto custodians and payment firms can address that exposure through recruiter verification, isolated coding-test environments and tighter privileged-access controls.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-18-fbi-tradertraitor-fake-company-north-korean-thefts-456080"
-      }
-    },
-    {
-      "title": "Warner Bros. Discovery Deploys Seven AI Agents To Handle Invoice Exceptions",
-      "body": "Warner Bros. Discovery is using seven AI agents for production invoice-exception handling, according to newly published AWS case-study results reported by PYMNTS. The deployment puts AI into a specific accounts-payable workflow; recommendation acceptance does not establish accuracy or autonomous payment execution. Finance teams evaluating similar deployments can compare resolution times, erroneous recommendations and payment delays before expanding agent permissions.",
+      "title": "Stripe\u2019s Bridge Gets OCC Clearance to Begin Operating Its Banking Business",
+      "body": "The OCC gave Stripe-owned Bridge permission to begin banking operations, moving its plans beyond an application or conditional approval. That gives Stripe a cleared banking entity within its stablecoin infrastructure business, although permission alone does not establish which services customers can use today. Customer contracts, custody arrangements and any issuance migration are the next concrete measures of what changes.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/warner-bros-discovery-hands-invoice-errors-seven-ai-agents/"
+        "url": "https://www.pymnts.com/news/banking/2026/stripe-owned-bridge-gets-occ-clearance-launch-bank/"
       }
     },
     {
-      "title": "Uber And Illumia Plan To Extend Campus Funds Into Meals And Rides",
-      "body": "Uber and Illumia announced a partnership on December 18 to let students spend campus funds on meals and rides, with rollout planned for 2027. The arrangement would extend campus-payment balances into Uber services, although campus participation and eligible balance categories determine its actual reach. For campus payment providers, the next implementation questions are which institutions commit, how transactions settle and which purchases qualify.",
+      "title": "UK Finance Cyber Incidents Surpass Five Times the Monthly Average in November",
+      "body": "Material cyber incidents in UK finance reached a record in November, exceeding five times the monthly average, the Financial Times reported. The increase makes incident response and service continuity an immediate concern for banks and payment providers, though incident counts alone do not establish greater losses or severity. Service interruptions, shared vendor dependencies and remediation spending provide the concrete tests of how deeply the attacks affect payment infrastructure.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/partnerships/2026/uber-and-illumia-to-enable-students-to-spend-campus-funds-on-meals-and-rides/"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/b4f0ece7-1fa9-44a6-8714-b6f81f147769"
+      }
+    },
+    {
+      "title": "Hong Kong Ties Crypto Withdrawals to Stronger Security After Broker Hacks",
+      "body": "Hong Kong told crypto brokers to strengthen security or halt withdrawals following a string of hacks. That makes withdrawal availability contingent on safeguards, linking cybersecurity controls directly to customers\u2019 access to funds. Brokers\u2019 implementation timetables, suspension notices and customer communications will show how the requirements translate into restrictions on withdrawals.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325"
+      }
+    },
+    {
+      "title": "MoonPay Targets January Launch for Visa Cards Linked to Stablecoin Balances",
+      "body": "MoonPay plans to roll out stablecoin-linked Visa debit cards in January 2027 and has hired former Kulipa executives. The planned cards would connect stablecoin balances to card spending rather than require merchants to accept stablecoins directly. Supported markets, conversion charges and repeat spending after launch will determine whether the product offers a useful everyday payment option.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/business/2026-12-21-moonpay-visa-stablecoin-debit-cards-hires-former-kulipa-execs-456292"
+      }
+    },
+    {
+      "title": "Capital One\u2019s $993 Million Cars.com Deal Brings Financing Closer to Shopping",
+      "body": "Capital One plans to buy Cars.com for $993 million, with the marketplace expected to continue operating alongside Capital One Auto. Owning the shopping destination would give the bank an earlier opportunity to connect vehicle buyers and dealers with financing. Closing conditions come first; dealer adoption and financing placement will then test whether marketplace ownership improves customer acquisition.",
+      "source": {
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/capital-one-acquires-cars-com-993m-auto-dealer-finance/886430/"
       }
     }
   ],
-  "perspective": "Ramp\u2019s financing and Canton\u2019s security rollout put capital deployment, payment workflows and infrastructure readiness at the center of today\u2019s agenda.",
+  "perspective": "Bridge\u2019s banking clearance and Hong Kong\u2019s withdrawal safeguards put regulatory permission, security and access to funds at the center of today\u2019s payments agenda.",
   "curiosity": {
-    "text": "In 1983, the U.S. Postal Service introduced ZIP+4, adding four digits to ZIP codes to help sort mail more precisely\u2014including checks and other payment documents moving through the postal system. The same address data that speeds delivery can also reduce misdirected payments and returned mail."
+    "text": "In 1971, the U.S. launched the first general-purpose credit card authorization network, linking computers at participating banks so merchants could check whether a card had available credit before completing a sale. It shifted fraud control from paper-based calls and later review toward electronic decisions at the point of purchase."
   },
-  "whats_hot": []
+  "whats_hot": [
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Vantage Bank / Custodia",
+      "description": "Opens Hazel tokenized-deposit network to US bank applicants, subject to membership approval.",
+      "source_url": "https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Arch Network",
+      "description": "Acquires quantitative trading firm Velox for $35 million.",
+      "source_url": "https://www.theblock.co/news/deals/2026-12-21-arch-network-acquires-crypto-quant-trading-firm-velox-35-million-deal-valuing-arch-200-million-456339"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Amazon",
+      "description": "Launches Amazon product recommendations through Instinct on US iMessage and RCS.",
+      "source_url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Mesh Payments",
+      "description": "Selects MoonPay to integrate stablecoin infrastructure with corporate spend-management workflows.",
+      "source_url": "https://www.moonpay.com/newsroom/partnerships"
+    }
+  ]
 }
