@@ -6,7 +6,7 @@ import { unstable_cache } from "next/cache";
 import type { Newsletter } from "@/components/home/HomeSections";
 import { parseCuriosityFact } from "@/lib/curiosityFact";
 import { getNewsletterByDate, getRecentNewsletters } from "@/lib/newsletters";
-import { buildXPostDraft, splitSentences, type ShareCard, type ShareTarget } from "@/lib/shareCopy";
+import { buildXPostDrafts, splitSentences, type ShareCard, type ShareTarget } from "@/lib/shareCopy";
 import type { StudioIssue, StudioTrend } from "@/lib/shareStudio";
 import { getTrendArchive, loadStoryTrends } from "@/lib/trendArchive";
 import {
@@ -76,6 +76,7 @@ export function trendCard(archive: TrendArchive, slug: string, now: Date): CardO
     kind: "trend",
     slug,
     name: trend.name,
+    overview: trend.overview,
     total: stats.total,
     latestDate: stats.latestDate,
     weekly: stats.weekly,
@@ -105,11 +106,11 @@ function studioIssue(newsletter: Newsletter): StudioIssue | null {
   const curiosity = curiosityCard(newsletter);
   return {
     date: newsletter.publication_date,
-    draft: buildXPostDraft(issue),
-    curiosityDraft: curiosity ? buildXPostDraft(curiosity) : null,
+    draft: buildXPostDrafts(issue),
+    curiosityDraft: curiosity ? buildXPostDrafts(curiosity) : null,
     stories: (newsletter.content.news ?? []).flatMap((_, index) => {
       const card = storyCard(newsletter, index + 1);
-      return card ? { story: card.story, title: card.title, draft: buildXPostDraft(card) } : [];
+      return card ? { story: card.story, title: card.title, draft: buildXPostDrafts(card) } : [];
     }),
   };
 }
@@ -133,7 +134,7 @@ async function studioTrends(): Promise<StudioTrend[]> {
     const now = new Date();
     return archive.trends.flatMap(({ slug, name }) => {
       const card = trendCard(archive, slug, now);
-      return card ? { slug, name, draft: buildXPostDraft(card) } : [];
+      return card ? { slug, name, draft: buildXPostDrafts(card) } : [];
     });
   } catch (error) {
     console.error("Trends unavailable for the share studio:", error);

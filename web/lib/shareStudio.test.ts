@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { initialSelection, issuesFor, requestedIssueDate, selectedCard, settleSelection, type StudioIssue } from "./shareStudio";
 
+const posts = (text: string) => ({ reply: text, post: `${text} link` });
 const issue = (date: string, stories: number, fact: boolean): StudioIssue => ({
   date,
-  draft: `issue ${date}`,
-  curiosityDraft: fact ? `fact ${date}` : null,
-  stories: Array.from({ length: stories }, (_, index) => ({ story: index + 1, title: `t${index + 1}`, draft: `story ${date} ${index + 1}` })),
+  draft: posts(`issue ${date}`),
+  curiosityDraft: fact ? posts(`fact ${date}`) : null,
+  stories: Array.from({ length: stories }, (_, index) => ({ story: index + 1, title: `t${index + 1}`, draft: posts(`story ${date} ${index + 1}`) })),
 });
 const issues = [issue("2026-12-22", 5, false), issue("2026-12-21", 3, true)];
-const trends = [{ slug: "stablecoins", name: "Stablecoins", draft: "trend s" }, { slug: "bnpl", name: "BNPL", draft: "trend b" }];
+const trends = [{ slug: "stablecoins", name: "Stablecoins", draft: posts("trend s") }, { slug: "bnpl", name: "BNPL", draft: posts("trend b") }];
 const open = (params: Record<string, string | string[]>) => initialSelection(params, issues, trends);
 
 describe("share studio selection", () => {
@@ -20,7 +21,7 @@ describe("share studio selection", () => {
     expect(open({ kind: "story", date: "2026-12-21", story: "3", format: "portrait", theme: "light" })).toMatchObject({
       date: "2026-12-21", story: 3, format: "portrait", theme: "light",
     });
-    expect(selectedCard(open({ kind: "trend", slug: "bnpl" }), issues, trends)).toEqual({ target: { kind: "trend", slug: "bnpl" }, draft: "trend b" });
+    expect(selectedCard(open({ kind: "trend", slug: "bnpl" }), issues, trends)).toEqual({ target: { kind: "trend", slug: "bnpl" }, draft: posts("trend b") });
   });
 
   it("falls back, value by value, when a link is wrong", () => {

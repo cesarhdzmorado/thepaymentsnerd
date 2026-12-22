@@ -38,11 +38,12 @@ describe("share card records", () => {
 
   it("gives a trend 12 weeks of coverage and the date, not a countdown, of what is next", () => {
     const trends = parseTrends(
-      "current_trends:\n  - name: Pix\n    signals: [pix]\n",
+      "current_trends:\n  - name: Pix\n    public_summary: Pix is an instant-payment system.\n    signals: [pix]\n",
       "calendar:\n  - {date: 2026-01-05, event: Past, trend: Pix}\n  - {date: 2027-01-01, date_precision: quarter, event: Rules, trend: Pix}\n",
     );
     const card = trendCard(buildTrendArchive(trends, []), "pix", new Date("2026-12-22T09:00:00Z"));
     expect(card?.weekly).toHaveLength(12);
+    expect(card?.overview).toBe("Pix is an instant-payment system.");
     expect(card?.next).toEqual({ date: "Q1 2027", status: "expected", event: "Rules" });
   });
 });
@@ -58,6 +59,8 @@ describe("loadStudio", () => {
     expect(studio.issues.map(({ date }) => date)).toEqual(["2026-12-22", "2026-12-21", "2026-03-02"]);
     expect(studio.issues.map(({ curiosityDraft }) => Boolean(curiosityDraft))).toEqual([false, true, false]);
     expect(studio.issues[0].stories.map(({ title }) => title)).toEqual(["Story 1", "Story 2"]);
+    expect(studio.issues[0].stories[0].draft.reply).toBe("Story 1\n\nBody.");
+    expect(studio.issues[0].stories[0].draft.post).toMatch(/^Story 1\n\nBody\.\n\nhttps:\S+share_story$/);
     expect(studio.trends).toEqual([]);
 
     mocks.getNewsletterByDate.mockClear();
