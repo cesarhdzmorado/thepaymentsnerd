@@ -23,6 +23,8 @@ import {
   shortTrendName,
   slugifyTrend,
   splitMilestones,
+  storyTrends,
+  subscribeHeading,
   tagStory,
   trendStats,
   type ArchiveIssue,
@@ -102,6 +104,59 @@ describe("trend YAML", () => {
     expect(publicTrendCopy("For the next edition, look for coverage of the vote.")).toBe("");
   });
 
+  it("drops sentences that open with an instruction, and only those", () => {
+    for (const sentence of [
+      "Judge adoption by recurring payment usage rather than issuance.",
+      "Track merchant pricing.",
+      "Focus on live volumes.",
+      "Cover the vote and its consequences.",
+      "Watch for the final rule.",
+      "Look for production volumes.",
+      "Treat pilots as early signals.",
+      "Do not lead with token prices.",
+      "Don’t repeat last week’s figures.",
+      "Always separate announced volumes from settled ones.",
+      "When a pilot launches, judge it by repeat usage.",
+      "Adoption is early; judge it by repeat usage.",
+      "The market is early, so treat pilots with care.",
+      "Announced pilots must be separated from production usage.",
+    ]) {
+      expect(publicTrendCopy(`Wallets are growing. ${sentence} Banks are responding.`), sentence).toBe("Wallets are growing. Banks are responding.");
+    }
+    for (const sentence of [
+      "Check fraud is rising.",
+      "Track records matter in licensing.",
+      "Use cases are widening.",
+      "Follow-on funding has slowed.",
+      "Never before have wallets grown so quickly.",
+      "Coverage is widening, and monitoring costs are falling.",
+      "In Europe, coverage of instant payments is close to complete.",
+      "Regulators judge firms by outcomes.",
+    ]) {
+      expect(publicTrendCopy(sentence)).toBe(sentence);
+    }
+  });
+
+  it("prefers the public copy, and falls back per field", () => {
+    const trend = (fields: string) =>
+      parseTrends(`current_trends:\n  - name: "Digital Euro"\n    description: "A project. Judge it by the text."\n    watch_for: "Fees; and track pilots."\n${fields}`)[0];
+    expect(trend("")).toMatchObject({ overview: "A project.", watchFor: ["Fees"] });
+    // Written for readers, so it is published as it stands.
+    expect(trend('    public_summary: "Track it here. Every edition."\n')).toMatchObject({ overview: "Track it here. Every edition.", watchFor: ["Fees"] });
+    expect(trend('    public_watch_for: "Holding limits; and fees."\n')).toMatchObject({ overview: "A project.", watchFor: ["Holding limits", "fees"] });
+    for (const empty of ['""', "", "[]"]) {
+      expect(trend(`    public_summary: ${empty}\n    public_watch_for: ${empty}\n`)).toMatchObject({ overview: "A project.", watchFor: ["Fees"] });
+    }
+  });
+
+  it("does not say payment twice in the subscribe heading", () => {
+    expect(subscribeHeading("stablecoins")).toBe("get daily updates on stablecoins and payments");
+    expect(subscribeHeading("payment fraud")).toBe("get daily updates on payment fraud");
+    expect(subscribeHeading("real-time payments")).toBe("get daily updates on real-time payments");
+    expect(subscribeHeading("EU/UK Payments regulation")).toBe("get daily updates on EU/UK Payments regulation");
+    expect(subscribeHeading("repayment plans")).toBe("get daily updates on repayment plans and payments");
+  });
+
   it("returns an empty list for missing, malformed or wrongly shaped input", () => {
     for (const raw of ["", "# only a comment", "current_trends: [unclosed", "current_trends: text", "- a\n- b", "current_trends:\n  - weight: 3\n  - 7\n  - name: ''"]) {
       expect(parseTrends(raw, CALENDAR)).toEqual([]);
@@ -146,6 +201,9 @@ describe("live ai/*.yml", () => {
       expect(trend.signals.length).toBeGreaterThan(0);
       expect(trend.overview).not.toBe("");
       expect(`${trend.overview} ${trend.watchFor.join(" ")}`).not.toMatch(/\bedition\b|review window|boilerplate|caveat/i);
+      expect(`${trend.overview} ${trend.watchFor.join(". ")}`).not.toMatch(/(?:^|[.;] )(?:judge|track|focus on|cover|watch|look for|treat)\b/i);
+      // An overview is evergreen. A dated event belongs in ai/calendar.yml.
+      expect(trend.overview).not.toMatch(/\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/);
       expect(`trend:${trend.slug}`.length).toBeLessThanOrEqual(64); // /api/subscribe cuts the source there
     }
   });
@@ -288,6 +346,38 @@ describe("story tagging", () => {
   });
 });
 
+describe("trend links on a story", () => {
+  const slugs = (story: unknown, limit?: number) => storyTrends([story], liveTrends, limit)[0].map(({ slug }) => slug);
+
+  it("uses the archive's tags, with a label for the pill", () => {
+    const story = { title: "Klarna and Visa Test Stablecoin Refunds", body: "The buy now, pay later firm will settle in USDC." };
+    const issue = normalizeIssue({ publication_date: "2026-12-01", content: { news: [story] } });
+    const archived = buildTrendArchive(liveTrends, issue ? [issue] : []).stories[0].tags.map(({ slug }) => slug);
+    expect(slugs(story)).toEqual(archived);
+    expect(storyTrends([story], liveTrends)[0]).toEqual([
+      { slug: STABLECOINS, name: "Stablecoins, Tokenized Money & Settlement", label: "stablecoins" },
+      { slug: BNPL, name: "BNPL & Embedded Credit", label: "BNPL" },
+    ]);
+  });
+
+  it("keeps the strongest three", () => {
+    const story = {
+      title: "Stablecoin Fraud Hits BNPL",
+      body: "Apple Pay and Pix were also affected in an open banking breach.",
+    };
+    expect(tagStory({ title: story.title, summary: story.body }, compiled).length).toBeGreaterThan(3);
+    expect(slugs(story).sort()).toEqual([BNPL, FRAUD, STABLECOINS].sort());
+    expect(slugs(story, 1)).toHaveLength(1);
+  });
+
+  it("stays in story order and gives none for a miss, an odd shape or no definitions", () => {
+    const hit = { headline: "Stablecoin rules land" };
+    expect(storyTrends([null, "text", { title: "Card fees rise" }, hit], liveTrends).map((links) => links.length)).toEqual([0, 0, 0, 1]);
+    expect(storyTrends([hit], [])).toEqual([[]]);
+    expect(storyTrends([], liveTrends)).toEqual([]);
+  });
+});
+
 describe("coverage statistics", () => {
   const now = new Date("2026-12-22T23:30:00Z");
   const on = (...dates: string[]) => dates.map((date) => ({ date }));
@@ -420,6 +510,17 @@ describe("archive and search", () => {
     expect(snippet.startsWith("…")).toBe(true);
     expect(snippet.length).toBeLessThanOrEqual(153);
     expect(searchSnippet("Short body.", ["zzz"])).toBe("Short body.");
+  });
+
+  it("centres a snippet on accented text, composed or not", () => {
+    // Accents and a ligature before the hit would shift an offset taken from folded text.
+    const body = `${"São Paulo’s café ofﬁce opened às dez. ".repeat(8)}Itaú now offers Pix Automático to every customer in the country, it said on Monday.`;
+    for (const text of [body, body.normalize("NFD")]) {
+      const snippet = searchSnippet(text, ["automatico"]);
+      expect(snippet.normalize("NFC")).toContain("Pix Automático to every");
+      expect(snippet.startsWith("…")).toBe(true);
+      expect(text).toContain(snippet.slice(1).replace(/[….]$/, ""));
+    }
   });
 });
 

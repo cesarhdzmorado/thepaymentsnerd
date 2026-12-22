@@ -33,10 +33,15 @@ const nextConfig: NextConfig = {
   // The issue social card reads its font and wordmark from web/fonts at
   // runtime. Those reads are not traced automatically, so without this the
   // files are missing from the deployed function and the image returns 500.
-  // The trend pages, search and sitemap also read the tracked themes and the
+  // The home and issue pages (trend links), the trend pages, search and the
+  // sitemap also read the tracked themes and the
   // milestone calendar, which live outside web/ in the Python project.
   outputFileTracingIncludes: {
     "/issues/*/opengraph-image": ["./fonts/**/*"],
+    // "/" also matches every other route. The two files are small, and listing
+    // the routes that need them keeps the intent readable.
+    "/": TREND_SOURCES,
+    "/issues/*": TREND_SOURCES,
     "/trends/opengraph-image": ["./fonts/**/*", ...TREND_SOURCES],
     "/trends/*/opengraph-image": ["./fonts/**/*", ...TREND_SOURCES],
     "/trends": TREND_SOURCES,

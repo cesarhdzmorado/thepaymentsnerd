@@ -26,6 +26,7 @@
   --warning: #FFB224;
   --error: #FF6B6B;
   --selection: rgba(61, 242, 143, 0.28);
+  --scrim: rgba(4, 8, 6, 0.78);
 }
 
 /* Light-surface variant: follows the system when the visitor prefers light,
@@ -53,6 +54,7 @@
     --warning: #8A5A00;
     --error: #B42318;
     --selection: rgba(10, 122, 71, 0.2);
+    --scrim: rgba(10, 15, 13, 0.5);
   }
 }
 [data-theme="light"] {
@@ -77,6 +79,7 @@
   --warning: #8A5A00;
   --error: #B42318;
   --selection: rgba(10, 122, 71, 0.2);
+  --scrim: rgba(10, 15, 13, 0.5);
 }
 
 /* Type */

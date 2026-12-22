@@ -5,7 +5,7 @@
 import matter from "gray-matter";
 import { stripInternalNotes } from "./internalNotes";
 import { isIssueDate, issuePath, trendPath } from "./seo";
-import { MIN_QUERY_LENGTH, normalizeQuery, queryTerms, tokenize } from "./searchText";
+import { foldWithOrigins, MIN_QUERY_LENGTH, normalizeQuery, queryTerms, tokenize } from "./searchText";
 import { TREND_RULES, type TrendRule } from "./trendRules";
 
 const DAY_MS = 86_400_000;
@@ -126,10 +126,38 @@ export function inlineTrendName(shortName: string): string {
   return shortName.replace(/\b[A-Z][a-z]+\b/g, (word) => word.toLowerCase());
 }
 
-// Trend copy in config.yml is written for the agents as well as for people.
-// Sentences that brief the agents are not published.
-const AGENT_BRIEFING =
-  /\b(?:editions?|review window|this window|look for coverage|follow-up stories|boilerplate|caveats?|not evidence|corridor-level evidence|treat (?:it|them) as|counts? only|counted on)\b/i;
+/** "get daily updates on stablecoins and payments", without saying "payment" twice. */
+export function subscribeHeading(name: string): string {
+  return `get daily updates on ${name}${/\bpayments?\b/i.test(name) ? "" : " and payments"}`;
+}
+
+// `description` and `watch_for` in config.yml are written for the agents as well
+// as for people. A trend with `public_summary` / `public_watch_for` publishes
+// those instead. For the rest, sentences that brief the agents are dropped:
+// better a shorter overview than an instruction on a public page.
+const BRIEFING_PHRASE =
+  /\b(?:editions?|review window|this window|look for coverage|follow-up stories|boilerplate|caveats?|not evidence|corridor-level evidence|treat (?:it|them) as|counts? only|counted on|(?:must|should|needs? to) be (?:separated|distinguished|judged|covered|framed|discounted))\b/i;
+
+// Verbs that open an instruction. Words that are as often nouns ("check fraud",
+// "track record", "use cases") need the words that make them a command.
+const INSTRUCTION = [
+  "judge", "assess", "weigh", "measure", "compare", "monitor", "prioriti[sz]e", "emphasi[sz]e", "highlight",
+  "ignore", "avoid", "skip", "exclude", "include", "prefer", "favou?r", "treat", "consider", "distinguish",
+  "remember", "verify", "explain", "mention", "cite", "flag", "require", "watch", "cover",
+  "track(?! records?\\b)", "follow(?![- ]?(?:up|on)\\b)", "focus (?:on|only)", "look (?:for|at|beyond|past)", "lead with",
+  "separate\\b.*\\bfrom", "check (?:whether|that|for|if|how)", "count (?:only|on|it|them)", "note (?:that|how|whether)",
+  "ask (?:whether|how|who|what)", "report (?:only|on|whether)", "use (?:this|these|it|them|only)",
+  "keep (?:it|them|this|these|to)", "be (?:wary|careful|sceptical|skeptical)", "do not", "don['\u2019]t", "never(?! before\\b)",
+].join("|");
+const INSTRUCTION_SENTENCE = new RegExp(
+  "(?:^|[;:]\\s+|,\\s+(?:so|then)\\s+|^(?:for|when|if|in|before|after|unless|where|until)\\b[^,]*,\\s+)" +
+    `(?:(?:please|also|always|then|instead|only|and|but)\\s+)*(?:${INSTRUCTION})\\b`,
+  "i",
+);
+
+function briefsAgents(sentence: string): boolean {
+  return BRIEFING_PHRASE.test(sentence) || INSTRUCTION_SENTENCE.test(sentence.trim());
+}
 
 function sentences(value: string): string[] {
   return value
@@ -140,14 +168,14 @@ function sentences(value: string): string[] {
 }
 
 export function publicTrendCopy(value: string): string {
-  return sentences(value).filter((sentence) => !AGENT_BRIEFING.test(sentence)).join(" ");
+  return sentences(value).filter((sentence) => !briefsAgents(sentence)).join(" ");
 }
 
 function watchList(value: string): string[] {
   return sentences(value)
     .flatMap((sentence) => sentence.split(/\s*;\s*/))
     .map((item) => item.replace(/^and\s+/i, "").replace(/\.$/, "").trim())
-    .filter((item) => item && !AGENT_BRIEFING.test(item));
+    .filter(Boolean);
 }
 
 function periodEnd(date: string, precision: MilestonePrecision): string {
@@ -202,14 +230,15 @@ export function parseTrends(configRaw: string, calendarRaw = ""): TrendDefinitio
     const name = text(entry?.name);
     const slug = slugifyTrend(name);
     if (!entry || !slug || trends.has(slug)) continue;
+    const publicWatchFor = watchList(text(entry.public_watch_for));
     trends.set(slug, {
       slug,
       name,
       shortName: shortTrendName(name),
       weight: typeof entry.weight === "number" && Number.isFinite(entry.weight) ? entry.weight : 0,
       status: text(entry.status) || "active",
-      overview: publicTrendCopy(text(entry.description)),
-      watchFor: watchList(text(entry.watch_for)),
+      overview: text(entry.public_summary) || publicTrendCopy(text(entry.description)),
+      watchFor: publicWatchFor.length ? publicWatchFor : watchList(text(entry.watch_for)).filter((item) => !briefsAgents(item)),
       companies: textList(entry.companies_to_watch),
       signals: textList(entry.signals),
       milestones: milestones.get(name) ?? [],
@@ -228,6 +257,14 @@ export function normalizeSource(source: unknown, fallbackUrl?: unknown): { name:
   const url = httpUrl(entry?.url) ?? httpUrl(inline) ?? httpUrl(fallbackUrl);
   const name = label.replace(/https?:\/\/\S+/, "").replace(/[\s\-–—:|(]+$/, "").trim();
   return { name: name || (url ? new URL(url).hostname.replace(/^www\./, "") : null), url };
+}
+
+/** A story's headline and summary under any of the names they have been stored as. */
+function storyText(story: Record<string, unknown> | null): Pick<ArchiveStory, "title" | "summary"> {
+  return {
+    title: stripInternalNotes(text(story?.title) || text(story?.headline)).trim(),
+    summary: stripInternalNotes(text(story?.body) || text(story?.summary) || text(story?.description)).trim(),
+  };
 }
 
 /** One `newsletters` row in any historical shape. Null when it holds nothing usable. */
@@ -251,7 +288,7 @@ export function normalizeIssue(row: unknown): ArchiveIssue | null {
 
   for (const item of Array.isArray(items) ? items : []) {
     const story = record(item);
-    const title = stripInternalNotes(text(story?.title) || text(story?.headline)).trim();
+    const { title, summary } = storyText(story);
     const key = tokenize(title);
     if (!story || !key || seen.has(key)) continue;
     seen.add(key);
@@ -260,7 +297,7 @@ export function normalizeIssue(row: unknown): ArchiveIssue | null {
       id: `${date}-${stories.length + 1}`,
       date,
       title,
-      summary: stripInternalNotes(text(story.body) || text(story.summary) || text(story.description)).trim(),
+      summary,
       sourceName: source.name,
       sourceUrl: source.url,
     });
@@ -361,6 +398,29 @@ export function tagStory(story: Pick<ArchiveStory, "title" | "summary">, compile
     return count(rest) >= 2 ? [{ slug, strength: "body" }] : [];
   });
   return tags.sort((a, b) => STRENGTH_ORDER.indexOf(a.strength) - STRENGTH_ORDER.indexOf(b.strength));
+}
+
+/** A trend as a story card links to it. */
+export interface StoryTrend {
+  slug: string;
+  name: string;
+  /** "digital euro", "BNPL" */
+  label: string;
+}
+
+export const MAX_STORY_TRENDS = 3;
+
+/** The trends to link from each story of an issue, strongest evidence first, in story order. */
+export function storyTrends(stories: unknown[], trends: TrendDefinition[], limit = MAX_STORY_TRENDS): StoryTrend[][] {
+  const compiled = compileTrends(trends);
+  const links = new Map(
+    trends.map(({ slug, name, shortName }): [string, StoryTrend] => [slug, { slug, name, label: inlineTrendName(shortName) }]),
+  );
+  return stories.map((story) =>
+    tagStory(storyText(record(story)), compiled)
+      .slice(0, limit)
+      .flatMap(({ slug }) => links.get(slug) ?? []),
+  );
 }
 
 /* ------------------------------------------------------------- statistics */
@@ -566,9 +626,10 @@ const SNIPPET_LENGTH = 150;
 /** A window of `body` around the first hit, cut at spaces. */
 export function searchSnippet(body: string, terms: string[]): string {
   if (body.length <= SNIPPET_LENGTH) return body;
-  const lower = body.toLowerCase();
-  const hits = terms.map((term) => lower.search(new RegExp(`(?<![\\p{L}\\p{N}])${term}`, "u"))).filter((at) => at >= 0);
-  const hit = hits.length ? Math.min(...hits) : 0;
+  // Terms are folded, so look for them in folded text and map the hit back.
+  const { folded, origin } = foldWithOrigins(body);
+  const hits = terms.map((term) => folded.search(new RegExp(`(?<![\\p{L}\\p{N}])${term}`, "u"))).filter((at) => at >= 0);
+  const hit = hits.length ? origin[Math.min(...hits)] : 0;
   let start = hit < SNIPPET_LENGTH * 0.6 ? 0 : body.lastIndexOf(" ", hit - 50) + 1;
   if (start < 0) start = 0;
   const cut = body.lastIndexOf(" ", start + SNIPPET_LENGTH);

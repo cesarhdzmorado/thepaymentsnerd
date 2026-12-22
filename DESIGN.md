@@ -33,6 +33,7 @@ Dark is the default on `:root`. The light values apply under `@media (prefers-co
 | `--warning` | `#FFB224` | `#8A5A00` | Warning tags |
 | `--error` | `#FF6B6B` | `#B42318` | Errors |
 | `--selection` | `rgba(61, 242, 143, 0.28)` | `rgba(10, 122, 71, 0.2)` | Text selection |
+| `--scrim` | `rgba(4, 8, 6, 0.78)` | `rgba(10, 15, 13, 0.5)` | Page behind a dialog |
 
 Viewport `themeColor` is `#0A0F0D` by default and `#F4F7F5` when the system prefers light.
 
@@ -72,9 +73,11 @@ Loaded with `next/font` (`display: swap`). Mono weights are 400, 500, and 700. T
 
 **Issue.** No repeated home hero. The title is the date. Prev and latest sit on one line and do not wrap at 390px. Then the perspective note, the lead panel, a compact subscribe bar, a story list with full text, the fact card and the deal cards. No boot, palette or countdown.
 
-**Trends (`/trends`, `/trends/[slug]`).** The index is one panel of rows: name, next milestone, weekly bars, counts. The whole row is the link. A dossier runs status line, title, overview behind the 2px accent rule with "what to watch" beside it, four stat cells, the subscribe bar, then coverage next to the milestone rail, then related trends. The newest 20 stories carry their summary; older ones are headline rows that open in place. Weekly bars are 5px wide with a 2px gap, `--border-input` with the last four weeks in `--accent`, each scaled to its own trend, so the peak is always printed. The next milestone is the filled accent dot. Day dates count down in days; months and quarters stay approximate.
+**Trends (`/trends`, `/trends/[slug]`).** The index is one panel of rows: name, next milestone, weekly bars, counts. The whole row is the link. A dossier runs status line, title, overview behind the 2px accent rule with "what to watch" beside it, four stat cells, the subscribe bar, then coverage next to the milestone rail, then related trends. Below 1024px the stories come first and the rail after them; the milestone in the status line links to it. The newest 20 stories carry their summary; older ones are headline rows that open in place. Weekly bars are 5px wide with a 2px gap, `--border-input` with the last four weeks in `--accent`, each scaled to its own trend, so the peak is always printed. The next milestone is the filled accent dot. Day dates count down in days; months and quarters stay approximate.
 
-**Search palette.** ⌘K or Ctrl+K on home, trends and the archive. Page jumps first, then trends, then past stories. Matches are set in `--accent`. The result list has a fixed height, so the panel never resizes. On trends and the archive the button is also there on touch screens.
+**Trend pills.** A story on home or an issue links to up to three trends it is tagged with: 12px mono in `--muted`, 1px `--border-strong`, 3px radius, `--accent` text and border on hover. The link is 44px tall on phones and 36px from 640px, taller than the pill it draws. On an issue and the lead panel pills share the source line; on home rows they sit under the headline, outside the row’s toggle. No match, no pills.
+
+**Search palette.** ⌘K or Ctrl+K on home, trends and the archive. Page jumps first, then trends, then past stories. Matches are set in `--accent`. The result list has a fixed height, so the panel never resizes. The page behind sits under `--scrim` and does not scroll. On trends and the archive the button is also there on touch screens.
 
 **Subscribe.** Mono field on `--bg` with `--border-input`. The primary button is accent, full width in the panel. Focus ring is 2px accent, 2px offset.
 
@@ -115,7 +118,7 @@ Issue images are 1200 by 630, dark `#0A0F0D`, wordmark top left, date top right,
 | `web/components/NavigationBar.tsx` | 60/68px nav |
 | `web/components/home/HomeSections.tsx` | Home and issue panels, fact card, deal cards, boot sequence |
 | `web/components/home/DealsTicker.tsx`, `NextDrop.tsx`, `CommandPalette.tsx` | Deal ping, countdown, ⌘K search palette |
-| `web/components/trends/` | Weekly bars, milestone rail, coverage timeline, subscribe bar |
+| `web/components/trends/` | Weekly bars, milestone rail, coverage timeline, subscribe bar, story trend pills |
 | `web/lib/curiosityFact.ts`, `web/lib/deals.ts` | Fact card parsing, country codes and deal amounts (web and email) |
 | `web/app/issues/[date]/page.tsx` | Issue layout |
 | `web/app/issues/[date]/opengraph-image.tsx` | Issue social image |
