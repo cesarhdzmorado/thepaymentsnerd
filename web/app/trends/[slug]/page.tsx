@@ -18,6 +18,7 @@ import {
   relatedTrends,
   SPARKLINE_WEEKS,
   splitMilestones,
+  subscribeHeading,
   trendStats,
   type TrendDefinition,
 } from "@/lib/trends";
@@ -49,11 +50,6 @@ export async function generateMetadata({ params }: TrendPageProps): Promise<Meta
     openGraph: { type: "website", title, description, url: trendUrl(slug), siteName: "/thepaymentsnerd" },
     twitter: { card: "summary_large_image", title, description },
   };
-}
-
-function subscribeHeading(name: string): string {
-  // "real-time payments and payments" says it twice.
-  return `get daily updates on ${name}${/\bpayments\b/i.test(name) ? "" : " and payments"}`;
 }
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
@@ -101,7 +97,14 @@ export default async function TrendPage({ params }: TrendPageProps) {
       />
       <div className="mx-auto w-full max-w-[1180px] px-[18px] sm:px-10">
         <EditionStatus label="trend dossier" storyCount={stories.length}>
-          <span>{next ? `next milestone ${milestoneCountdown(next, now)}` : "no dated milestone yet"}</span>
+          {next ? (
+            // On a phone the rail comes after the stories; this is the way straight to it.
+            <a href="#milestones" className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:text-[var(--link)] md:min-h-0">
+              next milestone {milestoneCountdown(next, now)}
+            </a>
+          ) : (
+            <span>no dated milestone yet</span>
+          )}
           <CommandPalette commands={[]} showOnTouch />
         </EditionStatus>
 
@@ -156,12 +159,13 @@ export default async function TrendPage({ params }: TrendPageProps) {
         </div>
 
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-6">
-          <aside className="lg:order-2 lg:pt-[35px]">
-            <MilestoneRail milestones={trend.milestones} now={now} />
-          </aside>
-          <div className="min-w-0 lg:order-1">
+          {/* Source order is reading order: stories first on a phone, side by side from lg. */}
+          <div className="min-w-0">
             <CoverageTimeline stories={stories} />
           </div>
+          <aside className="lg:pt-[35px]">
+            <MilestoneRail milestones={trend.milestones} now={now} />
+          </aside>
         </div>
 
         {related.length ? (

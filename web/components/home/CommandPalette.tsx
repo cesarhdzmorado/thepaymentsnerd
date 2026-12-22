@@ -29,6 +29,15 @@ const PAGES: PaletteCommand[] = [
 
 const DEBOUNCE_MS = 140;
 
+interface Found {
+  query: string;
+  results: SearchResult[];
+  /** Why there are no results, when the search itself did not work. */
+  error: string | null;
+}
+
+const NOTHING_FOUND: Found = { query: "", results: [], error: null };
+
 function resultRow(result: SearchResult, index: number): PaletteRow {
   const date = result.date
     ? new Date(`${result.date}T00:00:00Z`)
@@ -64,11 +73,7 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
-  const [found, setFound] = useState<{ query: string; results: SearchResult[]; failed: boolean }>({
-    query: "",
-    results: [],
-    failed: false,
-  });
+  const [found, setFound] = useState<Found>(NOTHING_FOUND);
   const inputRef = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const answers = useRef(new Map<string, SearchResult[]>());
@@ -98,7 +103,7 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
     enterPending.current = false;
     setQuery("");
     setSelected(0);
-    setFound({ query: "", results: [], failed: false });
+    setFound(NOTHING_FOUND);
     setOpen(true);
   }, []);
 
@@ -137,23 +142,40 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  // Hold the page still behind the dialog. The padding stands in for the
+  // scrollbar, so nothing shifts sideways where scrollbars take up room.
+  useEffect(() => {
+    if (!open) return;
+    const { style } = document.body;
+    const before = { overflow: style.overflow, paddingRight: style.paddingRight };
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    style.overflow = "hidden";
+    if (scrollbar > 0) style.paddingRight = `${scrollbar}px`;
+    return () => {
+      style.overflow = before.overflow;
+      style.paddingRight = before.paddingRight;
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open || !searching) return;
     const known = answers.current.get(term);
     if (known) {
-      setFound({ query: term, results: known, failed: false });
+      setFound({ query: term, results: known, error: null });
       return;
     }
     const request = new AbortController();
     const timer = window.setTimeout(async () => {
+      let error = "archive search is unavailable. try again.";
       try {
         const response = await fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: request.signal });
+        if (response.status === 429) error = "too many searches. try again in a minute.";
         const data = await response.json();
         if (!response.ok || !data.ok) throw new Error(data.message);
         answers.current.set(term, data.results);
-        setFound({ query: term, results: data.results, failed: false });
+        setFound({ query: term, results: data.results, error: null });
       } catch {
-        if (!request.signal.aborted) setFound({ query: term, results: [], failed: true });
+        if (!request.signal.aborted) setFound({ query: term, results: [], error });
       }
     }, DEBOUNCE_MS);
     return () => {
@@ -198,8 +220,8 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
     ? "search trends and every past story"
     : waiting
       ? "searching…"
-      : found.failed
-        ? "archive search is unavailable. try again."
+      : found.error
+        ? found.error
         : `${found.results.length === 20 ? "top 20" : found.results.length} from the archive`;
 
   return (
@@ -220,7 +242,7 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
           role="dialog"
           aria-modal="true"
           aria-label="Search and jump"
-          className="fixed inset-0 z-[95] flex items-start justify-center bg-[rgba(4,8,6,0.78)] px-4 pt-[8vh] sm:pt-[14vh]"
+          className="fixed inset-0 z-[95] flex items-start justify-center bg-[var(--scrim)] px-4 pt-[8vh] sm:pt-[14vh]"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) close();
           }}
@@ -247,13 +269,13 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
                 aria-activedescendant={rows[selected] ? `tpn-cmd-${selected}` : undefined}
                 autoComplete="off"
                 spellCheck={false}
-                className="min-w-0 flex-1 bg-transparent text-[16px] text-[var(--text-strong)] outline-none placeholder:text-[var(--muted)] sm:text-[15px]"
+                className="min-w-0 flex-1 rounded-[3px] bg-transparent px-1.5 py-1 text-[16px] text-[var(--text-strong)] placeholder:text-[var(--muted)] sm:text-[15px]"
               />
               <button
                 type="button"
                 tabIndex={-1}
                 onClick={close}
-                className="rounded-[3px] border border-[var(--border)] px-2 py-1 text-[12px] text-[var(--muted)] hover:text-[var(--text-strong)]"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[3px] border border-[var(--border)] px-2 text-[12px] text-[var(--muted)] hover:text-[var(--text-strong)] sm:min-h-9"
               >
                 esc
               </button>
@@ -273,7 +295,7 @@ export function CommandPalette({ commands, showOnTouch = false }: { commands: Pa
                   aria-selected={i === selected}
                   onMouseMove={() => setSelected(i)}
                   onClick={() => run(row)}
-                  className={`cursor-pointer rounded-[2px] px-3 py-2.5 font-mono text-[13px] ${
+                  className={`cursor-pointer rounded-[3px] px-3 py-2.5 font-mono text-[13px] ${
                     i === selected
                       ? "bg-[var(--surface-raised)] text-[var(--text-strong)] shadow-[inset_2px_0_0_var(--accent)]"
                       : "text-[var(--text-soft)]"

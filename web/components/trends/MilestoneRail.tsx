@@ -52,7 +52,7 @@ export function MilestoneRail({ milestones, now }: { milestones: TrendMilestone[
   return (
     <section aria-labelledby="milestones" className="rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
       <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-[18px] py-2.5 font-mono text-[12px] text-[var(--muted)]">
-        <h2 id="milestones" className="font-medium text-[var(--text)]">milestones</h2>
+        <h2 id="milestones" className="scroll-mt-24 font-medium text-[var(--text)]">milestones</h2>
         <span>
           {upcoming.length} ahead{past.length ? ` · ${past.length} passed` : ""}
         </span>
