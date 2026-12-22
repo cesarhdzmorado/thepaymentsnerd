@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type { Newsletter } from "@/components/home/HomeSections";
+import { monthBounds } from "@/lib/archive";
 import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { supabase } from "@/lib/supabaseClient";
 
@@ -64,4 +65,36 @@ export async function getAdjacentDates(
     prev: prevData?.publication_date || null,
     next: nextData?.publication_date || null,
   };
+}
+
+// PostgREST caps a response at 1,000 rows by default, so long reads are paged.
+const PAGE_SIZE = 500;
+
+/** Every publication date, newest first. Throws on a failed read. */
+export async function getPublicationDates(): Promise<string[]> {
+  const dates: string[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("newsletters")
+      .select("publication_date")
+      .order("publication_date", { ascending: false })
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw new Error(`Unable to fetch publication dates: ${error.message}`);
+    dates.push(...(data ?? []).map((row) => row.publication_date as string));
+    if ((data ?? []).length < PAGE_SIZE) return dates;
+  }
+}
+
+/** Raw rows for one month ("2026-12"), in whatever shape they were stored. */
+export async function getNewsletterRowsForMonth(monthKey: string): Promise<unknown[]> {
+  const [year, month] = monthKey.split("-");
+  const { start, end } = monthBounds(year, month);
+  const { data, error } = await supabase
+    .from("newsletters")
+    .select("publication_date, content")
+    .gte("publication_date", start)
+    .lt("publication_date", end)
+    .order("publication_date", { ascending: false });
+  if (error) throw new Error(`Unable to fetch newsletters for ${monthKey}: ${error.message}`);
+  return data ?? [];
 }

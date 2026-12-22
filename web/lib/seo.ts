@@ -17,6 +17,22 @@ export function issueUrl(date: string): string {
   return `${SITE_URL}${issuePath(date)}`;
 }
 
+export function trendPath(slug: string): string {
+  return `/trends/${slug}`;
+}
+
+export function trendUrl(slug: string): string {
+  return `${SITE_URL}${trendPath(slug)}`;
+}
+
+/** Cut at a word so the result, ellipsis included, fits in `max` characters. */
+export function truncateAtWord(value: string, max: number): string {
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, "")}…`;
+}
+
 export function issueTitle(newsletter: Newsletter): string {
   const lead = stripInternalNotes(newsletter.content.news?.[0]?.title ?? "").trim();
   return lead ? `${lead} | /thepaymentsnerd` : `${newsletter.publication_date} | /thepaymentsnerd`;
