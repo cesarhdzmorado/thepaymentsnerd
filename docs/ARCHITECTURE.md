@@ -221,6 +221,7 @@ web/
 | Route | Method | Auth | Description |
 |-------|--------|------|-------------|
 | `/api/subscribe` | POST | Public (rate-limited, optional Turnstile) | Accept email, send confirmation (5 req/15 min/IP; max 1 email per 10 min and 3/day per address) |
+| `/api/search` | GET | Public (rate-limited) | Search trends and past stories for ⌘K (60 req/min/IP; CDN-cached) |
 | `/api/confirm` | GET / POST | Token | GET: validate link, redirect to `/confirm`. POST: activate subscription |
 | `/api/unsubscribe` | POST | Token | Deactivate subscription |
 | `/api/send-daily` | POST | Bearer | Send newsletter to all active subscribers |
@@ -485,6 +486,10 @@ CRON_SECRET                 # API authentication
 - IP-based rate limiting: 5 requests per 15-minute window per IP address
 - Returns HTTP 429 (Too Many Requests) when limit is exceeded
 - Implemented with an in-memory store (resets on serverless cold starts)
+
+**`/api/search` endpoint:**
+- 60 requests per minute per IP address, same in-memory approach (`web/lib/rateLimit.ts`)
+- Returns HTTP 429 with `Retry-After` and `Cache-Control: no-store`
 
 ### Input Validation
 
