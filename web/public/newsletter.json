@@ -1,57 +1,78 @@
 {
   "news": [
     {
-      "title": "AI-Powered Card Skimming Puts Merchant Checkout Security Back on the Agenda",
-      "body": "PYMNTS reports a resurgence in AI-powered card-skimming attacks, drawing on InfoHawk findings and merchant fraud-management research. For ecommerce merchants and acquirers, payment-page security remains a direct concern for card-data exposure and incident response. Review payment-page monitoring and supplier access, with clear procedures for identifying affected transaction periods and coordinating customer notifications.",
+      "title": "Stripe\u2019s Bridge Gets OCC Clearance to Begin Operating Its Banking Business",
+      "body": "The OCC gave Stripe-owned Bridge permission to begin banking operations, moving its plans beyond an application or conditional approval. That gives Stripe a cleared banking entity within its stablecoin infrastructure business, although permission alone does not establish which services customers can use today. Customer contracts, custody arrangements and any issuance migration are the next concrete measures of what changes.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/2026/credit-card-skimmer-attacks-make-ai-powered-comeback/"
+        "url": "https://www.pymnts.com/news/banking/2026/stripe-owned-bridge-gets-occ-clearance-launch-bank/"
       }
     },
     {
-      "title": "Senate Confirms CFPB Leadership as Banks Await New Data-Access Rules",
-      "body": "The US Senate confirmed appointments to financial regulatory agencies, including a new CFPB director. For banks and open-banking providers, the appointment puts leadership in place while consumer-data access rules remain under reconsideration; confirmation itself does not settle access rights or pricing. The revised proposal and subsequent supervisory decisions are the next concrete tests, particularly whether banks may charge for consumer-authorised access.",
+      "title": "UK Finance Cyber Incidents Surpass Five Times the Monthly Average in November",
+      "body": "Material cyber incidents in UK finance reached a record in November, exceeding five times the monthly average, the Financial Times reported. The increase makes incident response and service continuity an immediate concern for banks and payment providers, though incident counts alone do not establish greater losses or severity. Service interruptions, shared vendor dependencies and remediation spending provide the concrete tests of how deeply the attacks affect payment infrastructure.",
       "source": {
-        "name": "Bloomberg",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-20/us-senate-confirms-new-wall-street-regulators-cfpb-director"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/b4f0ece7-1fa9-44a6-8714-b6f81f147769"
       }
     },
     {
-      "title": "Equifax Fine Puts Delegated Access to Consumer Credit Data Under Scrutiny",
-      "body": "The FCA fined Equifax \u00a3781,000 after it allowed an unregulated overseas business to access consumer credit information without adequately validating its authority. The case makes delegated-access checks a concrete compliance issue for credit-reference agencies, rather than simply a contractual onboarding step. Agencies should verify authority directly with the purported regulated principal before granting access; the FCA identified fraud and identity-theft risks, not established losses for every consumer searched.",
+      "title": "Hong Kong Ties Crypto Withdrawals to Stronger Security After Broker Hacks",
+      "body": "Hong Kong told crypto brokers to strengthen security or halt withdrawals following a string of hacks. That makes withdrawal availability contingent on safeguards, linking cybersecurity controls directly to customers\u2019 access to funds. Brokers\u2019 implementation timetables, suspension notices and customer communications will show how the requirements translate into restrictions on withdrawals.",
       "source": {
-        "name": "FCA",
-        "url": "https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325"
       }
     },
     {
-      "title": "Barclays\u2019 US Transaction Banking Plans Put Corporate Payment Relationships in Play",
-      "body": "Barclays is preparing to expand its US transaction-banking business, Bloomberg reports. The planned expansion would give corporate treasurers another option for payments and cash management, although preparations do not establish live product availability. Treasurers evaluating a switch can use implementation capacity and support for multinational account structures to test the offering before committing payment flows.",
+      "title": "MoonPay Targets January Launch for Visa Cards Linked to Stablecoin Balances",
+      "body": "MoonPay plans to roll out stablecoin-linked Visa debit cards in January 2027 and has hired former Kulipa executives. The planned cards would connect stablecoin balances to card spending rather than require merchants to accept stablecoins directly. Supported markets, conversion charges and repeat spending after launch will determine whether the product offers a useful everyday payment option.",
       "source": {
-        "name": "Bloomberg",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-17/barclays-transaction-banking-business-us-payments-cash-management-trade-finance"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/business/2026-12-21-moonpay-visa-stablecoin-debit-cards-hires-former-kulipa-execs-456292"
       }
     },
     {
-      "title": "Kakao Pay and Coinbase Pursue Won Stablecoins, Moving Beyond Dollar Tokens",
-      "body": "Kakao Pay and Coinbase are partnering on a won-backed stablecoin initiative, Reuters reports. The partnership brings a payments company and a major crypto platform together around local-currency digital money, but it does not establish a live payment service. Issuer identity, licensing, reserve custody and redemption terms are the next milestones; recurring payment usage and corridor-level costs will determine its commercial relevance.",
+      "title": "Capital One\u2019s $993 Million Cars.com Deal Brings Financing Closer to Shopping",
+      "body": "Capital One plans to buy Cars.com for $993 million, with the marketplace expected to continue operating alongside Capital One Auto. Owning the shopping destination would give the bank an earlier opportunity to connect vehicle buyers and dealers with financing. Closing conditions come first; dealer adoption and financing placement will then test whether marketplace ownership improves customer acquisition.",
       "source": {
-        "name": "Reuters",
-        "url": "https://www.reuters.com/world/asia-pacific/south-koreas-kakao-pay-partners-with-coinbase-won-backed-stablecoin-initiative-2026-12-21/"
+        "name": "Banking Dive",
+        "url": "https://www.bankingdive.com/news/capital-one-acquires-cars-com-993m-auto-dealer-finance/886430/"
       }
     }
   ],
-  "perspective": "Equifax\u2019s fine and the CFPB leadership confirmation put data access and oversight alongside checkout security, corporate banking expansion and stablecoin development.",
+  "perspective": "Bridge\u2019s banking clearance and Hong Kong\u2019s withdrawal safeguards put regulatory permission, security and access to funds at the center of today\u2019s payments agenda.",
   "curiosity": {
-    "text": "In 1971, the U.S. Postal Service and Treasury introduced the Postal Money Order Verification System, using a centralized computer to help postal clerks verify money orders and reduce fraud. It brought real-time fraud checks to a paper payment instrument well before online banking became common."
+    "text": "In 1971, the U.S. launched the first general-purpose credit card authorization network, linking computers at participating banks so merchants could check whether a card had available credit before completing a sale. It shifted fraud control from paper-based calls and later review toward electronic decisions at the point of purchase."
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "product",
-      "company": "Visa",
-      "description": "Plans to remove Traditional Rewards\u2019 prescribed points requirement in April 2027.",
-      "source_url": "https://www.pymnts.com/credit-cards/2026/visa-bets-on-entry-level-credit-for-its-next-wave-of-growth/"
+      "company": "Vantage Bank / Custodia",
+      "description": "Opens Hazel tokenized-deposit network to US bank applicants, subject to membership approval.",
+      "source_url": "https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "M&A",
+      "company": "Arch Network",
+      "description": "Acquires quantitative trading firm Velox for $35 million.",
+      "source_url": "https://www.theblock.co/news/deals/2026-12-21-arch-network-acquires-crypto-quant-trading-firm-velox-35-million-deal-valuing-arch-200-million-456339"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Amazon",
+      "description": "Launches Amazon product recommendations through Instinct on US iMessage and RCS.",
+      "source_url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Mesh Payments",
+      "description": "Selects MoonPay to integrate stablecoin infrastructure with corporate spend-management workflows.",
+      "source_url": "https://www.moonpay.com/newsroom/partnerships"
     }
   ]
 }
