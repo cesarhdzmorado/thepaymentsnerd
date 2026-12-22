@@ -116,6 +116,13 @@ news_freshness:
 #   name, weight, description, signals, companies_to_watch, watch_for,
 #   last_reviewed (YYYY-MM-DD), added (YYYY-MM-DD), status (active|sunsetting|archived)
 #
+# OPTIONAL PUBLIC FIELDS per trend (the website reads them, the agents do not):
+#   public_summary    overview on /trends/[slug], instead of description
+#   public_watch_for  "what to watch" list, instead of watch_for (split on ";")
+#   Write for readers and keep it timeless: no instructions, no dated news.
+#   Without them the site publishes description / watch_for minus any sentence
+#   that reads as an instruction to the agents.
+#
 # SIGNALS RULE: keep each signal to ≤4 words. Long descriptive phrases
 # ("declining guest checkout preference") will not regex-match news copy
 # and dilute attention in the agent prompt. Use short keywords that
@@ -146,6 +153,7 @@ current_trends:
     added: "2026-10-27"
     status: active
     description: "Detection capability, customer-data breaches, and payee verification are what currently change payment cost and liability. Banks and networks are buying detection tools, while verification of payee is being reused for new schemes. APP-scam reimbursement and passkeys stay in the background until an edition brings new loss, liability, or adoption figures. Boilerplate caveats about fraud losses are not evidence."
+    public_summary: "Fraud losses, data breaches, and liability rules shape what payments cost and who pays when they go wrong. Banks and networks are investing in detection, while payee verification is spreading to new payment schemes. Scam reimbursement and passkeys are part of the same question: how customers are protected, and at whose expense."
     signals:
       - "fraud"
       - "fraud detection"
@@ -168,6 +176,7 @@ current_trends:
     added: "2026-04-26"
     status: active
     description: "Instant-payment systems are mature or scaling across major markets. Competition is shifting toward interoperability, recurring payments, request-to-pay, fraud controls, liquidity, and cross-border connectivity. Richer-data standards such as ISO 20022 did not appear in this review window, so treat them as background plumbing rather than an active story. Speed and cost claims still require corridor-level evidence, including for plain Pix rather than only Pix Automático."
+    public_summary: "Instant-payment systems are mature or scaling across major markets. Competition is shifting toward interoperability, recurring payments, request-to-pay, fraud controls, liquidity, and cross-border connectivity. Speed and cost still differ from one corridor to the next."
     signals:
       - "real-time payments"
       - "instant payments"
@@ -180,6 +189,7 @@ current_trends:
       - "Wise"
       - "Airwallex"
     watch_for: "Active usage and recurring-payment functionality; UPI and Pix expansion, counted on plain Pix as well as Pix Automático; payment-system interoperability; instant-payment rules; cross-border speed and cost by corridor; and bank or fintech multi-rail orchestration. ISO 20022 counts only when an edition shows a real cutover, which this window did not."
+    public_watch_for: "Active usage and recurring-payment functionality; UPI and Pix expansion; payment-system interoperability; instant-payment rules; cross-border speed and cost by corridor; and bank or fintech multi-rail orchestration."
 
     momentum: 64
     confidence: 63
@@ -190,6 +200,7 @@ current_trends:
     added: "2026-04-26"
     status: active
     description: "Stablecoins are moving beyond crypto-native activity into commercial payments, treasury, payouts, and programmable settlement. US rulemaking is under way under the GENIUS Act while MiCA shapes the European market. Judge adoption by recurring payment usage, economics, and interoperability rather than issuance or announced pilots."
+    public_summary: "Stablecoins are moving beyond crypto-native activity into commercial payments, treasury, payouts, and programmable settlement. The GENIUS Act sets the framework in the US, while MiCA shapes the European market. Recurring payment usage, economics, and interoperability say more about adoption than issuance or announced pilots."
     signals:
       - "stablecoin"
       - "stablecoin settlement"
@@ -255,6 +266,7 @@ current_trends:
     added: "2026-12-15"
     status: active
     description: "The digital euro is a retail central-bank money project. It is not a stablecoin and it is not an existing instant-payment rail. Political agreement, scheme standards, and national build-out are advancing, while the ECB has not taken an issuance decision. Judge progress by the legal text, holding limits, fees, and bank distribution duties rather than by pilot dates."
+    public_summary: "The digital euro is a retail central-bank money project. It is not a stablecoin, and it is not an existing instant-payment rail. Its reach depends on the legal text, holding limits, fees, and the duties banks take on to distribute it, as well as on the ECB’s own decision to issue."
     signals:
       - "digital euro"
       - "digital-euro"
@@ -272,6 +284,7 @@ current_trends:
     added: "2026-12-15"
     status: active
     description: "EU and UK payments rules shape fraud liability, fees, access and competition for banks, payment firms and platforms. On 15 December 2026 the European Parliament approved the updated EU payment services rules, set out in the Payment Services Regulation (PSR) and the third Payment Services Directive (PSD3): providers that fail to apply appropriate fraud prevention will be liable for customers' losses, customers must be told all charges before paying, and shops will be able to offer cash withdrawals without a purchase. For the next edition, look for coverage of that vote and its consequences, including liability for fraud, platform responsibility and the steps to entry into force. Judge follow-up stories by the legal text and what it changes for providers and customers."
+    public_summary: "EU and UK payments rules shape fraud liability, fees, access, and competition for banks, payment firms, and platforms. In the EU, the Payment Services Regulation (PSR) and the third Payment Services Directive (PSD3) update the rules on fraud prevention, reimbursement, and fee transparency. The UK sets its own rules through its financial and payments regulators."
     signals:
       - "PSD3"
       - "PSR"
@@ -314,6 +327,7 @@ current_trends:
     added: "2026-10-27"
     status: active
     description: "AI agents are beginning to initiate commerce and payment workflows under delegated authority. Commerce protocols, agent authentication, and financial APIs aim to support automated checkout, invoices, transfers, and treasury. The market remains early, so announced integrations and pilots must be separated from repeatable production usage."
+    public_summary: "AI agents are beginning to initiate commerce and payment workflows under delegated authority. Commerce protocols, agent authentication, and financial APIs aim to support automated checkout, invoices, transfers, and treasury. The market is early, and an announced integration or pilot is not the same as repeatable production usage."
     signals:
       - "agentic commerce"
       - "agent checkout"

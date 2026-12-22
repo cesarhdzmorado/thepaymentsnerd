@@ -4,7 +4,7 @@ export const MIN_QUERY_LENGTH = 2;
 export const MAX_QUERY_LENGTH = 80;
 const MAX_QUERY_TERMS = 8;
 
-/** Lower case, no diacritics. Length can change, so never use it for offsets. */
+/** Lower case, no diacritics. Length can change: use `foldWithOrigins` for offsets. */
 export function foldText(value: string): string {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
@@ -31,12 +31,11 @@ export interface TextPart {
   hit: boolean;
 }
 
-/** Split `text` into plain and highlighted runs. Hits start at a word boundary. */
-export function highlightParts(text: string, query: string): TextPart[] {
-  const terms = queryTerms(query);
-  if (!text || terms.length === 0) return text ? [{ text, hit: false }] : [];
-
-  // Fold one character at a time and remember where each came from.
+/**
+ * `foldText` with the way back: `origin[i]` is the offset in `text` of the
+ * character that produced `folded[i]`, and the last entry is `text.length`.
+ */
+export function foldWithOrigins(text: string): { folded: string; origin: number[] } {
   let folded = "";
   const origin: number[] = [];
   let offset = 0;
@@ -47,7 +46,15 @@ export function highlightParts(text: string, query: string): TextPart[] {
     offset += char.length;
   }
   origin.push(text.length);
+  return { folded, origin };
+}
 
+/** Split `text` into plain and highlighted runs. Hits start at a word boundary. */
+export function highlightParts(text: string, query: string): TextPart[] {
+  const terms = queryTerms(query);
+  if (!text || terms.length === 0) return text ? [{ text, hit: false }] : [];
+
+  const { folded, origin } = foldWithOrigins(text);
   const marked = new Array<boolean>(text.length).fill(false);
   for (const term of terms) {
     for (let at = folded.indexOf(term); at !== -1; at = folded.indexOf(term, at + 1)) {

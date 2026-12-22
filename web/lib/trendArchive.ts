@@ -12,8 +12,10 @@ import {
   buildTrendArchive,
   normalizeIssue,
   parseTrends,
+  storyTrends,
   type ArchiveIssue,
   type SearchIndex,
+  type StoryTrend,
   type TrendArchive,
   type TrendDefinition,
 } from "@/lib/trends";
@@ -34,6 +36,20 @@ export async function loadTrends(): Promise<TrendDefinition[]> {
     readSource(path.join(process.cwd(), "../ai/calendar.yml")),
   ]);
   return parseTrends(config, calendar);
+}
+
+/**
+ * Trend links for the stories of one issue, in story order. Reads only the
+ * trend definitions, not the archive. The links are an extra: on any failure
+ * there are none, and the issue renders without them.
+ */
+export async function loadStoryTrends(stories: unknown[]): Promise<StoryTrend[][]> {
+  try {
+    return storyTrends(stories, await loadTrends());
+  } catch (error) {
+    console.error("Trend links left off the issue:", error);
+    return [];
+  }
 }
 
 const DAY = 86_400;
@@ -72,13 +88,23 @@ const MEMO_MS = 5 * 60_000;
 let memo: { at: number; value: Promise<LoadedArchive> } | null = null;
 
 async function build(): Promise<LoadedArchive> {
-  const [trends, issues] = await Promise.all([loadTrends(), loadIssues()]);
+  const trends = await loadTrends();
+  // An empty list means the source file is broken or missing. Fail, so nothing
+  // caches it: a refreshing page keeps its last good copy and search answers
+  // 503. During a build, allow it so a bad file cannot block the daily deploy.
+  if (trends.length === 0 && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("No tracked trends could be loaded from ai/config.yml");
+  }
+  const issues = await loadIssues();
   const archive = buildTrendArchive(trends, issues);
   let index: SearchIndex | null = null;
   return { archive, search: () => (index ??= buildSearchIndex(archive)) };
 }
 
-/** Tagging the archive takes a few hundred milliseconds, so a warm server reuses it. */
+/**
+ * Tagging the archive takes a few hundred milliseconds, so a warm server reuses
+ * it. A failed load is forgotten, so the next request tries again.
+ */
 export function getTrendArchive(): Promise<LoadedArchive> {
   if (memo && Date.now() - memo.at < MEMO_MS) return memo.value;
   const entry = { at: Date.now(), value: build() };
@@ -89,16 +115,7 @@ export function getTrendArchive(): Promise<LoadedArchive> {
   return entry.value;
 }
 
-/**
- * The archive for a page. When a cached page is being refreshed, an empty trend
- * list means the source file is broken, so throw: Next then keeps serving the
- * last good page. During a build, allow it so a bad file cannot block the daily
- * deployment.
- */
+/** The archive for a page, without the search index. */
 export async function getPageArchive(): Promise<TrendArchive> {
-  const { archive } = await getTrendArchive();
-  if (archive.trends.length === 0 && process.env.NEXT_PHASE !== "phase-production-build") {
-    throw new Error("No tracked trends could be loaded from ai/config.yml");
-  }
-  return archive;
+  return (await getTrendArchive()).archive;
 }
