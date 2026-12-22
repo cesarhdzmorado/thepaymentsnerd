@@ -36,6 +36,14 @@ describe("HomeSections console v2 layout", () => {
     expect(fileContent).toContain("read more ↗");
   });
 
+  it("sizes the fact card year from its column, not the viewport", () => {
+    const panel = fileContent.slice(fileContent.indexOf("export function CuriosityPanel"));
+    const card = panel.slice(0, panel.indexOf("{fact.year}\n"));
+    expect(card).toContain("@container");
+    expect(card).toMatch(/md:text-\[min\(\d+cqi,/);
+    expect(card).not.toMatch(/text-\[[^\]]*vw/);
+  });
+
   it("shows country codes, not flag emoji, on deal cards", () => {
     expect(fileContent).toContain("flagToCode(item.flag)");
     expect(fileContent).not.toMatch(/>\s*\{item\.flag\}\s*</);
