@@ -1,60 +1,71 @@
 import * as React from "react";
-import { Img, Link, Section, Text } from "@react-email/components";
-import { emailDarkModeCss, emailResponsiveCss } from "./darkMode";
+import { Body, Head, Html, Preview } from "@react-email/components";
+import { emailAnalysisCss, emailDarkModeCss, emailResponsiveCss } from "./darkMode";
+
+// Console v2 transactional chrome. Table layout with inline styles, matching
+// DailyNewsletterConsoleV2: light body framed by a dark header and footer,
+// live-text wordmark, system font stacks, no images.
 
 export const SITE = "https://www.thepaymentsnerd.co";
-export const WORDMARK_DARK = `${SITE}/email/wordmark-header-dark@2x.png`;
-export const WORDMARK_LIGHT = `${SITE}/email/wordmark-header-light@2x.png`;
-export const MONO = "'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace";
-export const SANS = "Arial, Helvetica, sans-serif";
+export const MONO = "'SFMono-Regular',Menlo,Consolas,'Liberation Mono','Courier New',monospace";
+export const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
 
-export const emailHeadCss = `${emailResponsiveCss}\n${emailDarkModeCss}`;
+export const C = {
+  text: "#1A2620",
+  soft: "#3A4A42",
+  muted: "#55695F",
+  rule: "#DCE5E0",
+  rule2: "#AFC0B6",
+  accent: "#0A7A47",
+  page: "#F4F7F5",
+  card: "#FFFFFF",
+  dark: "#0A0F0D",
+  darkText: "#F1F8F4",
+  darkSoft: "#B3C4BA",
+  darkMuted: "#8AA397",
+  darkLink: "#D6E3DB",
+  green: "#3DF28F",
+};
+
+export const emailHeadCss = `${emailResponsiveCss}\n${emailDarkModeCss}\n${emailAnalysisCss}`;
+
+export const table = {
+  role: "presentation",
+  width: "100%",
+  cellPadding: 0,
+  cellSpacing: 0,
+  border: 0,
+} as const;
 
 export const pageStyle = {
   margin: "0",
   padding: "0",
-};
-
-export const frameStyle = {
-  width: "100%",
-  maxWidth: "none",
-  backgroundColor: "#E6ECE8",
-  padding: "28px 12px",
-};
-
-export const shellStyle = {
-  width: "600px",
-  maxWidth: "600px",
-  margin: "0 auto",
-};
-
-export const bodyBand = {
-  backgroundColor: "#F7FAF8",
+  background: C.page,
 };
 
 export const linkStyle = {
-  color: "#0A7A47",
+  color: C.accent,
   textDecoration: "underline",
   fontFamily: MONO,
 };
 
 export const headStyle = {
   margin: "0",
-  fontFamily: SANS,
-  fontWeight: "bold" as const,
-  color: "#0A0F0D",
+  fontFamily: MONO,
+  fontWeight: 700 as const,
+  color: C.text,
 };
 
 export const textStyle = {
   margin: "0",
   fontFamily: SANS,
-  color: "#1A2620",
+  color: C.text,
 };
 
 export const softStyle = {
   margin: "0",
   fontFamily: SANS,
-  color: "#3A4A42",
+  color: C.soft,
 };
 
 export const labelStyle = {
@@ -62,54 +73,74 @@ export const labelStyle = {
   fontFamily: MONO,
   fontSize: "12px",
   lineHeight: "18px",
-  color: "#55695F",
+  color: C.muted,
 };
+
+export function EmailWordmark({ size = 19 }: { size?: number }) {
+  const cursorH = size === 19 ? 17 : 14;
+  return (
+    <span
+      style={{
+        fontFamily: MONO,
+        fontSize: `${size}px`,
+        lineHeight: size === 19 ? "24px" : "20px",
+        fontWeight: 700,
+        color: C.darkText,
+        letterSpacing: "-0.3px",
+      }}
+    >
+      <span style={{ color: C.green }}>/</span>thepaymentsnerd
+      {size === 19 ? (
+        <span
+          style={{
+            display: "inline-block",
+            width: "9px",
+            height: `${cursorH}px`,
+            background: C.green,
+            verticalAlign: "-3px",
+            marginLeft: "2px",
+          }}
+        >
+          &nbsp;
+        </span>
+      ) : null}
+    </span>
+  );
+}
 
 export function EmailHeader({ meta }: { meta?: string }) {
   return (
-    <Section
-      className="px"
-      style={{
-        backgroundColor: "#0A0F0D",
-        padding: "30px 36px 22px 36px",
-        borderBottom: "3px solid #3DF28F",
-      }}
-    >
-      <Link href={SITE} style={{ color: "#F1F8F4", textDecoration: "none" }}>
-        <Img
-          className="hdr-img"
-          src={WORDMARK_DARK}
-          width="260"
-          alt="/thepaymentsnerd"
-          style={{
-            display: "block",
-            border: "0",
-            width: "260px",
-            height: "auto",
-            fontFamily: MONO,
-            fontSize: "24px",
-            lineHeight: "30px",
-            fontWeight: "bold",
-            color: "#D6E3DB",
-          }}
-        />
-      </Link>
-      {meta ? (
-        <Text
-          className="t-muted"
-          style={{
-            margin: "0",
-            paddingTop: "10px",
-            fontFamily: MONO,
-            fontSize: "13px",
-            lineHeight: "18px",
-            color: "#7C968A",
-          }}
-        >
-          {meta}
-        </Text>
-      ) : null}
-    </Section>
+    <tr>
+      <td className="dark" style={{ background: C.dark, padding: "26px 32px 22px" }}>
+        <table {...table}>
+          <tbody>
+            <tr>
+              <td>
+                <a href={SITE} style={{ color: C.darkText, textDecoration: "none" }}>
+                  <EmailWordmark />
+                </a>
+              </td>
+            </tr>
+            {meta ? (
+              <tr>
+                <td
+                  className="t-muted"
+                  style={{
+                    paddingTop: "10px",
+                    fontFamily: MONO,
+                    fontSize: "12px",
+                    lineHeight: "18px",
+                    color: C.darkMuted,
+                  }}
+                >
+                  {meta}
+                </td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      </td>
+    </tr>
   );
 }
 
@@ -123,44 +154,75 @@ export function EmailFooter({
   archiveUrl?: string;
 }) {
   const footerLink = {
-    color: "#3DF28F",
+    color: C.darkLink,
     textDecoration: "underline",
-    fontFamily: MONO,
   };
   return (
-    <Section
-      className="px rule"
-      style={{
-        backgroundColor: "#0A0F0D",
-        padding: "24px 36px",
-        borderTop: "1px solid #1E2C25",
-      }}
-    >
-      <Text
-        className="t-muted"
-        style={{
-          margin: "0",
-          fontFamily: MONO,
-          fontSize: "12px",
-          lineHeight: "20px",
-          color: "#7C968A",
-        }}
-      >
-        You&apos;re getting this because you subscribed to /thepaymentsnerd.
-        <br />
-        <Link href={unsubscribeUrl} className="lnk" style={footerLink}>
-          unsubscribe
-        </Link>
-        {" · "}
-        <Link href={viewUrl} className="lnk" style={footerLink}>
-          view online
-        </Link>
-        {" · "}
-        <Link href={archiveUrl} className="lnk" style={footerLink}>
-          archive
-        </Link>
-      </Text>
-    </Section>
+    <tr>
+      <td className="dark" style={{ background: C.dark, padding: "26px 32px 30px" }}>
+        <div
+          style={{
+            fontFamily: MONO,
+            fontSize: "15px",
+            lineHeight: "20px",
+            fontWeight: 700,
+            color: C.darkText,
+          }}
+        >
+          <span style={{ color: C.green }}>/</span>thepaymentsnerd
+        </div>
+        <div
+          style={{
+            marginTop: "8px",
+            fontFamily: SANS,
+            fontSize: "13px",
+            lineHeight: "20px",
+            color: C.darkSoft,
+          }}
+        >
+          Five critical payments insights. Zero noise. Daily. Made for the payments community by{" "}
+          <a
+            href="https://www.linkedin.com/in/cesarhernandezm"
+            style={{ color: C.darkLink, textDecoration: "underline" }}
+          >
+            Cesar Hernandez
+          </a>
+          .
+        </div>
+        <div
+          style={{
+            marginTop: "16px",
+            fontFamily: MONO,
+            fontSize: "12px",
+            lineHeight: "22px",
+            color: C.darkMuted,
+          }}
+        >
+          <a href={unsubscribeUrl} className="lnk" style={footerLink}>
+            unsubscribe
+          </a>
+          {"  ·  "}
+          <a href={viewUrl} className="lnk" style={footerLink}>
+            view online
+          </a>
+          {"  ·  "}
+          <a href={archiveUrl} className="lnk" style={footerLink}>
+            archive
+          </a>
+        </div>
+        <div
+          style={{
+            marginTop: "14px",
+            fontFamily: SANS,
+            fontSize: "12px",
+            lineHeight: "18px",
+            color: "#7C968A",
+          }}
+        >
+          You&apos;re getting this because you subscribed to /thepaymentsnerd.
+        </div>
+      </td>
+    </tr>
   );
 }
 
@@ -170,20 +232,20 @@ export function EmailButton({ href, label }: { href: string; label: string }) {
       <tbody>
         <tr>
           <td
-            className="btn-cell"
-            style={{ backgroundColor: "#0A7A47", borderRadius: "3px" }}
-            {...({ bgcolor: "#0A7A47" } as React.TdHTMLAttributes<HTMLTableDataCellElement>)}
+            className="btn"
+            style={{ background: C.accent, borderRadius: "3px" }}
+            {...({ bgcolor: C.accent } as React.TdHTMLAttributes<HTMLTableDataCellElement>)}
           >
             <a
               className="btn-a"
               href={href}
               style={{
                 display: "inline-block",
-                padding: "14px 22px",
+                padding: "13px 22px",
                 fontFamily: MONO,
                 fontSize: "14px",
                 lineHeight: "16px",
-                fontWeight: "bold",
+                fontWeight: 700,
                 color: "#FFFFFF",
                 textDecoration: "none",
               }}
@@ -194,5 +256,71 @@ export function EmailButton({ href, label }: { href: string; label: string }) {
         </tr>
       </tbody>
     </table>
+  );
+}
+
+export function EmailPad({
+  children,
+  padding = "28px 32px",
+}: {
+  children: React.ReactNode;
+  padding?: string;
+}) {
+  return (
+    <tr>
+      <td className="pad" style={{ padding }}>
+        {children}
+      </td>
+    </tr>
+  );
+}
+
+export function TransactionalEmail({
+  preview,
+  unsubscribeUrl,
+  viewUrl,
+  archiveUrl,
+  headerMeta,
+  children,
+}: {
+  preview: string;
+  unsubscribeUrl: string;
+  viewUrl?: string;
+  archiveUrl?: string;
+  headerMeta?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Html lang="en">
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="x-apple-disable-message-reformatting" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="supported-color-schemes" content="light dark" />
+        <style>{emailHeadCss}</style>
+      </Head>
+      <Preview>{preview}</Preview>
+      <Body className="page" style={pageStyle}>
+        <table {...table} className="page" style={{ background: C.page }}>
+          <tbody>
+            <tr>
+              <td align="center" className="shell-cell" style={{ padding: "24px 0" }}>
+                <table
+                  {...table}
+                  className="shell"
+                  style={{ maxWidth: "600px", background: C.card, border: `1px solid ${C.rule}` }}
+                >
+                  <tbody>
+                    <EmailHeader meta={headerMeta} />
+                    {children}
+                    <EmailFooter unsubscribeUrl={unsubscribeUrl} viewUrl={viewUrl} archiveUrl={archiveUrl} />
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </Body>
+    </Html>
   );
 }
