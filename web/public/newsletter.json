@@ -1,78 +1,57 @@
 {
   "news": [
     {
-      "title": "Stripe\u2019s Bridge Gets OCC Clearance to Begin Operating Its Banking Business",
-      "body": "The OCC gave Stripe-owned Bridge permission to begin banking operations, moving its plans beyond an application or conditional approval. That gives Stripe a cleared banking entity within its stablecoin infrastructure business, although permission alone does not establish which services customers can use today. Customer contracts, custody arrangements and any issuance migration are the next concrete measures of what changes.",
+      "title": "Circle Links Its Variational Investment to Plans for Settlement on Arc",
+      "body": "Circle disclosed an investment in and partnership with Variational in a December 22 SEC filing. The payments question is whether the relationship delivers recurring settlement on Arc, rather than just committed capital. New-account settlement, migration of existing positions and institutional-platform details in 2027 provide separate milestones for assessing adoption.",
+      "source": {
+        "name": "Circle / SEC EDGAR",
+        "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/crcl-20261222.htm"
+      }
+    },
+    {
+      "title": "Amazon Gives Instinct Shopping Access While Keeping Purchasing Inside Its Checkout",
+      "body": "Amazon gave Instinct access for shopping recommendations, with customers handed back to Amazon to complete checkout. The integration gives an AI service a role in product discovery without granting it delegated purchasing authority. Merchant and payment integrations must distinguish referral traffic from agent-executed transactions; this arrangement establishes the former, not autonomous Amazon payments.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/banking/2026/stripe-owned-bridge-gets-occ-clearance-launch-bank/"
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-gives-instinct-the-access-it-denied-metas-muse/"
       }
     },
     {
-      "title": "UK Finance Cyber Incidents Surpass Five Times the Monthly Average in November",
-      "body": "Material cyber incidents in UK finance reached a record in November, exceeding five times the monthly average, the Financial Times reported. The increase makes incident response and service continuity an immediate concern for banks and payment providers, though incident counts alone do not establish greater losses or severity. Service interruptions, shared vendor dependencies and remediation spending provide the concrete tests of how deeply the attacks affect payment infrastructure.",
+      "title": "Fear of Credit Rejection Keeps 89 Million Shoppers Away From Checkout",
+      "body": "PYMNTS Intelligence reports that fear of a credit decline stops 89 million shoppers before checkout. That places part of merchants\u2019 conversion problem before payment authorization, where better processing alone cannot recover the sale. Merchants can test advance eligibility information and alternative payment presentation, measuring conversion and credit losses separately before expanding either approach.",
       "source": {
-        "name": "Financial Times",
-        "url": "https://www.ft.com/content/b4f0ece7-1fa9-44a6-8714-b6f81f147769"
+        "name": "PYMNTS Intelligence",
+        "url": "https://www.pymnts.com/consumer-insights/2026/fear-of-credit-decline-stops-89-million-shoppers-before-checkout/"
       }
     },
     {
-      "title": "Hong Kong Ties Crypto Withdrawals to Stronger Security After Broker Hacks",
-      "body": "Hong Kong told crypto brokers to strengthen security or halt withdrawals following a string of hacks. That makes withdrawal availability contingent on safeguards, linking cybersecurity controls directly to customers\u2019 access to funds. Brokers\u2019 implementation timetables, suspension notices and customer communications will show how the requirements translate into restrictions on withdrawals.",
+      "title": "Disconnected Finance Tools Give SMB Banks a Concrete Integration Problem to Solve",
+      "body": "PYMNTS Intelligence research produced with Bankaool documented provider usage and integration difficulties among small businesses with physical locations. The findings give banks and payment providers a specific product problem: connecting financial workflows, rather than simply adding another service. Integrated banking and payment offerings can test that proposition through reconciliation usage, customer retention and total fees, without extending the survey\u2019s conclusions to every small business.",
+      "source": {
+        "name": "PYMNTS Intelligence",
+        "url": "https://www.pymnts.com/smbs/2026/disconnected-tools-strain-smb-finance-teams/"
+      }
+    },
+    {
+      "title": "DOJ Shuts 48 Websites as Alleged Crypto Scheme Faces Federal Enforcement",
+      "body": "The Justice Department shut down 48 websites allegedly tied to the PO Wealth Sharing/Vantapeak Ponzi-style scheme. For banks and crypto payment providers, the consequential follow-up is whether investigators identify accounts or intermediaries that handled the funds. Subsequent charges, forfeiture proceedings and victim-recovery announcements will establish more about the case\u2019s financial reach than the website count alone.",
       "source": {
         "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325"
-      }
-    },
-    {
-      "title": "MoonPay Targets January Launch for Visa Cards Linked to Stablecoin Balances",
-      "body": "MoonPay plans to roll out stablecoin-linked Visa debit cards in January 2027 and has hired former Kulipa executives. The planned cards would connect stablecoin balances to card spending rather than require merchants to accept stablecoins directly. Supported markets, conversion charges and repeat spending after launch will determine whether the product offers a useful everyday payment option.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/business/2026-12-21-moonpay-visa-stablecoin-debit-cards-hires-former-kulipa-execs-456292"
-      }
-    },
-    {
-      "title": "Capital One\u2019s $993 Million Cars.com Deal Brings Financing Closer to Shopping",
-      "body": "Capital One plans to buy Cars.com for $993 million, with the marketplace expected to continue operating alongside Capital One Auto. Owning the shopping destination would give the bank an earlier opportunity to connect vehicle buyers and dealers with financing. Closing conditions come first; dealer adoption and financing placement will then test whether marketplace ownership improves customer acquisition.",
-      "source": {
-        "name": "Banking Dive",
-        "url": "https://www.bankingdive.com/news/capital-one-acquires-cars-com-993m-auto-dealer-finance/886430/"
+        "url": "https://www.theblock.co/news/regulation/2026-12-21-doj-shuts-down-48-websites-allegedly-tied-to-crypto-ponzi-style-scheme-456459"
       }
     }
   ],
-  "perspective": "Bridge\u2019s banking clearance and Hong Kong\u2019s withdrawal safeguards put regulatory permission, security and access to funds at the center of today\u2019s payments agenda.",
+  "perspective": "Circle\u2019s Variational investment and Amazon\u2019s Instinct integration put settlement adoption and control of checkout alongside merchant conversion, financial integration and fraud enforcement.",
   "curiosity": {
-    "text": "In 1971, the U.S. launched the first general-purpose credit card authorization network, linking computers at participating banks so merchants could check whether a card had available credit before completing a sale. It shifted fraud control from paper-based calls and later review toward electronic decisions at the point of purchase."
+    "text": "In 1987, the U.S. Treasury began paying some federal vendors through the Electronic Funds Transfer program, using direct deposit instead of paper checks. The change made payment delivery more efficient while giving the government a way to track disbursements electronically."
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Vantage Bank / Custodia",
-      "description": "Opens Hazel tokenized-deposit network to US bank applicants, subject to membership approval.",
-      "source_url": "https://www.prnewswire.com/news-releases/hazel-network-is-now-open-pilot-banks-proved-it-now-any-domestic-bank-can-use-tokenized-deposits-302972373.html"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "M&A",
-      "company": "Arch Network",
-      "description": "Acquires quantitative trading firm Velox for $35 million.",
-      "source_url": "https://www.theblock.co/news/deals/2026-12-21-arch-network-acquires-crypto-quant-trading-firm-velox-35-million-deal-valuing-arch-200-million-456339"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Amazon",
-      "description": "Launches Amazon product recommendations through Instinct on US iMessage and RCS.",
-      "source_url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
-    },
-    {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Mesh Payments",
-      "description": "Selects MoonPay to integrate stablecoin infrastructure with corporate spend-management workflows.",
-      "source_url": "https://www.moonpay.com/newsroom/partnerships"
+      "company": "Circle",
+      "description": "Commits $300 million to Variational partnership, including a $100 million Series B investment.",
+      "source_url": "https://www.theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579"
     }
   ]
 }
