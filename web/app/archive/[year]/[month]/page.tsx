@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
+import { CommandPalette } from "@/components/home/CommandPalette";
 import { ArchiveIssueList } from "@/components/ArchiveIssueList";
 import { StructuredData } from "@/components/StructuredData";
 import type { NewsletterContent } from "@/components/home/HomeSections";
@@ -46,7 +47,7 @@ export default async function ArchiveMonthPage({ params }: MonthPageProps) {
   if (entries.length === 0) notFound();
   const label = monthLabel(year, month);
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] antialiased">
+    <>
       <StructuredData
         data={collectionPageJsonLd(
           `${label} archive`,
@@ -54,15 +55,35 @@ export default async function ArchiveMonthPage({ params }: MonthPageProps) {
           entries.map((entry) => ({ publication_date: entry.publication_date, title: entry.content.news?.[0]?.title })),
         )}
       />
-      <div className="mx-auto w-full max-w-[1240px] px-4 pt-12 sm:px-8 sm:pt-16 lg:px-16">
-        <header className="mb-12 border-b-2 border-[var(--ink)] pb-6">
-          <Link href="/archive" className="label-mono label-mono--accent mb-3 inline-block hover:underline">← Full archive</Link>
-          <h1 className="text-[40px] font-extrabold leading-[0.98] tracking-[-0.03em] sm:text-[64px] lg:text-[80px]">{label}</h1>
-          <p className="mt-6 text-[16px] text-[var(--ink-3)]">{entries.length} issues published.</p>
+      <div className="mx-auto w-full max-w-[1180px] px-[18px] sm:px-10">
+        <div className="flex flex-wrap items-center gap-x-[22px] gap-y-1.5 border-b border-dashed border-[var(--border)] py-3.5 font-mono text-[12px] leading-normal text-[var(--muted)]">
+          <span>
+            <b className="font-medium text-[var(--accent)]">●</b> archive
+          </span>
+          <span>
+            {entries.length} {entries.length === 1 ? "issue" : "issues"}
+          </span>
+          <span>sources linked</span>
+          <CommandPalette commands={[]} showOnTouch />
+        </div>
+
+        <header className="py-[26px] sm:py-[34px]">
+          <Link
+            href="/archive"
+            className="inline-flex min-h-11 items-center font-mono text-[length:var(--fs-label)] text-[var(--muted)] hover:text-[var(--link)]"
+          >
+            ← full archive
+          </Link>
+          <h1 className="mt-1 font-mono text-[length:var(--fs-display)] font-bold leading-[var(--lh-display)] tracking-[var(--ls-display)] text-[var(--text-strong)]">
+            {label.toLowerCase()}
+          </h1>
+          <p className="mt-4 max-w-[62ch] font-sans text-[length:var(--fs-dek)] leading-[var(--lh-dek)] text-[var(--text-soft)]">
+            {entries.length} {entries.length === 1 ? "issue" : "issues"} published.
+          </p>
         </header>
         <ArchiveIssueList entries={entries} />
-        <Footer />
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

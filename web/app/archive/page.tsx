@@ -66,7 +66,7 @@ export default async function ArchivePage() {
   ]);
   const months = getMonths(dates);
   return (
-    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)] antialiased">
+    <>
       <StructuredData
         data={collectionPageJsonLd(
           "The Payments Nerd archive",
@@ -74,36 +74,71 @@ export default async function ArchivePage() {
           recent.map((entry) => ({ publication_date: entry.publication_date, title: entry.content.news?.[0]?.title })),
         )}
       />
-      <div className="mx-auto w-full max-w-[1240px] px-4 pt-12 sm:px-8 sm:pt-16 lg:px-16">
-        <header className="mb-12 border-b-2 border-[var(--ink)] pb-6">
-          <div className="mb-3 flex items-center gap-4">
-            <p className="label-mono label-mono--accent">Archive</p>
-            <CommandPalette commands={[]} showOnTouch />
-          </div>
-          <h1 className="text-[40px] font-extrabold leading-[0.98] tracking-[-0.03em] text-[var(--ink)] sm:text-[64px] lg:text-[80px]">Every issue,<br />on the record.</h1>
-          <p className="mt-6 max-w-[60ch] text-[16px] leading-[1.6] text-[var(--ink-3)]">Every daily briefing since we started publishing.{issueCount != null ? ` ${issueCount} issues archived.` : null}</p>
+      <div className="mx-auto w-full max-w-[1180px] px-[18px] sm:px-10">
+        <div className="flex flex-wrap items-center gap-x-[22px] gap-y-1.5 border-b border-dashed border-[var(--border)] py-3.5 font-mono text-[12px] leading-normal text-[var(--muted)]">
+          <span>
+            <b className="font-medium text-[var(--accent)]">●</b> archive
+          </span>
+          {issueCount != null ? (
+            <span>
+              {issueCount} {issueCount === 1 ? "issue" : "issues"}
+            </span>
+          ) : null}
+          <span>sources linked</span>
+          <CommandPalette commands={[]} showOnTouch />
+        </div>
+
+        <header className="py-[26px] sm:py-[34px]">
+          <h1 className="font-mono text-[length:var(--fs-display)] font-bold leading-[var(--lh-display)] tracking-[var(--ls-display)] text-[var(--text-strong)]">
+            archive
+          </h1>
+          <p className="mt-4 max-w-[62ch] font-sans text-[length:var(--fs-dek)] leading-[var(--lh-dek)] text-[var(--text-soft)]">
+            Every daily briefing since we started publishing.
+            {issueCount != null ? ` ${issueCount} issues archived.` : null}
+          </p>
         </header>
 
-        <section aria-labelledby="recent-issues" className="mb-16">
-          <h2 id="recent-issues" className="label-mono label-mono--ink mb-6 border-b border-[var(--rule)] pb-3">Latest issues</h2>
+        <section aria-labelledby="recent-issues" className="mb-9">
+          <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="recent-issues" className="font-mono text-[14px] font-bold text-[var(--text-strong)]">
+              latest issues
+            </h2>
+            <span className="font-mono text-[length:var(--fs-label)] text-[var(--muted)]">
+              {recent.length} most recent
+            </span>
+          </div>
           <ArchiveIssueList entries={recent} />
         </section>
 
         <section aria-labelledby="browse-months">
-          <h2 id="browse-months" className="label-mono label-mono--ink mb-6 border-b border-[var(--rule)] pb-3">Browse by month</h2>
-          <ul className="grid gap-px border border-[var(--rule)] bg-[var(--rule)] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 id="browse-months" className="font-mono text-[14px] font-bold text-[var(--text-strong)]">
+              browse by month
+            </h2>
+            <span className="font-mono text-[length:var(--fs-label)] text-[var(--muted)]">
+              {months.length} {months.length === 1 ? "month" : "months"}
+            </span>
+          </div>
+          <ul className="overflow-hidden rounded-[3px] border border-[var(--border)] bg-[var(--surface)]">
             {months.map((item) => (
-              <li key={`${item.year}-${item.month}`}>
-                <Link href={`/archive/${item.year}/${item.month}`} className="flex items-center justify-between bg-[var(--paper)] px-5 py-5 transition-colors hover:bg-[var(--paper-2)]">
-                  <span className="font-extrabold">{item.label}</span>
-                  <span className="label-mono">{item.count} issues</span>
+              <li key={`${item.year}-${item.month}`} className="border-t border-[var(--border)] first:border-t-0">
+                <Link
+                  href={`/archive/${item.year}/${item.month}`}
+                  className="flex min-h-11 items-center justify-between gap-4 px-[18px] py-4 hover:bg-[var(--surface-raised)] md:px-6"
+                >
+                  <span className="font-mono text-[17px] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-strong)]">
+                    {item.label.toLowerCase()}
+                  </span>
+                  <span className="shrink-0 font-mono text-[12px] leading-[1.6] text-[var(--muted)]">
+                    {item.count} {item.count === 1 ? "issue" : "issues"}
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
-        <Footer />
       </div>
-    </div>
+      <Footer />
+    </>
   );
 }

@@ -1,28 +1,13 @@
 import * as React from "react";
 import {
-  Body,
-  Container,
-  Head,
-  Heading,
-  Html,
-  Link,
-  Preview,
-  Section,
-  Text,
-} from "@react-email/components";
-import {
+  C,
   EmailButton,
-  EmailFooter,
-  EmailHeader,
+  EmailPad,
+  MONO,
+  SANS,
   SITE,
-  bodyBand,
-  emailHeadCss,
-  frameStyle,
-  headStyle,
+  TransactionalEmail,
   linkStyle,
-  pageStyle,
-  shellStyle,
-  textStyle,
 } from "./chrome";
 
 interface AnalysisEmailProps {
@@ -45,53 +30,98 @@ export function AnalysisEmail({
   const referralUrl = `${SITE}?ref=${referralCode}`;
 
   return (
-    <Html lang="en">
-      <Head>
-        <meta name="color-scheme" content="light dark" />
-        <meta name="supported-color-schemes" content="light dark" />
-        <style>{emailHeadCss}</style>
-      </Head>
-      <Preview>{subtitle || title}</Preview>
-      <Body className="bg-page" style={pageStyle}>
-        <Container className="bg-page" style={frameStyle}>
-          <Container className="container" style={shellStyle}>
-            <EmailHeader meta={`analysis · ${formattedDate}`} />
-            <Section className="bg-body px" style={{ ...bodyBand, padding: "30px 36px 12px 36px" }}>
-              <Heading as="h1" className="h1 t-head" style={{ ...headStyle, fontSize: "25px", lineHeight: "32px" }}>
-                {title}
-              </Heading>
-              {subtitle ? (
-                <Text className="t-soft" style={{ ...textStyle, color: "#3A4A42", fontSize: "16px", lineHeight: "26px", marginTop: "10px" }}>
-                  {subtitle}
-                </Text>
-              ) : null}
-            </Section>
-            <Section className="bg-body px rule" style={{ ...bodyBand, padding: "8px 36px 24px 36px", borderTop: "1px solid #CFDBD4" }}>
-              <div
-                className="analysis-body t-body"
-                style={{ ...textStyle, fontSize: "16px", lineHeight: "26px" }}
-                dangerouslySetInnerHTML={{ __html: bodyHtml }}
-              />
-            </Section>
-            <Section className="bg-body px rule" style={{ ...bodyBand, padding: "26px 36px 32px 36px", borderTop: "1px solid #CFDBD4" }}>
-              <Text className="t-head" style={{ ...headStyle, fontSize: "17px", lineHeight: "24px", paddingBottom: "8px" }}>
-                Found this analysis useful?
-              </Text>
-              <Text className="t-soft" style={{ ...textStyle, color: "#3A4A42", fontSize: "15px", lineHeight: "23px", paddingBottom: "12px" }}>
-                Share it with your payments network.
-              </Text>
-              <EmailButton href={referralUrl} label="share this analysis →" />
-              <Text style={{ marginTop: "12px" }}>
-                <Link href={referralUrl} className="lnk" style={linkStyle}>
-                  {referralUrl}
-                </Link>
-              </Text>
-            </Section>
-            <EmailFooter unsubscribeUrl={unsubscribeUrl} />
-          </Container>
-        </Container>
-      </Body>
-    </Html>
+    <TransactionalEmail
+      preview={subtitle || title}
+      unsubscribeUrl={unsubscribeUrl}
+      headerMeta={`analysis · ${formattedDate}`}
+    >
+      <EmailPad padding="28px 32px 12px">
+        <h1
+          className="h1 t-head"
+          style={{
+            margin: "0",
+            fontFamily: MONO,
+            fontSize: "24px",
+            lineHeight: "30px",
+            fontWeight: 700,
+            letterSpacing: "-0.4px",
+            color: C.text,
+          }}
+        >
+          {title}
+        </h1>
+        {subtitle ? (
+          <p
+            className="t-soft"
+            style={{
+              margin: "10px 0 0",
+              fontFamily: SANS,
+              fontSize: "16px",
+              lineHeight: "26px",
+              color: C.soft,
+            }}
+          >
+            {subtitle}
+          </p>
+        ) : null}
+      </EmailPad>
+      <tr>
+        <td
+          className="pad t-rule"
+          style={{ padding: "8px 32px 24px", borderTop: `1px solid ${C.rule}` }}
+        >
+          <div
+            className="analysis-body t-body"
+            style={{
+              margin: "0",
+              fontFamily: SANS,
+              fontSize: "16px",
+              lineHeight: "26px",
+              color: C.text,
+            }}
+            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+          />
+        </td>
+      </tr>
+      <tr>
+        <td
+          className="pad t-rule"
+          style={{ padding: "26px 32px 32px", borderTop: `1px solid ${C.rule}` }}
+        >
+          <p
+            className="t-head"
+            style={{
+              margin: "0 0 8px",
+              fontFamily: MONO,
+              fontSize: "16px",
+              lineHeight: "23px",
+              fontWeight: 700,
+              color: C.text,
+            }}
+          >
+            Found this analysis useful?
+          </p>
+          <p
+            className="t-soft"
+            style={{
+              margin: "0 0 12px",
+              fontFamily: SANS,
+              fontSize: "15px",
+              lineHeight: "23px",
+              color: C.soft,
+            }}
+          >
+            Share it with your payments network.
+          </p>
+          <EmailButton href={referralUrl} label="share this analysis →" />
+          <p style={{ margin: "12px 0 0" }}>
+            <a href={referralUrl} className="lnk" style={linkStyle}>
+              {referralUrl}
+            </a>
+          </p>
+        </td>
+      </tr>
+    </TransactionalEmail>
   );
 }
 
