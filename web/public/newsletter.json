@@ -1,57 +1,57 @@
 {
   "news": [
     {
-      "title": "Circle Links Its Variational Investment to Plans for Settlement on Arc",
-      "body": "Circle disclosed an investment in and partnership with Variational in a December 22 SEC filing. The payments question is whether the relationship delivers recurring settlement on Arc, rather than just committed capital. New-account settlement, migration of existing positions and institutional-platform details in 2027 provide separate milestones for assessing adoption.",
-      "source": {
-        "name": "Circle / SEC EDGAR",
-        "url": "https://www.sec.gov/Archives/edgar/data/1876042/000187604226000331/crcl-20261222.htm"
-      }
-    },
-    {
-      "title": "Amazon Gives Instinct Shopping Access While Keeping Purchasing Inside Its Checkout",
-      "body": "Amazon gave Instinct access for shopping recommendations, with customers handed back to Amazon to complete checkout. The integration gives an AI service a role in product discovery without granting it delegated purchasing authority. Merchant and payment integrations must distinguish referral traffic from agent-executed transactions; this arrangement establishes the former, not autonomous Amazon payments.",
+      "title": "Bridge Narrows Its Banking Rollout With Deferred Services and Gradual Onboarding",
+      "body": "PYMNTS reports that Bridge revised its business plan between preliminary and final authorization, deferring some services for unaffiliated issuers and adopting more gradual customer onboarding. Those changes add a material qualification to its previously reported banking clearance: authorization does not mean the full planned service range becomes available immediately. Prospective customers must align integration plans with Bridge's issuance migration, onboarding schedule and actual service availability.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-gives-instinct-the-access-it-denied-metas-muse/"
+        "url": "https://www.pymnts.com/news/banking/2026/fintechs-became-banks-in-2026-now-they-have-to-profit-from-it/"
       }
     },
     {
-      "title": "Fear of Credit Rejection Keeps 89 Million Shoppers Away From Checkout",
-      "body": "PYMNTS Intelligence reports that fear of a credit decline stops 89 million shoppers before checkout. That places part of merchants\u2019 conversion problem before payment authorization, where better processing alone cannot recover the sale. Merchants can test advance eligibility information and alternative payment presentation, measuring conversion and credit losses separately before expanding either approach.",
+      "title": "MoneyGram's $5 Million Cybersecurity Settlement Makes Control Failures a Direct Cost",
+      "body": "New York's Department of Financial Services secured a $5 million settlement with MoneyGram Payment Services over cybersecurity regulation violations. The enforcement action makes cybersecurity compliance a direct financial exposure for a major remittance provider, alongside the operational consequences of security failures. Banks and payment firms can use their next supervisory and vendor reviews to test help-desk identity checks, MFA-reset authorization, documented risk assessments and outsourced support controls.",
       "source": {
-        "name": "PYMNTS Intelligence",
-        "url": "https://www.pymnts.com/consumer-insights/2026/fear-of-credit-decline-stops-89-million-shoppers-before-checkout/"
+        "name": "NYDFS",
+        "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261223"
       }
     },
     {
-      "title": "Disconnected Finance Tools Give SMB Banks a Concrete Integration Problem to Solve",
-      "body": "PYMNTS Intelligence research produced with Bankaool documented provider usage and integration difficulties among small businesses with physical locations. The findings give banks and payment providers a specific product problem: connecting financial workflows, rather than simply adding another service. Integrated banking and payment offerings can test that proposition through reconciliation usage, customer retention and total fees, without extending the survey\u2019s conclusions to every small business.",
-      "source": {
-        "name": "PYMNTS Intelligence",
-        "url": "https://www.pymnts.com/smbs/2026/disconnected-tools-strain-smb-finance-teams/"
-      }
-    },
-    {
-      "title": "DOJ Shuts 48 Websites as Alleged Crypto Scheme Faces Federal Enforcement",
-      "body": "The Justice Department shut down 48 websites allegedly tied to the PO Wealth Sharing/Vantapeak Ponzi-style scheme. For banks and crypto payment providers, the consequential follow-up is whether investigators identify accounts or intermediaries that handled the funds. Subsequent charges, forfeiture proceedings and victim-recovery announcements will establish more about the case\u2019s financial reach than the website count alone.",
+      "title": "Sanctioned Crypto Inflows Fall 32%, but Stablecoins Keep Screening Central",
+      "body": "TRM Labs found that crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026, with those flows concentrated in stablecoins, The Block reports. Counterparty access is already changing: Binance and Bybit restricted transactions from KuCoin following its EU designation. Payment firms using stablecoins must connect recipient-wallet screening, counterparty restrictions and issuer freezing procedures rather than treat a falling aggregate as evidence of lower exposure.",
       "source": {
         "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-21-doj-shuts-down-48-websites-allegedly-tied-to-crypto-ponzi-style-scheme-456459"
+        "url": "https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655"
+      }
+    },
+    {
+      "title": "Stripe Announces Swish Entry, Extending Its Reach Into Swedish Account-Based Payments",
+      "body": "Stripe announced its participation in Swish as the first global electronic-money institution to join the system. The participation could expand Stripe's local payment offering once operational availability and merchant eligibility are established. Merchant rollout decisions now turn on the operational start date, eligibility, settlement arrangements and commercial terms\u2014not membership alone.",
+      "source": {
+        "name": "Finextra, company announcement",
+        "url": "https://www.finextra.com/pressarticle/112013/stripe-becomes-first-global-ema-to-join-swish"
+      }
+    },
+    {
+      "title": "Checkout.com Backs Twin's European Assistant With Payments for Conversational Commerce",
+      "body": "Checkout.com announced a partnership to provide payments for Twin's conversational personal assistant in Europe. The agreement gives assistant-led shopping a payment-provider connection, making the handoff from a customer request to payment authorization the critical integration point. Merchants evaluating the channel can assess supported countries, merchant coverage, delegated spending controls, refunds and liability for incorrect agent actions before committing transaction volume.",
+      "source": {
+        "name": "Finextra, company announcement",
+        "url": "https://www.finextra.com/pressarticle/112011/checkoutcom-and-twin-partner-to-power-agentic-commerce-in-europe"
       }
     }
   ],
-  "perspective": "Circle\u2019s Variational investment and Amazon\u2019s Instinct integration put settlement adoption and control of checkout alongside merchant conversion, financial integration and fraud enforcement.",
+  "perspective": "Bridge's narrower banking rollout and MoneyGram's cybersecurity settlement put implementation controls alongside sanctions screening, local payment access and assistant-led commerce.",
   "curiosity": {
-    "text": "In 1987, the U.S. Treasury began paying some federal vendors through the Electronic Funds Transfer program, using direct deposit instead of paper checks. The change made payment delivery more efficient while giving the government a way to track disbursements electronically."
+    "text": "In 1981, France launched Minitel, a videotex service whose terminals let users access online banking and make certain electronic payments years before the commercial web. The system reached millions of homes, showing that digital commerce could grow through a national communications network without personal computers."
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "M&A",
-      "company": "Circle",
-      "description": "Commits $300 million to Variational partnership, including a $100 million Series B investment.",
-      "source_url": "https://www.theblock.co/news/business/2026-12-22-circle-backs-variational-with-300-million-as-omni-moves-to-arc-456579"
+      "flag": "\ud83c\udde6\ud83c\uddea",
+      "type": "product",
+      "company": "Bybit",
+      "description": "Adds bill payments from Bybit balances for eligible users in selected Latin American markets.",
+      "source_url": "https://www.finextra.com/pressarticle/112012/bybit-pay-introduces-crypto-bill-payments-in-selected-latam-markets"
     }
   ]
 }
