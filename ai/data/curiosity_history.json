@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-26",
+    "text": "In 1974, the UK’s Clearing House Automated Payment System (CHAPS) began operating, initially using telex messages to move high-value payments between banks. Its later shift to electronic processing shows how a system built for urgent, large transfers evolved from a communications technology once associated with telegrams."
+  },
+  {
     "date": "2026-12-25",
     "text": "In 2004, Japan’s NTT DoCoMo introduced iD, a mobile contactless payment service that stored payment credentials on a phone’s secure chip and let customers tap at compatible terminals. It helped establish the “mobile wallet” model before app-based wallets became mainstream."
   },

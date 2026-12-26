@@ -1,57 +1,71 @@
 {
   "news": [
     {
-      "title": "Treasury Sets State Stablecoin Oversight Principles and Transitional Protection for Existing Issuers",
-      "body": "The U.S. Treasury issued a GENIUS Act final rule establishing principles for assessing state regulatory regimes and a transitional safe harbor for existing stablecoin issuers. The rule gives state-regulated issuers a framework for determining whether their current arrangements can support continued operations. Issuers and their banking partners can now map eligibility against the transition provisions and track certification submissions and decisions.",
+      "title": "FinCEN\u2019s Final Whistleblower Rule Puts January Implementation on Bank Compliance Calendars",
+      "body": "FinCEN published its final whistleblower incentives and protections rule, effective January 22, 2027. That gives banks and payment firms a dated implementation milestone for reviewing internal reporting and anti-retaliation controls. Compliance teams can use the remaining weeks to check escalation procedures and how they handle reports involving overlapping enforcement actions.",
       "source": {
-        "name": "U.S. Treasury",
-        "url": "https://home.treasury.gov/news/press-releases/sb0721/"
+        "name": "Federal Register / FinCEN",
+        "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26205/whistleblower-incentives-and-protections"
       }
     },
     {
-      "title": "Hong Kong Asks Banks to Maintain Cybersecurity Staffing Through Holiday Threats",
-      "body": "Hong Kong asked banks to maintain heightened cyber vigilance and sufficient staffing over the holidays, Bloomberg reported. The request makes holiday incident-response coverage an immediate supervisory concern across the banking sector, rather than an internal scheduling choice. Banks can pair staffed response teams with monitoring for suspicious transactions involving recently stolen customer data, another focus of the warning.",
+      "title": "Bizum Enters Eurosystem Oversight With Separate Scheme and Payment Arrangement Classifications",
+      "body": "Bizum has become a payment scheme under the Eurosystem\u2019s PISA framework, while Bizum Pay received payment-arrangement classification. The classifications put oversight of the scheme and its associated payment arrangement alongside Bizum\u2019s commercial expansion. Participating banks should distinguish any resulting governance and operational-risk requirements from the separate work on previously announced cross-border connections.",
       "source": {
-        "name": "Bloomberg",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-24/hong-kong-tells-banks-to-staff-up-for-holiday-cyber-threat"
+        "name": "The Paypers",
+        "url": "https://thepaypers.com/payments/news/bizum-becomes-a-payment-scheme-under-the-eurosystems-pisa-framework"
       }
     },
     {
-      "title": "CSG Forte\u2019s Weeklong Cyberattack Outage Leaves Payment Recovery Running Through Christmas",
-      "body": "CSG Forte reported restoration updates on December 24 after a weeklong cyberattack outage, with customer recovery continuing over the holiday weekend. For merchants using the platform, restoring access does not by itself resolve interrupted billing or establish which payments completed. Merchants should prioritize payment reconciliation, recurring-payment recovery and clear customer instructions on outstanding transactions.",
+      "title": "Revolut and Monzo Account for One Quarter of UK Bank Fraud Complaints",
+      "body": "Revolut and Monzo together account for a quarter of UK bank fraud complaints, the Financial Times reports. That makes fraud-case handling a substantial customer-service issue for both fintechs, although complaint share alone does not establish their relative fraud rates. Customer-adjusted comparisons, complaint outcomes and reimbursement decisions are the next measures to examine.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/2026/csg-forte-works-restore-payments-platform-after-weeklong-cyberattack-outage/"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/c2d34edd-4e66-4bd5-a8b4-ac89245af20b"
       }
     },
     {
-      "title": "AI-Generated Fake Shopping Sites Put Merchant Identity at the Fraud Frontline",
-      "body": "The Wall Street Journal investigated fraudulent shopping websites and their use of AI-generated content. The payments problem starts before authorization: a convincing storefront can mislead shoppers even when the payment process itself works as designed. Acquirers and shopping-assistant providers can target merchant-domain validation, brand impersonation and destination checks; chargeback and loss data would establish the financial scale.",
+      "title": "Cloudflare\u2019s Post-Quantum Encryption Reaches 73%, Making Migration Coverage a Concrete Benchmark",
+      "body": "Post-quantum encryption now covers 73% of Cloudflare connections, up from roughly 50% in the first half of 2026. The increase provides a concrete deployment measure for banks and PSPs assessing their infrastructure suppliers, rather than another migration announcement. Those firms can request service-specific coverage and interoperability measurements while separately mapping systems outside Cloudflare\u2019s boundary.",
       "source": {
-        "name": "The Wall Street Journal",
-        "url": "https://www.wsj.com/business/retail/the-new-shopping-scam-fake-websites-ae67440a"
+        "name": "Finextra",
+        "url": "https://www.finextra.com/newsarticle/48926/majority-of-cloudflare-connections-are-now-post-quantum-encrypted"
       }
     },
     {
-      "title": "Cloudflare Reports Post-Quantum Encryption on 73% of Connections, Moving Beyond Announcements",
-      "body": "Cloudflare reported that 73% of its connections use post-quantum encryption, providing a deployment measure rather than another migration announcement. For banks and PSPs using its infrastructure, that figure describes provider-level progress\u2014not complete coverage across their own payment systems. Their next implementation checks are client compatibility, certificate-service availability and protection across customer-controlled infrastructure.",
+      "title": "YPF Begins Expanding Its QR Wallet Beyond Its Own Merchant Network",
+      "body": "YPF is phasing in interoperable QR payments in Argentina, extending its app beyond its own merchant network. The expansion gives the wallet a route into everyday purchases rather than limiting its usefulness to YPF\u2019s acceptance footprint. Spending outside that network, rollout completion and active balances will show whether broader acceptance translates into recurring payment use.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cybersecurity/2026/cloudflare-reports-73-percent-of-connections-are-post-quantum-encrypted/"
+        "name": "The Paypers",
+        "url": "https://thepaypers.com/payments/news/ypf-app-becomes-interoperable-qr-payments-wallet-in-argentina"
       }
     }
   ],
-  "perspective": "Treasury\u2019s stablecoin rule and Hong Kong\u2019s holiday cyber warning put issuer eligibility, payment continuity and security controls on the year-end agenda.",
+  "perspective": "FinCEN\u2019s January rule and Bizum\u2019s Eurosystem oversight put compliance implementation alongside fraud handling, encryption coverage and wider wallet acceptance.",
   "curiosity": {
-    "text": "In 2004, Japan\u2019s NTT DoCoMo introduced iD, a mobile contactless payment service that stored payment credentials on a phone\u2019s secure chip and let customers tap at compatible terminals. It helped establish the \u201cmobile wallet\u201d model before app-based wallets became mainstream."
+    "text": "In 1974, the UK\u2019s Clearing House Automated Payment System (CHAPS) began operating, initially using telex messages to move high-value payments between banks. Its later shift to electronic processing shows how a system built for urgent, large transfers evolved from a communications technology once associated with telegrams."
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddea\ud83c\uddf8",
+      "flag": "\ud83c\uddec\ud83c\udde7",
       "type": "product",
-      "company": "Getnet / Santander",
-      "description": "Enables Spanish customers to accept in-person contactless payments with Tap to Pay on iPhone.",
-      "source_url": "https://www.finextra.com/pressarticle/112014/santanders-getnet-offers-tap-to-pay-on-iphone-in-spain"
+      "company": "Checkout.com",
+      "description": "Supplies single-use payment credentials for purchases approved through Twin\u2019s WhatsApp shopping assistant.",
+      "source_url": "https://thepaypers.com/payments/news/checkoutcom-and-twin-partner-to-power-agentic-commerce-in-europe"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Cross River Bank",
+      "description": "Partners with Preql to add auditable business context to its CRBi intelligence platform.",
+      "source_url": "https://www.crossriver.com/newsroom/cross-river-builds-internal-ai-data-intelligence-platform-crbi-leveraging-preqls-context-platform"
+    },
+    {
+      "flag": "\ud83c\udded\ud83c\uddf0",
+      "type": "expansion",
+      "company": "RedotPay",
+      "description": "Receives Dubai in-principle approval for broker-dealer and lending-and-borrowing licence applications.",
+      "source_url": "https://thepaypers.com/crypto-web3-and-cbdc/news/redotpay-receives-vara-in-principle-approval-in-dubai"
     }
   ]
 }
