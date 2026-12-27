@@ -1,5 +1,9 @@
 [
   {
+    "date": "2026-12-27",
+    "text": "In 1970, the U.S. passed the Bank Secrecy Act, requiring financial institutions to keep records and report certain cash transactions to help authorities detect money laundering and other financial crimes. Its rules made compliance data a lasting part of payment operations—not just a record of who paid whom, but a tool for spotting suspicious patterns."
+  },
+  {
     "date": "2026-12-26",
     "text": "In 1974, the UK’s Clearing House Automated Payment System (CHAPS) began operating, initially using telex messages to move high-value payments between banks. Its later shift to electronic processing shows how a system built for urgent, large transfers evolved from a communications technology once associated with telegrams."
   },

@@ -1,71 +1,57 @@
 {
   "news": [
     {
-      "title": "FinCEN\u2019s Final Whistleblower Rule Puts January Implementation on Bank Compliance Calendars",
-      "body": "FinCEN published its final whistleblower incentives and protections rule, effective January 22, 2027. That gives banks and payment firms a dated implementation milestone for reviewing internal reporting and anti-retaliation controls. Compliance teams can use the remaining weeks to check escalation procedures and how they handle reports involving overlapping enforcement actions.",
+      "title": "CSG Recovery Continues Through Holiday Weekend as Customers Await Service Restoration",
+      "body": "CSG\u2019s December 26 update said recovery continued and that it expected additional customers back online over the holiday weekend. For affected merchants, restored access is the first checkpoint; reconciling transactions and identifying any recurring-payment backlog determines whether payment operations have recovered. Finance and payment teams can use reconnection to check settlement records and establish which transactions require follow-up.",
       "source": {
-        "name": "Federal Register / FinCEN",
-        "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26205/whistleblower-incentives-and-protections"
+        "name": "CSG",
+        "url": "https://www.csgi.com/csg-service-update"
       }
     },
     {
-      "title": "Bizum Enters Eurosystem Oversight With Separate Scheme and Payment Arrangement Classifications",
-      "body": "Bizum has become a payment scheme under the Eurosystem\u2019s PISA framework, while Bizum Pay received payment-arrangement classification. The classifications put oversight of the scheme and its associated payment arrangement alongside Bizum\u2019s commercial expansion. Participating banks should distinguish any resulting governance and operational-risk requirements from the separate work on previously announced cross-border connections.",
+      "title": "North Korean Hackers\u2019 AI Use Makes Staff Identity a Payments Security Priority",
+      "body": "The Wall Street Journal investigated a North Korean hacking operation using American AI, drawing on records associated with more than 1,400 victims. Its reporting connects identity theft, file theft and crypto theft, making employee access controls relevant to safeguarding funds\u2014not just customer authentication. Banks, PSPs and crypto firms can review staff identity checks, endpoint permissions and verification procedures for high-trust communications together.",
       "source": {
-        "name": "The Paypers",
-        "url": "https://thepaypers.com/payments/news/bizum-becomes-a-payment-scheme-under-the-eurosystems-pisa-framework"
+        "name": "The Wall Street Journal",
+        "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b"
       }
     },
     {
-      "title": "Revolut and Monzo Account for One Quarter of UK Bank Fraud Complaints",
-      "body": "Revolut and Monzo together account for a quarter of UK bank fraud complaints, the Financial Times reports. That makes fraud-case handling a substantial customer-service issue for both fintechs, although complaint share alone does not establish their relative fraud rates. Customer-adjusted comparisons, complaint outcomes and reimbursement decisions are the next measures to examine.",
+      "title": "Coinbase Hack Estimate Puts Corporate Losses, Not Customer Balances, in Focus",
+      "body": "The Block reported an estimated $86 million in withdrawals linked to a Christmas Day hack, citing onchain data; Coinbase said customer funds were unaffected. That distinction separates the reported corporate exposure from customer losses, but leaves the financial treatment and recovery outcome open. Coinbase\u2019s subsequent disclosures are the next checkpoint for the loss amount, recoveries and any changes to customer-facing services.",
       "source": {
-        "name": "Financial Times",
-        "url": "https://www.ft.com/content/c2d34edd-4e66-4bd5-a8b4-ac89245af20b"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852"
       }
     },
     {
-      "title": "Cloudflare\u2019s Post-Quantum Encryption Reaches 73%, Making Migration Coverage a Concrete Benchmark",
-      "body": "Post-quantum encryption now covers 73% of Cloudflare connections, up from roughly 50% in the first half of 2026. The increase provides a concrete deployment measure for banks and PSPs assessing their infrastructure suppliers, rather than another migration announcement. Those firms can request service-specific coverage and interoperability measurements while separately mapping systems outside Cloudflare\u2019s boundary.",
+      "title": "Reported World Liberty Stake Withdrawal Puts Proposed Bank Ownership in Focus",
+      "body": "The Block reported that a UAE investor relinquished 49% stakes in World Liberty Financial and its proposed bank amid congressional scrutiny. The reported withdrawal makes ownership and governance central questions for assessing the proposed institution; it does not establish authorization to operate. The next concrete checkpoints are updated ownership disclosures, the bank\u2019s authorization status and World Liberty\u2019s response to a January 4 congressional records deadline.",
       "source": {
-        "name": "Finextra",
-        "url": "https://www.finextra.com/newsarticle/48926/majority-of-cloudflare-connections-are-now-post-quantum-encrypted"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863"
       }
     },
     {
-      "title": "YPF Begins Expanding Its QR Wallet Beyond Its Own Merchant Network",
-      "body": "YPF is phasing in interoperable QR payments in Argentina, extending its app beyond its own merchant network. The expansion gives the wallet a route into everyday purchases rather than limiting its usefulness to YPF\u2019s acceptance footprint. Spending outside that network, rollout completion and active balances will show whether broader acceptance translates into recurring payment use.",
+      "title": "BEA\u2019s November Release Gives Payments Firms a Spending and Inflation Benchmark",
+      "body": "The BEA published November estimates for personal spending, income, inflation and saving. Those measures give acquirers, card issuers and payment networks a common benchmark for separating nominal payment-volume growth from changes in underlying consumption. Year-end performance reviews can compare payment volumes with inflation-adjusted spending and examine category mix before attributing growth to market-share gains.",
       "source": {
-        "name": "The Paypers",
-        "url": "https://thepaypers.com/payments/news/ypf-app-becomes-interoperable-qr-payments-wallet-in-argentina"
+        "name": "BEA",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
       }
     }
   ],
-  "perspective": "FinCEN\u2019s January rule and Bizum\u2019s Eurosystem oversight put compliance implementation alongside fraud handling, encryption coverage and wider wallet acceptance.",
+  "perspective": "CSG\u2019s recovery and Coinbase\u2019s reported hack put service continuity and financial exposure alongside ownership scrutiny and consumer-spending benchmarks.",
   "curiosity": {
-    "text": "In 1974, the UK\u2019s Clearing House Automated Payment System (CHAPS) began operating, initially using telex messages to move high-value payments between banks. Its later shift to electronic processing shows how a system built for urgent, large transfers evolved from a communications technology once associated with telegrams."
+    "text": "In 1970, the U.S. passed the Bank Secrecy Act, requiring financial institutions to keep records and report certain cash transactions to help authorities detect money laundering and other financial crimes. Its rules made compliance data a lasting part of payment operations\u2014not just a record of who paid whom, but a tool for spotting suspicious patterns."
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddec\ud83c\udde7",
-      "type": "product",
-      "company": "Checkout.com",
-      "description": "Supplies single-use payment credentials for purchases approved through Twin\u2019s WhatsApp shopping assistant.",
-      "source_url": "https://thepaypers.com/payments/news/checkoutcom-and-twin-partner-to-power-agentic-commerce-in-europe"
-    },
-    {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
-      "type": "product",
-      "company": "Cross River Bank",
-      "description": "Partners with Preql to add auditable business context to its CRBi intelligence platform.",
-      "source_url": "https://www.crossriver.com/newsroom/cross-river-builds-internal-ai-data-intelligence-platform-crbi-leveraging-preqls-context-platform"
-    },
-    {
-      "flag": "\ud83c\udded\ud83c\uddf0",
-      "type": "expansion",
-      "company": "RedotPay",
-      "description": "Receives Dubai in-principle approval for broker-dealer and lending-and-borrowing licence applications.",
-      "source_url": "https://thepaypers.com/crypto-web3-and-cbdc/news/redotpay-receives-vara-in-principle-approval-in-dubai"
+      "type": "M&A",
+      "company": "Shift4",
+      "description": "Agreed December 22 to acquire Sweden\u2019s Westpay for $19.3 million, subject to conditions.",
+      "source_url": "https://www.pymnts.com/news/acquiring/2026/shift4-pay-19-million-dollars-payments-processor-westpay/"
     }
   ]
 }
