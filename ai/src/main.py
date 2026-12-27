@@ -27,6 +27,17 @@ from .editorial_review import (
     parse_editor_review,
 )
 from .evidence_collector import clear_observations, get_observations
+from .researcher_runtime import (
+    RESEARCHER_MAX_ITERATIONS,
+    RESEARCHER_MAX_TOOL_CALLS,
+    SYNTHESIS_SYSTEM_PROMPT,
+    ResearchTrace,
+    ToolCallBudget,
+    decode_researcher_payload,
+    message_text,
+    run_researcher_with_synthesis,
+    wrap_tools_with_budget,
+)
 from .theme_intelligence import (
     build_evidence_records,
     persist_evidence_records,
@@ -618,7 +629,13 @@ def main():
     
     # 2. Initialize the role-routed language model and tools list.
     llm = model_runtime.chat("researcher", tools=True)
-    tools = [search_tool, scrape_tool, rss_tool]
+    researcher_budget = ToolCallBudget(RESEARCHER_MAX_TOOL_CALLS)
+    researcher_trace = ResearchTrace()
+    tools = wrap_tools_with_budget(
+        [search_tool, scrape_tool, rss_tool],
+        researcher_budget,
+        researcher_trace,
+    )
 
     # 3. Create the Researcher Agent using a LangChain prompt template
     researcher_prompt_template = ChatPromptTemplate.from_messages([
@@ -830,13 +847,37 @@ RESEARCH FRAMEWORK:
 
    If no significant funding/M&A/product news found, write: "WHATS_HOT: None found"
 
-Your final answer must include BOTH Part 1 (15 stories) and Part 2 (What's Hot items). This allows us to extract everything from a single research pass."""),
+Your final answer must include BOTH Part 1 (15 stories) and Part 2 (What's Hot items). This allows us to extract everything from a single research pass.
+
+TOOL BUDGET:
+- You have a hard budget of {RESEARCHER_MAX_TOOL_CALLS} tool calls and {RESEARCHER_MAX_ITERATIONS} research iterations.
+- Use rss_tool first, then a bounded set of searches and scrapes.
+- When the budget is nearly spent, stop calling tools and write the final STORY output from evidence already gathered.
+- Do not keep searching after you already have enough dated, sourced candidates."""),
         ("user", "{input}"),
         MessagesPlaceholder(variable_name="agent_scratchpad"),
     ])
     
     researcher_agent = create_tool_calling_agent(llm, tools, researcher_prompt_template)
-    researcher_executor = AgentExecutor(agent=researcher_agent, tools=tools, verbose=True)
+    researcher_executor = AgentExecutor(
+        agent=researcher_agent,
+        tools=tools,
+        verbose=True,
+        max_iterations=RESEARCHER_MAX_ITERATIONS,
+        return_intermediate_steps=True,
+        early_stopping_method="force",
+    )
+    synthesis_llm = model_runtime.chat("researcher", tools=False)
+    synthesis_prompt_template = ChatPromptTemplate.from_messages([
+        ("system", SYNTHESIS_SYSTEM_PROMPT),
+        (
+            "user",
+            "Synthesis reason: {reason}\n\n"
+            "Evidence already gathered:\n\n{evidence}\n\n"
+            "Return the JSON object of story candidates now.",
+        ),
+    ])
+    synthesis_chain = synthesis_prompt_template | synthesis_llm
 
     # 4. Create the Writer Agent
     writer_prompt_template = ChatPromptTemplate.from_messages([
@@ -1239,20 +1280,32 @@ Revision rules:
     # 6. Run the agents in a chain
     print("--- Starting Researcher Agent ---")
     # The unified researcher now finds BOTH main stories AND What's Hot items in a single pass
-    research_result = researcher_executor.invoke({"input": "Please research the latest news from my list of sources."})
+    def _synthesise_researcher_candidates(evidence: str, reason: str) -> str:
+        synthesis_result = synthesis_chain.invoke({"evidence": evidence, "reason": reason})
+        return message_text(synthesis_result)
+
+    research_result = run_researcher_with_synthesis(
+        researcher_executor,
+        _synthesise_researcher_candidates,
+        {"input": "Please research the latest news from my list of sources."},
+        budget=researcher_budget,
+        trace=researcher_trace,
+        observations_fn=get_observations,
+    )
 
     # 6.5. Parse Researcher output into structured JSON for deduplication
     # Parser now extracts both stories and whats_hot from the unified output
     print("\n--- Parsing Researcher Output (Stories + What's Hot) ---")
-    parser_result = parser_chain.invoke({"input": research_result['output']})
 
     parsed_stories = None
     canonical_stories = []
     whats_hot_items = []
     conflict_summary = {"dropped_stories": [], "usable_count": 0}
     try:
-        parsed_text = parser_result.content.strip().replace("```json", "").replace("```", "").strip()
-        parsed_data = json.loads(parsed_text)
+        parsed_data = decode_researcher_payload(
+            research_result["output"],
+            parser_invoke=lambda text: parser_chain.invoke({"input": text}),
+        )
         # Extract stories and whats_hot from unified parser output
         parsed_stories = parsed_data.get('stories', [])
         whats_hot_items = parsed_data.get('whats_hot', [])
