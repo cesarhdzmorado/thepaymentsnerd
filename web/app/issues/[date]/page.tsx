@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
+import { promises as fs } from "fs";
+import path from "path";
 import { notFound } from "next/navigation";
 import { getAdjacentDates, getLatestNewsletter, getNewsletterByDate } from "@/lib/newsletters";
 import { Footer } from "@/components/Footer";
 import { IssuePager } from "@/components/IssuePager";
-import { SubscribeForm } from "@/components/SubscribeForm";
+import { IssueSubscribeBar } from "@/components/IssueSubscribeBar";
 import {
   CuriosityPanel,
   EditionStatus,
@@ -15,8 +16,11 @@ import {
   WhatsHotPanel,
   editionTitleDate,
   nextIssueWeekday,
+  type Newsletter,
+  type NewsletterContent,
 } from "@/components/home/HomeSections";
 import { StructuredData } from "@/components/StructuredData";
+import { sanitizeNewsletterContent } from "@/lib/internalNotes";
 import { isIssueDate, issueDescription, issuePath, issueTitle, issueUrl } from "@/lib/seo";
 import { breadcrumbJsonLd, issueArticleJsonLd } from "@/lib/structuredData";
 import { loadStoryTrends } from "@/lib/trendArchive";
@@ -25,7 +29,22 @@ export const revalidate = 900;
 
 type IssuePageProps = {
   params: Promise<{ date: string }>;
+  searchParams: Promise<{ local?: string }>;
 };
+
+async function getLocalIssue(date: string): Promise<Newsletter | null> {
+  try {
+    const filePath = path.join(process.cwd(), "public", "newsletter.json");
+    const content = JSON.parse(await fs.readFile(filePath, "utf-8")) as NewsletterContent;
+    return {
+      publication_date: date,
+      content: sanitizeNewsletterContent(content),
+    };
+  } catch (error) {
+    console.error("Error loading local issue:", error);
+    return null;
+  }
+}
 
 export async function generateMetadata({ params }: IssuePageProps): Promise<Metadata> {
   const { date } = await params;
@@ -61,14 +80,17 @@ export async function generateMetadata({ params }: IssuePageProps): Promise<Meta
   };
 }
 
-export default async function IssuePage({ params }: IssuePageProps) {
+export default async function IssuePage({ params, searchParams }: IssuePageProps) {
   const { date } = await params;
   if (!isIssueDate(date)) notFound();
-  const [newsletter, adjacent, latest] = await Promise.all([
-    getNewsletterByDate(date),
-    getAdjacentDates(date),
-    getLatestNewsletter(),
-  ]);
+  const useLocalData = (await searchParams).local === "true";
+  const [newsletter, adjacent, latest] = useLocalData
+    ? [await getLocalIssue(date), { prev: null, next: null }, null]
+    : await Promise.all([
+        getNewsletterByDate(date),
+        getAdjacentDates(date),
+        getLatestNewsletter(),
+      ]);
   if (!newsletter) notFound();
 
   const stories = newsletter.content.news ?? [];
@@ -104,24 +126,19 @@ export default async function IssuePage({ params }: IssuePageProps) {
             <LeadPanel story={lead} total={stories.length} trends={trends[0]} issueDate={date} />
           </div>
         ) : null}
-        <div className="mt-9 flex flex-col gap-4 rounded-[3px] border border-[var(--border)] bg-[var(--surface)] p-[18px] sm:flex-row sm:items-center sm:justify-between sm:px-[22px]">
-          <div className="min-w-0">
-            <div className="font-mono text-[16px] font-bold leading-snug text-[var(--text-strong)]">
-              get tomorrow’s five in your inbox
-            </div>
-            <p className="mt-1.5 font-mono text-[12px] leading-normal text-[var(--muted)]">
-              free · weekday mornings
-            </p>
-          </div>
-          <div className="w-full sm:max-w-[420px] sm:flex-1">
-            <Suspense fallback={null}>
-              <SubscribeForm source="issue" idPrefix="issue-subscribe" variant="bar" />
-            </Suspense>
-          </div>
-        </div>
+        <IssueSubscribeBar
+          heading="get tomorrow’s five in your inbox"
+          source="issue"
+          idPrefix="issue-subscribe"
+        />
         <StoryList stories={rest} total={stories.length} trends={trends.slice(1)} issueDate={date} />
         <CuriosityPanel curiosity={newsletter.content.curiosity} now={new Date(`${date}T12:00:00Z`)} issueDate={date} />
         <WhatsHotPanel items={newsletter.content.whats_hot} />
+        <IssueSubscribeBar
+          heading="finished this issue? get tomorrow’s five"
+          source="issue_end"
+          idPrefix="issue-end-subscribe"
+        />
         <TomorrowNote weekday={nextIssueWeekday(date)} />
       </div>
       <Footer />

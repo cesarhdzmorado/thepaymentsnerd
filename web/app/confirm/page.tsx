@@ -1,27 +1,24 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { type ReactNode, useState, Suspense } from "react";
-import Link from "next/link";
-import { Button, Card, buttonClasses } from "@/components/ui";
-
-function ConfirmShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative min-h-screen px-4 py-8 sm:py-12">
-      <div className="mx-auto flex min-h-[70vh] w-full max-w-xl items-center justify-center">
-        {children}
-      </div>
-    </div>
-  );
-}
+import { Suspense, useState } from "react";
+import {
+  ConfirmActivated,
+  ConfirmForm,
+  ConfirmInvalid,
+  ConfirmLoading,
+} from "@/components/confirm/ConfirmViews";
 
 function ConfirmContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get("token");
+  const alreadyConfirmed = searchParams.get("confirmed") === "1";
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [justConfirmed, setJustConfirmed] = useState(false);
+  const isConfirmed = justConfirmed || alreadyConfirmed;
 
   const handleConfirm = async () => {
     if (!token) return;
@@ -35,7 +32,8 @@ function ConfirmContent() {
       });
 
       if (response.ok) {
-        router.replace("/?subscribed=1");
+        setJustConfirmed(true);
+        router.replace("/confirm?confirmed=1");
         return;
       }
 
@@ -48,68 +46,20 @@ function ConfirmContent() {
     }
   };
 
-  if (!token) {
-    return (
-      <ConfirmShell>
-        <Card strong className="w-full p-8 text-center sm:p-10">
-          <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
-            Invalid Link
-          </h1>
-          <p className="mb-6 text-slate-600 dark:text-slate-300">
-            This confirmation link is invalid or has expired.
-          </p>
-          <Link
-            href="/"
-            className={buttonClasses({ variant: "primary" })}
-          >
-            Go to Homepage
-          </Link>
-        </Card>
-      </ConfirmShell>
-    );
+  if (isConfirmed) {
+    return <ConfirmActivated />;
   }
 
-  return (
-    <ConfirmShell>
-      <Card strong className="w-full p-8 text-center sm:p-10">
-        <h1 className="mb-4 text-2xl font-bold text-slate-900 dark:text-slate-100">
-          Confirm your subscription
-        </h1>
-        <p className="mb-6 text-slate-600 dark:text-slate-300">
-          One click and you&apos;ll get five critical payments insights in your inbox every weekday.
-        </p>
+  if (!token) {
+    return <ConfirmInvalid />;
+  }
 
-        {error && (
-          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/30">
-            <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
-          </div>
-        )}
-
-        <Button
-          onClick={handleConfirm}
-          disabled={loading}
-          variant="primary"
-        >
-          {loading ? "Confirming..." : "Confirm Subscription"}
-        </Button>
-
-        <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
-          Didn&apos;t sign up? Ignore this page and you won&apos;t hear from us.
-        </p>
-      </Card>
-    </ConfirmShell>
-  );
+  return <ConfirmForm loading={loading} error={error} onConfirm={handleConfirm} />;
 }
 
 export default function ConfirmPage() {
   return (
-    <Suspense fallback={
-      <ConfirmShell>
-        <Card className="w-full p-8 text-center text-slate-600 dark:text-slate-300">
-          Loading...
-        </Card>
-      </ConfirmShell>
-    }>
+    <Suspense fallback={<ConfirmLoading />}>
       <ConfirmContent />
     </Suspense>
   );
