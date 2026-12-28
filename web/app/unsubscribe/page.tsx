@@ -1,19 +1,13 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { type ReactNode, useState, Suspense } from "react";
-import Link from "next/link";
-import { Button, Card, buttonClasses } from "@/components/ui";
-
-function UnsubscribeShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative min-h-screen px-4 py-8 sm:py-12">
-      <div className="mx-auto flex min-h-[70vh] w-full max-w-xl items-center justify-center">
-        {children}
-      </div>
-    </div>
-  );
-}
+import { Suspense, useState } from "react";
+import {
+  UnsubscribeForm,
+  UnsubscribeInvalid,
+  UnsubscribeLoading,
+  UnsubscribeSuccess,
+} from "@/components/unsubscribe/UnsubscribeViews";
 
 function UnsubscribeContent() {
   const searchParams = useSearchParams();
@@ -51,7 +45,6 @@ function UnsubscribeContent() {
 
       if (response.ok) {
         setSuccess(true);
-        // Update URL to show confirmed state
         router.replace("/unsubscribe?confirmed=1");
       } else {
         const data = await response.json();
@@ -65,162 +58,29 @@ function UnsubscribeContent() {
   };
 
   if (!token && !isSuccess) {
-    return (
-      <UnsubscribeShell>
-        <Card strong className="w-full p-8 text-center sm:p-10">
-          <h1 className="mb-4 text-2xl font-bold text-[var(--text-strong)]">
-            Invalid Link
-          </h1>
-          <p className="mb-6 text-[var(--text-soft)]">
-            This unsubscribe link is invalid or has expired.
-          </p>
-          <Link
-            href="/"
-            className={buttonClasses({ variant: "primary" })}
-          >
-            Go to Homepage
-          </Link>
-        </Card>
-      </UnsubscribeShell>
-    );
+    return <UnsubscribeInvalid />;
   }
 
   if (isSuccess) {
-    return (
-      <UnsubscribeShell>
-        <Card strong className="w-full p-8 text-center sm:p-10">
-          <div className="mb-4 text-green-600 dark:text-green-400">
-            <svg
-              className="w-16 h-16 mx-auto"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </div>
-          <h1 className="mb-4 text-2xl font-bold text-[var(--text-strong)]">
-            You&apos;ve Been Unsubscribed
-          </h1>
-          <p className="mb-6 text-[var(--text-soft)]">
-            You will no longer receive emails from The Payments Nerd.
-          </p>
-          <p className="mb-6 text-sm text-[var(--muted)]">
-            Changed your mind? You can always resubscribe at our homepage.
-          </p>
-          <Link
-            href="/"
-            className={buttonClasses({ variant: "primary" })}
-          >
-            Go to Homepage
-          </Link>
-        </Card>
-      </UnsubscribeShell>
-    );
+    return <UnsubscribeSuccess />;
   }
 
-  const reasons = [
-    { value: "too_frequent", label: "Emails are too frequent" },
-    { value: "not_relevant", label: "Content isn't relevant to me" },
-    { value: "too_long", label: "Emails are too long" },
-    { value: "quality", label: "Quality doesn't meet my expectations" },
-    { value: "other", label: "Other reason" },
-  ];
-
   return (
-    <UnsubscribeShell>
-      <Card strong className="w-full p-8 sm:p-10">
-        <h1 className="mb-4 text-center text-2xl font-bold text-[var(--text-strong)]">
-          Unsubscribe from The Payments Nerd?
-        </h1>
-        <p className="mb-6 text-center text-[var(--text-soft)]">
-          We&apos;re sorry to see you go! You will no longer receive our daily payments insights.
-        </p>
-
-        {error && (
-          <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/30">
-            <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
-          </div>
-        )}
-
-        {/* Optional: Help us improve section */}
-        <div className="mb-6 text-left">
-          <p className="mb-3 text-sm font-medium text-[var(--text)]">
-            Help us improve (optional):
-          </p>
-          <div className="space-y-2">
-            {reasons.map((r) => (
-              <label key={r.value} className="flex items-center space-x-3 cursor-pointer">
-                <input
-                  type="radio"
-                  name="reason"
-                  value={r.value}
-                  checked={reason === r.value}
-                  onChange={(e) => setReason(e.target.value)}
-                  className="h-4 w-4 border-[var(--border-input)] accent-[var(--accent)] focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
-                />
-                <span className="text-sm text-[var(--text)]">{r.label}</span>
-              </label>
-            ))}
-          </div>
-
-          {/* Optional feedback textarea */}
-          <div className="mt-4">
-            <label htmlFor="feedback" className="mb-2 block text-sm font-medium text-[var(--text)]">
-              Any additional thoughts? (optional)
-            </label>
-            <textarea
-              id="feedback"
-              value={feedback}
-              onChange={(e) => setFeedback(e.target.value)}
-              rows={3}
-              className="w-full rounded-lg border border-[var(--border-input)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-strong)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-[var(--focus)]"
-              placeholder="Tell us what we could do better..."
-            />
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Button
-            onClick={handleUnsubscribe}
-            disabled={loading}
-            variant="danger"
-          >
-            {loading ? "Processing..." : "Confirm Unsubscribe"}
-          </Button>
-          <Link
-            href="/"
-            className={buttonClasses({ variant: "secondary" })}
-          >
-            Keep Subscription
-          </Link>
-        </div>
-
-        <p className="mt-6 text-center text-xs text-[var(--muted)]">
-          If you&apos;re having trouble, please contact us at{" "}
-          <a href="mailto:cesar@thepaymentsnerd.co" className="text-[var(--link)] hover:underline">
-            cesar@thepaymentsnerd.co
-          </a>
-        </p>
-      </Card>
-    </UnsubscribeShell>
+    <UnsubscribeForm
+      loading={loading}
+      error={error}
+      reason={reason}
+      feedback={feedback}
+      onReason={setReason}
+      onFeedback={setFeedback}
+      onUnsubscribe={handleUnsubscribe}
+    />
   );
 }
 
 export default function UnsubscribePage() {
   return (
-    <Suspense fallback={
-      <UnsubscribeShell>
-        <Card className="w-full p-8 text-center text-[var(--text-soft)]">
-          Loading...
-        </Card>
-      </UnsubscribeShell>
-    }>
+    <Suspense fallback={<UnsubscribeLoading />}>
       <UnsubscribeContent />
     </Suspense>
   );
