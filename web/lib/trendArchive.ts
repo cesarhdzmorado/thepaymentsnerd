@@ -1,42 +1,23 @@
 /**
  * Server-side loading for the trend pages and archive search: the tracked
  * themes from ai/*.yml and every stored issue from Supabase. All computation is
- * in `trends.ts`.
+ * in `trends.ts`. File reads live in `trendSources.ts`.
  */
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { unstable_cache } from "next/cache";
 import { getNewsletterRowsForMonth, getPublicationDates } from "@/lib/newsletters";
+import { loadTrends } from "@/lib/trendSources";
 import {
   buildSearchIndex,
   buildTrendArchive,
   normalizeIssue,
-  parseTrends,
   storyTrends,
   type ArchiveIssue,
   type SearchIndex,
   type StoryTrend,
   type TrendArchive,
-  type TrendDefinition,
 } from "@/lib/trends";
 
-async function readSource(file: string): Promise<string> {
-  try {
-    return await readFile(file, "utf-8");
-  } catch (error) {
-    console.error(`Trend source unavailable: ${file}`, error);
-    return "";
-  }
-}
-
-/** The tracked themes. Empty, never a throw, when ai/config.yml cannot be used. */
-export async function loadTrends(): Promise<TrendDefinition[]> {
-  const [config, calendar] = await Promise.all([
-    readSource(path.join(process.cwd(), "../ai/config.yml")),
-    readSource(path.join(process.cwd(), "../ai/calendar.yml")),
-  ]);
-  return parseTrends(config, calendar);
-}
+export { loadTrends };
 
 /**
  * Trend links for the stories of one issue, in story order. Reads only the

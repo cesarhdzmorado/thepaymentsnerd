@@ -2,6 +2,7 @@ import { render } from "@react-email/render";
 import DailyNewsletter from "../emails/DailyNewsletter";
 import { DailyNewsletterConsole } from "../emails/DailyNewsletterConsole";
 import { DailyNewsletterConsoleV2 } from "../emails/DailyNewsletterConsoleV2";
+import { loadDailyEmailTrendExtras } from "./emailTrends";
 import { stripInternalNotes } from "./internalNotes";
 import { ensureHttps } from "./publicationNames";
 import OpenAI from "openai";
@@ -249,12 +250,19 @@ export async function generateDailyNewsletterEmail({
     referralCode,
     sponsor,
   };
+  const extras =
+    chosen === "console" ? await loadDailyEmailTrendExtras(processedNews, publicationDate) : null;
   const element =
     chosen === "classic"
       ? DailyNewsletter(props)
       : chosen === "console-v1"
         ? DailyNewsletterConsole(props)
-        : DailyNewsletterConsoleV2({ ...props, publicationDate });
+        : DailyNewsletterConsoleV2({
+            ...props,
+            publicationDate,
+            storyTrends: extras?.storyTrends,
+            comingUp: extras?.comingUp,
+          });
   const html = await render(element);
 
   return html;

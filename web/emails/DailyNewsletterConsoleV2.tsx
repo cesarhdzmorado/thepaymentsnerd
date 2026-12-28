@@ -4,6 +4,8 @@ import { parseCuriosityFact } from "../lib/curiosityFact";
 import { dealAmount, dealRegions, flagToCode } from "../lib/deals";
 import { stripInternalNotes } from "../lib/internalNotes";
 import type { WhatsHotItem } from "../lib/regions";
+import { trendUrl } from "../lib/seo";
+import { milestoneDateLabel, type ComingUpMilestone, type StoryTrend } from "../lib/trends";
 
 // Console v2 daily email. Table layout with inline styles so it holds up in
 // Gmail and Outlook; a dark header and footer frame a light body that switches
@@ -57,10 +59,14 @@ const css = `
     .cc { background: #D6E3DB !important; color: #0A0F0D !important; }
     .btn { background: #3DF28F !important; }
     .btn-a { color: #04110A !important; }
+    .pill { border-color: #2C4237 !important; }
+    .pill-a { color: #8AA397 !important; }
   }
   [data-ogsc] .t-head { color: #F1F8F4 !important; }
   [data-ogsc] .t-soft { color: #B3C4BA !important; }
   [data-ogsc] .t-acc { color: #3DF28F !important; }
+  [data-ogsc] .pill { border-color: #2C4237 !important; }
+  [data-ogsc] .pill-a { color: #8AA397 !important; }
 `;
 
 interface Source {
@@ -95,6 +101,8 @@ export interface DailyNewsletterConsoleV2Props {
   unsubscribeUrl: string;
   referralCode: string;
   sponsor?: Sponsor;
+  storyTrends?: StoryTrend[][];
+  comingUp?: ComingUpMilestone[];
 }
 
 const table = {
@@ -184,6 +192,118 @@ function Ping({ color = C.green }: { color?: string }) {
   );
 }
 
+function TrendPills({ trends }: { trends?: StoryTrend[] }) {
+  if (!trends?.length) return null;
+  return (
+    <p style={{ margin: "12px 0 0", lineHeight: "22px" }}>
+      {trends.map(({ slug, name, label }) => (
+        <span
+          key={slug}
+          className="pill"
+          style={{
+            display: "inline-block",
+            margin: "0 6px 6px 0",
+            border: `1px solid ${C.rule2}`,
+            borderRadius: "3px",
+            padding: "2px 7px",
+          }}
+        >
+          <a
+            href={trendUrl(slug)}
+            title={name}
+            className="pill-a"
+            style={{
+              fontFamily: MONO,
+              fontSize: "12px",
+              lineHeight: "16px",
+              color: C.muted,
+              textDecoration: "none",
+            }}
+          >
+            {label}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function ComingUpRail({ items }: { items: ComingUpMilestone[] }) {
+  if (!items.length) return null;
+  return (
+    <tr>
+      <td className="pad" style={{ padding: "6px 32px 28px" }}>
+        <Label>coming up</Label>
+        <table
+          {...table}
+          className="card"
+          style={{
+            marginTop: "10px",
+            background: C.page,
+            border: `1px solid ${C.rule}`,
+            borderRadius: "3px",
+          }}
+        >
+          <tbody>
+            {items.map((item, index) => {
+              const href = item.slug ? trendUrl(item.slug) : undefined;
+              const eventStyle = {
+                fontFamily: SANS,
+                fontSize: "14px",
+                lineHeight: "20px",
+                color: href ? C.accent : C.soft,
+                textDecoration: href ? ("underline" as const) : ("none" as const),
+              };
+              return (
+                <tr key={`${item.date}-${item.event}`}>
+                  <td
+                    className="t-rule"
+                    style={{
+                      padding: "10px 14px",
+                      borderTop: index === 0 ? undefined : `1px solid ${C.rule}`,
+                    }}
+                  >
+                    <table {...table}>
+                      <tbody>
+                        <tr>
+                          <td
+                            width="92"
+                            valign="top"
+                            className="t-muted"
+                            style={{
+                              fontFamily: MONO,
+                              fontSize: "12px",
+                              lineHeight: "20px",
+                              color: C.muted,
+                              whiteSpace: "nowrap",
+                              paddingRight: "10px",
+                            }}
+                          >
+                            {milestoneDateLabel(item)}
+                          </td>
+                          <td valign="top" className={href ? "t-acc" : "t-soft"} style={eventStyle}>
+                            {href ? (
+                              <a href={href} className="t-acc" style={eventStyle}>
+                                {item.event}
+                              </a>
+                            ) : (
+                              item.event
+                            )}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  );
+}
+
 function CountryChip({ code }: { code: string }) {
   return (
     <span
@@ -221,6 +341,8 @@ export function DailyNewsletterConsoleV2({
   unsubscribeUrl,
   referralCode,
   sponsor,
+  storyTrends,
+  comingUp,
 }: DailyNewsletterConsoleV2Props) {
   const stories = news.map((item) => ({
     ...item,
@@ -484,6 +606,7 @@ export function DailyNewsletterConsoleV2({
                                   read the source ↗
                                 </a>
                               </p>
+                              <TrendPills trends={storyTrends?.[i]} />
                             </td>
                           </tr>
                           <Rule />
@@ -772,6 +895,8 @@ export function DailyNewsletterConsoleV2({
                       </tr>
                     ) : null}
 
+                    <ComingUpRail items={comingUp ?? []} />
+
                     {/* Share + next issue */}
                     <tr>
                       <td className="pad" style={{ padding: "4px 32px 32px" }}>
@@ -801,7 +926,7 @@ export function DailyNewsletterConsoleV2({
                                     color: C.soft,
                                   }}
                                 >
-                                  Forward it, or send them your link. You unlock extras as they join.
+                                  Forward it to a colleague, or send them your link.
                                 </div>
                                 <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ marginTop: "16px" }}>
                                   <tbody>
@@ -911,6 +1036,10 @@ export function DailyNewsletterConsoleV2({
                           {"  ·  "}
                           <a href={`${SITE}/archive`} style={{ color: C.darkLink, textDecoration: "underline" }}>
                             archive
+                          </a>
+                          {"  ·  "}
+                          <a href={`${SITE}/trends`} style={{ color: C.darkLink, textDecoration: "underline" }}>
+                            trends
                           </a>
                           {"  ·  "}
                           <a
