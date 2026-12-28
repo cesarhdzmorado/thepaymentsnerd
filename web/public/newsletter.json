@@ -1,57 +1,71 @@
 {
   "news": [
     {
-      "title": "CSG Recovery Continues Through Holiday Weekend as Customers Await Service Restoration",
-      "body": "CSG\u2019s December 26 update said recovery continued and that it expected additional customers back online over the holiday weekend. For affected merchants, restored access is the first checkpoint; reconciling transactions and identifying any recurring-payment backlog determines whether payment operations have recovered. Finance and payment teams can use reconnection to check settlement records and establish which transactions require follow-up.",
+      "title": "Settlement Account Breaches Hit More Than 50 Chinese Payment Firms",
+      "body": "Reuters, citing Caixin, reported that an AI-powered attack breached settlement accounts linked to more than 50 Chinese payment firms. The scope makes settlement-account security a shared concern for payment providers and their banking partners, rather than an isolated company's incident. Affected firms' next disclosures matter for establishing losses, transfer restrictions and changes to authorization and reconciliation controls.",
       "source": {
-        "name": "CSG",
-        "url": "https://www.csgi.com/csg-service-update"
+        "name": "Reuters",
+        "url": "https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/"
       }
     },
     {
-      "title": "North Korean Hackers\u2019 AI Use Makes Staff Identity a Payments Security Priority",
-      "body": "The Wall Street Journal investigated a North Korean hacking operation using American AI, drawing on records associated with more than 1,400 victims. Its reporting connects identity theft, file theft and crypto theft, making employee access controls relevant to safeguarding funds\u2014not just customer authentication. Banks, PSPs and crypto firms can review staff identity checks, endpoint permissions and verification procedures for high-trust communications together.",
+      "title": "Amazon Discusses AI Shopping Partnerships, Leaving Checkout and Payment Terms Open",
+      "body": "The Financial Times reported that Amazon discussed potential shopping-agent partnerships with Meta and OpenAI despite concerns about advertising. Access to Amazon would give external assistants a major retail destination, but discussions alone establish neither purchasing permissions nor payment acceptance. For merchants and payment providers, the consequential terms are where checkout happens, which payment methods agents can use and who controls customer data.",
       "source": {
-        "name": "The Wall Street Journal",
-        "url": "https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/6489947b-c3c4-41b2-a175-f8d1b5427191"
       }
     },
     {
-      "title": "Coinbase Hack Estimate Puts Corporate Losses, Not Customer Balances, in Focus",
-      "body": "The Block reported an estimated $86 million in withdrawals linked to a Christmas Day hack, citing onchain data; Coinbase said customer funds were unaffected. That distinction separates the reported corporate exposure from customer losses, but leaves the financial treatment and recovery outcome open. Coinbase\u2019s subsequent disclosures are the next checkpoint for the loss amount, recoveries and any changes to customer-facing services.",
+      "title": "Coinbase Confirms Corporate Cash Theft After Earlier Reports of a Hack",
+      "body": "Coinbase acknowledged that hackers stole corporate cash without affecting customer funds, PYMNTS reported amid accounts of an $80 million theft. The acknowledgment adds a material fact to yesterday's reported hack: the company identified its own cash, rather than customer balances, as the source of the loss. The next financial questions concern Coinbase's final loss figure, recoveries and treatment of the incident in its accounts.",
       "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/cybersecurity/2026/coinbase-latest-crypto-exchange-targeted-by-hackers/"
       }
     },
     {
-      "title": "Reported World Liberty Stake Withdrawal Puts Proposed Bank Ownership in Focus",
-      "body": "The Block reported that a UAE investor relinquished 49% stakes in World Liberty Financial and its proposed bank amid congressional scrutiny. The reported withdrawal makes ownership and governance central questions for assessing the proposed institution; it does not establish authorization to operate. The next concrete checkpoints are updated ownership disclosures, the bank\u2019s authorization status and World Liberty\u2019s response to a January 4 congressional records deadline.",
+      "title": "Binance Investigation Reports North Korean Hackers Used American AI Tools",
+      "body": "PYMNTS reported investigation findings that North Korean hackers used American AI tools in intrusions involving Binance. The findings add an account of attacker tooling, but do not establish that separate incidents shared the same perpetrators or access route. For exchanges and institutional clients, further disclosures about the earlier intrusions and any demonstrated links between incidents matter more than the AI label alone.",
       "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/business/2026-12-26-uae-spy-sheikh-gives-up-49-stakes-in-trump-backed-world-liberty-financial-and-its-proposed-bank-reports-457863"
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/cybersecurity/2026/binances-north-korean-hackers-used-american-ai-tools/"
       }
     },
     {
-      "title": "BEA\u2019s November Release Gives Payments Firms a Spending and Inflation Benchmark",
-      "body": "The BEA published November estimates for personal spending, income, inflation and saving. Those measures give acquirers, card issuers and payment networks a common benchmark for separating nominal payment-volume growth from changes in underlying consumption. Year-end performance reviews can compare payment volumes with inflation-adjusted spending and examine category mix before attributing growth to market-share gains.",
+      "title": "Falling Gold Prices Trigger Margin Calls Across India's Bullion Loan Market",
+      "body": "Falling gold prices are forcing margin calls on millions of borrowers in India's $100 billion bullion-loan market, the Financial Times reported. Those calls create additional cash demands for borrowers and expose lenders to collateral shortfalls when customers cannot meet them. Lenders' arrears, auctions and repayment disclosures will show how much of the collateral squeeze becomes a credit loss.",
       "source": {
-        "name": "BEA",
-        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/2a4a58d4-2a8e-44d8-a56b-89603085c293"
       }
     }
   ],
-  "perspective": "CSG\u2019s recovery and Coinbase\u2019s reported hack put service continuity and financial exposure alongside ownership scrutiny and consumer-spending benchmarks.",
+  "perspective": "Settlement-account breaches in China and Coinbase's confirmed cash theft put financial exposure alongside Amazon's talks on AI-assisted shopping.",
   "curiosity": {
-    "text": "In 1970, the U.S. passed the Bank Secrecy Act, requiring financial institutions to keep records and report certain cash transactions to help authorities detect money laundering and other financial crimes. Its rules made compliance data a lasting part of payment operations\u2014not just a record of who paid whom, but a tool for spotting suspicious patterns."
+    "text": "In 1979, the U.S. Federal Reserve introduced a rule requiring banks to verify the identity of people opening accounts, partly to make it harder for criminals to move illicit funds through the financial system. That customer-identification requirement became an early building block of the know-your-customer checks now embedded in digital onboarding and payments compliance."
   },
   "whats_hot": [
     {
       "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "M&A",
-      "company": "Shift4",
-      "description": "Agreed December 22 to acquire Sweden\u2019s Westpay for $19.3 million, subject to conditions.",
-      "source_url": "https://www.pymnts.com/news/acquiring/2026/shift4-pay-19-million-dollars-payments-processor-westpay/"
+      "company": "Commerce.com",
+      "description": "Agreed December 23 to Haveli\u2019s approximately $380 million all-cash acquisition.",
+      "source_url": "https://www.stocktitan.net/news/CMRC/commerce-to-be-acquired-by-haveli-investments-for-4-15-per-share-in-dgmtqkctte4l.html"
+    },
+    {
+      "flag": "\ud83c\uddf1\ud83c\uddf9",
+      "type": "product",
+      "company": "Paysera",
+      "description": "Launched Visa+ mobile-number transfers for eligible cardholders in November.",
+      "source_url": "https://thepaypers.com/payments/news/paysera-launches-visa-for-receiving-money-by-mobile-number"
+    },
+    {
+      "flag": "\ud83c\uddea\ud83c\uddf8",
+      "type": "product",
+      "company": "Getnet",
+      "description": "Announced Tap to Pay on iPhone availability in Spain on December 22.",
+      "source_url": "https://thepaypers.com/payments/news/getnet-launches-tap-to-pay-on-iphone-for-merchants-in-spain"
     }
   ]
 }
