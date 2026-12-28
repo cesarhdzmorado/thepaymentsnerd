@@ -519,6 +519,50 @@ export function splitMilestones(milestones: TrendMilestone[], now: Date): { past
   };
 }
 
+/** Inclusive look-ahead for the daily email "coming up" rail. */
+export const EMAIL_COMING_UP_DAYS = 42;
+/** Compact rail: three dated rows. */
+export const EMAIL_COMING_UP_LIMIT = 3;
+
+export interface ComingUpMilestone extends TrendMilestone {
+  slug: string;
+  trendName: string;
+}
+
+function addUtcDays(iso: string, days: number): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * Upcoming milestones for a daily edition. Confirmed dates come first, then
+ * earlier dates. A month or quarter counts when its period overlaps the window.
+ * Empty when the publication date is unusable or nothing falls in range.
+ */
+export function comingUpMilestones(
+  trends: TrendDefinition[],
+  publicationDate: string,
+  days = EMAIL_COMING_UP_DAYS,
+  limit = EMAIL_COMING_UP_LIMIT,
+): ComingUpMilestone[] {
+  if (!isIssueDate(publicationDate) || days < 0 || limit <= 0) return [];
+  const windowEnd = addUtcDays(publicationDate, days);
+  return trends
+    .flatMap((trend) =>
+      trend.milestones
+        .filter((milestone) => milestone.endDate >= publicationDate && milestone.date <= windowEnd)
+        .map((milestone) => ({ ...milestone, slug: trend.slug, trendName: trend.shortName })),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.confirmed) - Number(a.confirmed) ||
+        a.date.localeCompare(b.date) ||
+        a.event.localeCompare(b.event),
+    )
+    .slice(0, limit);
+}
+
 /* ---------------------------------------------------------------- archive */
 
 export interface TrendArchive {

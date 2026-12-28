@@ -52,7 +52,7 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 - `web/components/` — React components
 - `web/components/home/` — Homepage sections (HomeSections, HeroAnimations) and their tests
 - `web/components/trends/`, `web/app/trends/` — Trend index and dossiers, built from `ai/config.yml` and `ai/calendar.yml`
-- `web/lib/trends.ts` — Deterministic trend tagging, coverage stats and archive search (no model calls). Aliases live in `trendRules.ts`, loading and caching in `trendArchive.ts`
+- `web/lib/trends.ts` — Deterministic trend tagging, coverage stats and archive search (no model calls). Aliases live in `trendRules.ts`, YAML reads in `trendSources.ts`, archive loading and caching in `trendArchive.ts`
 - `web/components/share/`, `web/app/share/` — Share card studio. `web/lib/shareCopy.ts` is pure (parameters, URLs, X posts, line breaking), `shareData.ts` loads records, `shareCards.tsx` draws them, `shareStudio.ts` holds the studio's state rules
 - `web/scripts/` — Helper scripts (syncToSupabase, previewEmail, sendTestEmail)
 
@@ -68,7 +68,7 @@ There are also `send_analysis.yml` and `weekly_recap.yml` workflows.
 - **Chroma/SQLite hack**: `ai/src/main.py` replaces sqlite3 with pysqlite3 at import time. Don't remove it.
 - **Trend slugs come from trend names**: renaming a `current_trends` entry in `ai/config.yml` changes its `/trends/[slug]` URL. Add a redirect in `web/next.config.ts` and move its key in `web/lib/trendRules.ts`.
 - **Trend copy is public**: `/trends/[slug]` shows `public_summary` / `public_watch_for` from `ai/config.yml` (timeless, reader-facing; agents never see them). A trend without them falls back to `description` / `watch_for`, minus sentences that read as instructions to the agents. Calendar `notes` are never shown.
-- **`ai/*.yml` ships with the web functions** through `outputFileTracingIncludes` in `web/next.config.ts`. A new route that loads trends must be added there.
+- **`ai/*.yml` ships with the web functions** through `outputFileTracingIncludes` in `web/next.config.ts`. A new route that loads trends must be added there, including `/api/send-daily` and `/api/test-email`.
 - **Email tokens**: HMAC-SHA256 with `SUBSCRIBE_TOKEN_SECRET`. Confirmation expires in 48h, unsubscribe in 1 year.
 - **Search rate limit**: `/api/search` allows 60 requests per minute per IP (`web/lib/rateLimit.ts`, in-memory per instance). It answers 503 `no-store`, never an empty cacheable list, when `ai/config.yml` cannot be read.
 - **Share cards draw stored records only**: `/api/share-card` never renders text from the URL, answers 400 to any parameter a card does not take, and allows 30 requests per minute per IP. Colours come from `web/lib/consolePalette.ts`, which must match `globals.css`.

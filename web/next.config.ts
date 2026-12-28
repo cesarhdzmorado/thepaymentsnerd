@@ -34,8 +34,9 @@ const nextConfig: NextConfig = {
   // runtime. Those reads are not traced automatically, so without this the
   // files are missing from the deployed function and the image returns 500.
   // The home and issue pages (trend links), the trend pages, search, the share
-  // cards and studio, and the sitemap also read the tracked themes and the
-  // milestone calendar, which live outside web/ in the Python project.
+  // cards and studio, the daily email routes, and the sitemap also read the
+  // tracked themes and the milestone calendar, which live outside web/ in the
+  // Python project.
   outputFileTracingIncludes: {
     "/issues/*/opengraph-image": ["./fonts/**/*"],
     // "/" also matches every other route. The two files are small, and listing
@@ -48,6 +49,8 @@ const nextConfig: NextConfig = {
     "/trends/*": TREND_SOURCES,
     "/api/search": TREND_SOURCES,
     "/api/share-card": ["./fonts/**/*", ...TREND_SOURCES],
+    "/api/send-daily": TREND_SOURCES,
+    "/api/test-email": TREND_SOURCES,
     "/share": TREND_SOURCES,
     "/sitemap.xml": TREND_SOURCES,
   },

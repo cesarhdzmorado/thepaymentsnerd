@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildSearchIndex,
   buildTrendArchive,
+  comingUpMilestones,
   compileTrends,
   daysBetween,
   inlineTrendName,
@@ -444,6 +445,28 @@ describe("milestones", () => {
     const { past, upcoming } = splitMilestones([quarter, dated, make("2026-12-31")], new Date("2027-01-10T00:00:00Z"));
     expect(past.map(({ date }) => date)).toEqual(["2026-12-31"]);
     expect(upcoming).toEqual([dated, quarter]);
+  });
+});
+
+describe("comingUpMilestones", () => {
+  const rail = (publicationDate: string, trends = liveTrends) => comingUpMilestones(trends, publicationDate);
+
+  it("puts confirmed dates first and keeps the late-December window on January events", () => {
+    const items = rail("2026-12-27");
+    expect(items.map(({ date, event, confirmed }) => ({ date, event, confirmed }))).toEqual([
+      { date: "2027-01-04", event: "FedNow starts supporting the US leg of cross-border payments", confirmed: true },
+      { date: "2027-01-09", event: "Banks outside the euro area must be able to receive instant euro payments", confirmed: true },
+      { date: "2027-01-18", event: "GENIUS Act takes effect, with OCC and FDIC stablecoin final rules", confirmed: true },
+    ]);
+    expect(items.every(({ slug }) => slug.length > 0)).toBe(true);
+    expect(comingUpMilestones(liveTrends, "2026-12-27", 42, 4).map(({ date }) => date)).toContain("2027-02-01");
+  });
+
+  it("drops dates outside the window and returns nothing for a bad edition date", () => {
+    expect(rail("2026-12-27").some(({ date }) => date === "2027-03-01")).toBe(false);
+    expect(rail("2027-03-15").map(({ date }) => date)).not.toContain("2027-01-04");
+    expect(comingUpMilestones(liveTrends, "not-a-date")).toEqual([]);
+    expect(comingUpMilestones([], "2026-12-27")).toEqual([]);
   });
 });
 

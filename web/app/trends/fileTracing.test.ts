@@ -13,8 +13,8 @@ describe("trend route assets", () => {
   it("ships the trend sources with every route that loads them", () => {
     for (const file of ["../ai/config.yml", "../ai/calendar.yml"]) {
       expect(existsSync(path.join(web, file))).toBe(true);
-      expect(readFileSync(path.join(web, "lib/trendArchive.ts"), "utf-8")).toContain(file);
-      for (const route of ["/", "/issues/*", "/trends", "/trends/*", "/trends/opengraph-image", "/trends/*/opengraph-image", "/api/search", "/sitemap.xml"]) {
+      expect(readFileSync(path.join(web, "lib/trendSources.ts"), "utf-8")).toContain(file);
+      for (const route of ["/", "/issues/*", "/trends", "/trends/*", "/trends/opengraph-image", "/trends/*/opengraph-image", "/api/search", "/api/send-daily", "/api/test-email", "/sitemap.xml"]) {
         expect(includes[route]).toContain(file);
       }
     }

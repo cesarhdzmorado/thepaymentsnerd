@@ -184,6 +184,67 @@ describe("generateDailyNewsletterEmail console layout", () => {
     expect(html).toContain("https://thepaymentsnerd.co/unsubscribe?token=t");
     expect(html).toContain("wednesday 16 dec");
     expect(html).not.toMatch(/\.…|…\./);
+    expect(html).toContain("https://www.thepaymentsnerd.co/trends");
+    expect(html).toContain("Forward it to a colleague, or send them your link.");
+    expect(html).not.toContain("You unlock extras as they join.");
+  });
+
+  it("tags matching stories, links the trends index, and lists confirmed dates first", async () => {
+    const html = await generateDailyNewsletterEmail({
+      ...base,
+      publicationDate: "2026-12-27",
+      layout: "console",
+      news: [
+        {
+          title: "FedNow Adds Banks",
+          body: "The rail will carry stablecoin payouts.",
+          source: { name: "PYMNTS", url: "https://www.pymnts.com/fednow" },
+        },
+        {
+          title: "Card fees rise",
+          body: "Issuers adjusted interchange.",
+          source: { name: "Finextra", url: "https://www.finextra.com/fees" },
+        },
+      ],
+    });
+
+    expect(html).toContain("https://www.thepaymentsnerd.co/trends/real-time-payments-cross-border-infrastructure");
+    expect(html).toContain("https://www.thepaymentsnerd.co/trends/stablecoins-tokenized-money-settlement");
+    expect(html).toMatch(/real-time payments|stablecoins/);
+    expect(html).toContain("coming up");
+    expect(html).toContain("4 Jan 2027");
+    expect(html).toContain("FedNow starts supporting the US leg of cross-border payments");
+    expect(html).toContain("9 Jan 2027");
+    expect(html).toContain("18 Jan 2027");
+    const fednow = html.indexOf("FedNow starts supporting the US leg of cross-border payments");
+    const genius = html.indexOf("GENIUS Act takes effect");
+    const upi = html.indexOf("NPCI deadline for UPI apps");
+    expect(fednow).toBeGreaterThan(-1);
+    expect(genius).toBeGreaterThan(fednow);
+    if (upi !== -1) expect(upi).toBeGreaterThan(genius);
+    expect(html).toContain("Forward it to a colleague, or send them your link.");
+    expect(html).not.toContain("You unlock extras as they join.");
+  });
+
+  it("omits trend pills and the coming-up rail when extras are empty", async () => {
+    const { render } = await import("@react-email/render");
+    const { DailyNewsletterConsoleV2 } = await import("../emails/DailyNewsletterConsoleV2");
+    const html = await render(
+      DailyNewsletterConsoleV2({
+        publicationDate: "2026-12-27",
+        formattedDate: "Sunday, December 27, 2026",
+        news: base.news,
+        curiosity: base.curiosity,
+        unsubscribeUrl: base.unsubscribeUrl,
+        referralCode: base.referralCode,
+        storyTrends: [[], []],
+        comingUp: [],
+      }),
+    );
+    expect(html).not.toContain("coming up");
+    expect(html).not.toContain("/trends/");
+    expect(html).toContain("https://www.thepaymentsnerd.co/trends");
+    expect(html).toContain("Second story");
   });
 
   it("renders the fact card from a dated curiosity", async () => {
