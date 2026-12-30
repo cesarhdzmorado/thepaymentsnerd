@@ -1,64 +1,64 @@
 {
   "news": [
     {
-      "title": "South Korea Plans Network Exemptions to Open Financial Institutions to Blockchain",
-      "body": "South Korea plans to ease network-separation restrictions through exemptions that would let financial institutions pursue permitted blockchain applications under security conditions. The proposal addresses an infrastructure constraint on banks\u2019 use of blockchain, rather than adding another standalone pilot. Sandbox designations and approved use cases come next; remittance and settlement applications must still progress beyond testing before banks can demonstrate payment benefits.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-29-south-korea-ease-regulations-promote-blockchain-457955"
-      }
-    },
-    {
-      "title": "South Korea Sets Financial Sector Planning Requirements for Post-Quantum Security Transition",
-      "body": "South Korea outlined post-quantum security plans covering financial-sector planning requirements, a consultative body and digital-asset milestones. The initiative brings transition planning into financial supervision, extending the work beyond individual firms\u2019 technology roadmaps. Security standards and transition guidance are the next concrete outputs, while crypto exchanges are expected to incorporate relevant security considerations into listing reviews from the second half of 2027.",
-      "source": {
-        "name": "The Block",
-        "url": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910"
-      }
-    },
-    {
-      "title": "Dave\u2019s Banking Bid Faces Opposition From State Attorneys General Across America",
-      "body": "Attorneys general from 15 states and the District of Columbia challenged Dave\u2019s banking plans, and the company responded to their objections. The dispute puts scrutiny of Dave\u2019s existing business into its pursuit of banking authority; the coalition\u2019s allegations and Dave\u2019s rebuttal remain competing positions, not findings in the charter proceeding. The next regulatory decision\u2014and any conditions attached\u2014will determine whether Dave can advance its banking ambitions.",
+      "title": "Instant Wallet Issuance Becomes a Leading Test for Card Processor Selection",
+      "body": "Research reported by PYMNTS finds that 67% of surveyed U.S. issuer executives prioritize real-time wallet issuance when choosing processors. That makes immediate digital access a processor-selection criterion, rather than simply a feature added after card issuance. Issuers can test competing providers against provisioning success, time to first purchase and subsequent activation\u2014not just whether they support a wallet.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/bank-regulation/2026/daves-banking-plans-face-pushback-from-state-ags/"
+        "url": "https://www.pymnts.com/news/payment-methods/mobile-payments/2026/card-issuers-rank-real-time-wallet-issuance-as-top-factor-in-choosing-processor/"
       }
     },
     {
-      "title": "Nomura Agrees to Sell Laser Digital After Losses, Pending Regulatory Approval",
-      "body": "Nomura agreed to sell cryptocurrency subsidiary Laser Digital to Marex after losses, Bloomberg reported. The agreement changes the prospective owner of an institutional crypto business, rather than expanding Nomura\u2019s own digital-asset operations. Regulatory approvals and closing remain ahead; clients must track service continuity and the treatment of licensed subsidiaries through the ownership transition.",
+      "title": "OCC Revises How Banks Challenge Material Supervisory Decisions Through Formal Appeals",
+      "body": "The OCC issued a final rule revising procedures and policies for appeals of material supervisory determinations. The change concerns how banks contest examination findings, rather than granting new product or market permissions. Bank legal and compliance teams can use the final text and its effective date to update their examination-escalation and appeal procedures.",
       "source": {
-        "name": "Bloomberg",
-        "url": "https://www.bloomberg.com/news/articles/2026-12-28/nomura-agrees-to-sell-crypto-unit-laser-digital-after-losses-marex-group"
+        "name": "OCC",
+        "url": "https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-119.html"
       }
     },
     {
-      "title": "Morgan Stanley Uses AI in Production Reconciliation While Humans Retain Accountability",
-      "body": "An Anthropic case study describes Morgan Stanley\u2019s production use of AI for reconciliation and a fund-services rollout, PYMNTS reported. The deployment moves AI into financial-control workflows rather than limiting it to employee assistance, while human professionals retain accountability for controls and outcomes. Review workload and recommendation acceptance are the next useful measures of whether the technology reduces reconciliation work without simply moving it to reviewers.",
+      "title": "Bank Loans to Nondepository Financial Institutions Reach $2.14 Trillion in November",
+      "body": "The Federal Reserve\u2019s H.8 release puts November seasonally adjusted bank loans to nondepository financial institutions at $2,138.3 billion. That measures a substantial bank-to-nonbank funding connection, although the aggregate does not isolate lending to payments companies or fintechs. Nonbank treasury teams assessing funding resilience can pair the systemwide benchmark with their own facility terms, collateral requirements and lender concentration.",
+      "source": {
+        "name": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/releases/h8/current/default.htm"
+      }
+    },
+    {
+      "title": "Vietnam\u2019s First Crypto Exchange Licence Gives SCEX a Regulated Entry Point",
+      "body": "SCEX announced approval to operate within Vietnam\u2019s regulated digital-asset market, receiving the country\u2019s first crypto exchange licence. The approval establishes a regulated entry point, but does not itself establish that trading or fiat deposits and withdrawals have launched. Banking arrangements, permitted fiat services and the operational launch are the next milestones for assessing how customers can move money into and out of the exchange.",
+      "source": {
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936"
+      }
+    },
+    {
+      "title": "AI Bill Prioritization Reaches an Estimated 21 Million Financially Stretched Consumers",
+      "body": "Research reported by PYMNTS estimates that 21 million paycheck-to-paycheck consumers use AI to help prioritize bills. That puts AI in the decision about which bill gets paid first, without establishing that consumers have delegated payment execution. Billers can make grace periods and partial-payment options explicit, then measure whether clearer terms change on-time collections and collection costs.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/morgan-stanley-puts-ai-work-when-numbers-do-not-add-up/"
+        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/21-million-consumers-let-ai-triage-bills-while-hidden-terms-cost-providers-cash/"
       }
     }
   ],
-  "perspective": "South Korea\u2019s blockchain and security plans lead a day focused on financial-sector access, technology controls and institutional crypto economics.",
+  "perspective": "Access and control connect today\u2019s stories, from instant wallet issuance and AI-assisted bill decisions to the OCC\u2019s revised appeals process and SCEX\u2019s licence.",
   "curiosity": {
-    "text": "In 1990, the U.S. Federal Reserve began using the National Book Entry System to settle Treasury securities electronically, replacing the physical movement of paper certificates between institutions. The shift showed how digitizing the asset itself\u2014not just the payment instruction\u2014could remove a major source of delay and operational risk in financial markets."
+    "text": "In 1971, the U.S. Federal Reserve introduced the Fedwire Securities Service, allowing government securities to be transferred electronically between financial institutions alongside the movement of payment funds. The linked transfer of securities and money helped reduce the risk that one side of a high-value transaction would be completed without the other."
   },
   "whats_hot": [
     {
-      "flag": "\ud83c\uddec\ud83c\udde7 / \ud83c\udde8\ud83c\udded",
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
       "type": "M&A",
-      "company": "Marex / Laser Digital",
-      "description": "Marex agrees to acquire Nomura\u2019s entire stake in Laser Digital.",
-      "source_url": "https://www.nomuraholdings.com/en/news/nr/nhi20261228.html"
+      "company": "Surf Air Mobility",
+      "description": "Agrees to acquire aviation payments platform Tuvoli for up to $30.7 million.",
+      "source_url": "https://www.flyingmag.com/surf-air-mobility-to-acquire-fintech-tuvoli/"
     },
     {
-      "flag": "",
-      "type": "fundraising",
-      "company": "Moneymoon",
-      "description": "Raises $6 million Series A led by SIB Capital\u2019s S60 Ventures.",
-      "source_url": "https://www.pymnts.com/news/investment-tracker/fintech-investments/2026/moneymoon-raises-6-million-dollars-scale-ai-powered-peer-lending-saudi-arabia/"
+      "flag": "\ud83c\uddee\ud83c\uddf9",
+      "type": "product",
+      "company": "Everli",
+      "description": "Announces development of AI-agent grocery ordering supporting multiple commerce and payment protocols.",
+      "source_url": "https://www.pymnts.com/commerce/ecommerce/2026/everli-opens-online-grocery-network-to-ai-agents/"
     }
   ]
 }
