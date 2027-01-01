@@ -1,64 +1,49 @@
 {
   "news": [
     {
-      "title": "New York Aligns Stablecoin Rules With Federal Requirements Ahead of January Commencement",
-      "body": "New York\u2019s Department of Financial Services adopted regulations aligning its stablecoin framework with federal requirements. Existing issuers have a one-year transition, distinct from the January federal commencement date, giving them separate implementation timelines to manage. Issuers\u2019 compliance plans must account for reserve-custody changes and the revised listing policy, while DFS pursues federal certification.",
-      "source": {
-        "name": "NYDFS",
-        "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20261230"
-      }
-    },
-    {
-      "title": "Fidelity and SoFi Among Seven Firms Seeking Stablecoin Licenses Before Deadline",
-      "body": "PYMNTS identified seven financial firms seeking stablecoin licenses ahead of the GENIUS deadline, including Fidelity, which filed on December 28, and SoFi. The applications put established financial institutions in the licensing pipeline, but do not authorize them to begin issuing. The next milestones are waiver decisions before January 18, findings that applications are substantially complete, and license decisions during the subsequent review period.",
+      "title": "Florida\u2019s Electronic Payment Mandate Makes Online Acceptance a Local Government Requirement",
+      "body": "Florida\u2019s January 1 requirement directs local governments to accept electronic payments and enable online payments. That makes digital acceptance a compliance requirement for public bodies, creating implementation work for government finance teams and their payment providers. The practical decisions now concern integration, reconciliation and whether governments or residents bear processing costs.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cryptocurrency/2026/7-financial-firms-seek-stablecoin-licenses-before-genius-deadline/"
+        "url": "https://www.pymnts.com/digital-payments/2026/florida-tells-local-governments-to-accept-electronic-payments/"
       }
     },
     {
-      "title": "Adyen\u2019s Chase Payout Investigation Leaves Merchants Tracking Two Separate Service Problems",
-      "body": "Adyen reported a fresh restoration update for Intersolve services alongside a separate investigation into Chase ACH payout returns. Merchants using the affected services have two distinct reconciliation tasks: interrupted Intersolve transactions and returned Chase payouts. They must track redemption restoration separately from other Intersolve services; the report gave no timetable for resolving the Chase issue.",
+      "title": "New York City Tightens Debt Collection Rules Around Consent and Verification",
+      "body": "New York City\u2019s SHIELD Rule sets requirements for debt-collector communications, consent and debt verification. Collection firms and lenders using outside collectors must account for those requirements in borrower outreach and dispute handling, including electronic communications. Reviewing consent records and automated-contact controls is the concrete compliance task\u2014not simply revising collection scripts.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/digital-payments/2026/adyen-contends-with-chase-payout-returns-and-intersolve-outage/"
+        "url": "https://www.pymnts.com/legal/2026/nyc-puts-curbs-on-debt-collector-contact-with-borrowers/"
       }
     },
     {
-      "title": "Woolworths\u2019 $650 Million Christmas Sales Hit Exposes Cost of Online Shutdowns",
-      "body": "Woolworths suffered a reported $650 million Christmas sales hit after hacks forced online-sales shutdowns and disrupted produce availability, according to the Financial Times. For Australia\u2019s biggest retailer, the damage reached both digital checkout availability and the supply operations supporting sales. Retailers\u2019 continuity testing must cover those dependencies together, rather than treating a functioning payment gateway as proof that online trading can continue.",
-      "source": {
-        "name": "Financial Times",
-        "url": "https://www.ft.com/content/0ca29f2d-4e5d-4edb-8482-a0557559afbf"
-      }
-    },
-    {
-      "title": "JCB and Google Explore How AI Agents Can Establish Customer Intent",
-      "body": "JCB and Google announced an exploratory agreement covering AI, transaction intent and Google Wallet. Their work addresses a consequential authorization question for card issuers: how to establish what a customer intended when an AI agent participates in commerce. Proof-of-concept results, participating issuers and methods for recording intent are the next concrete tests; the agreement does not establish a commercial launch.",
+      "title": "Crypto Hack Losses Triple to $10 Billion, With Coverage Differences That Matter",
+      "body": "Reported crypto hack losses tripled to a record $10 billion in 2026, with PYMNTS citing DefiLlama and Chainalysis estimates that cover different categories. For payment firms assessing crypto custody partners, those differences matter: institutional losses and personal-wallet theft describe different exposures. Counterparty reviews should separate those categories and examine custody controls, recoveries and insurance rather than treating the headline total as a uniform risk measure.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/artificial-intelligence/2026/google-helps-japans-jcb-embrace-agentic-commerce/"
+        "url": "https://www.pymnts.com/cryptocurrency/2026/crypto-hack-losses-tripled-to-record-10-billion-in-2026/"
+      }
+    },
+    {
+      "title": "Bank Lending to Nonbanks Grows $344 Billion, Deepening Credit Funding Links",
+      "body": "Bank lending to nonbanks increased by $344 billion, according to figures reported from the Federal Reserve\u2019s December 28 H.8 release. The increase highlights the connection between bank balance sheets and nonbank credit, although the aggregate does not establish how much finances payment-linked lending. Fintech lenders assessing their 2027 funding should examine warehouse-facility concentration and collateral terms rather than assume broader credit growth guarantees access.",
+      "source": {
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/news/banking/2026/bank-lending-nonbanks-climbs-344-billion-dollars/"
+      }
+    },
+    {
+      "title": "Standard Chartered\u2019s Asian Banking Outage Puts Regional Service Continuity in Focus",
+      "body": "Standard Chartered experienced digital banking interruptions in Hong Kong, Malaysia and Singapore, according to December 28 reporting citing Bloomberg and a bank statement. Disruption across three markets makes regional service availability relevant to customers relying on the bank for digital account access. Corporate treasury teams reviewing continuity arrangements should establish which services were affected and test alternative access routes; restoration and root-cause disclosures are the next substantive updates.",
+      "source": {
+        "name": "PYMNTS",
+        "url": "https://www.pymnts.com/news/banking/2026/standard-chartered-suffers-digital-banking-outage-asia/"
       }
     }
   ],
-  "perspective": "New York\u2019s stablecoin rules and Adyen\u2019s payout investigation put regulatory access and transaction reliability at the centre of today\u2019s payments agenda.",
+  "perspective": "Florida\u2019s electronic-payment mandate and New York City\u2019s collection rules open 2027 with concrete requirements for payment acceptance and borrower communications.",
   "curiosity": {
-    "text": "When Visa launched its Base I electronic authorization system in 1973, it helped replace phone calls to banks with electronic checks on card transactions\u2014a change that made authorization faster while creating a foundation for today\u2019s real-time fraud controls. The system\u2019s name reflected its original role: a basic authorization service, not a payment-clearing or settlement network."
+    "text": "In 1975, the first international SWIFT message was sent between two banks, replacing error-prone telex instructions with standardized electronic financial messages. SWIFT doesn\u2019t move money or settle payments; it securely carries the instructions banks use to arrange them."
   },
-  "whats_hot": [
-    {
-      "flag": "\ud83c\uddec\ud83c\udde7",
-      "type": "M&A",
-      "company": "Aldermore",
-      "description": "Sixth Street and Bayview enter exclusive acquisition talks with owner FirstRand.",
-      "source_url": "https://www.ft.com/content/bdc7ea55-daa6-40e7-9bc5-787de51f641d"
-    },
-    {
-      "flag": "\ud83c\uddef\ud83c\uddf5",
-      "type": "product",
-      "company": "JCB",
-      "description": "Signs Google Cloud MoU exploring agentic payments, customer-facing AI and expanded Google Wallet usage.",
-      "source_url": "https://www.jcnnewswire.com/pressrelease/112533/3/JCB-Signs-MOU-with-Google-Cloud-to-Explore-Collaboration-in-Agentic-AI-and-Agentic-Commerce"
-    }
-  ]
+  "whats_hot": []
 }
