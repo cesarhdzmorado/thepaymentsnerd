@@ -1,49 +1,64 @@
 {
   "news": [
     {
-      "title": "Florida\u2019s Electronic Payment Mandate Makes Online Acceptance a Local Government Requirement",
-      "body": "Florida\u2019s January 1 requirement directs local governments to accept electronic payments and enable online payments. That makes digital acceptance a compliance requirement for public bodies, creating implementation work for government finance teams and their payment providers. The practical decisions now concern integration, reconciliation and whether governments or residents bear processing costs.",
+      "title": "Creditas Buys Payflow for \u20ac38.4 Million, Adding Wage Access Across Four Markets",
+      "body": "Creditas acquired Payflow for \u20ac38.4 million, adding earned-wage access and benefits operations in Spain, Portugal, Colombia and Peru. The deal gives Creditas an employer distribution channel alongside entry into four markets. The commercial test now turns on employer retention and cross-selling; country-level revenue disclosures would show whether the acquired footprint translates into growth.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/digital-payments/2026/florida-tells-local-governments-to-accept-electronic-payments/"
+        "name": "Dealroom",
+        "url": "https://dealroom.co/news/186063-creditas-buys-spain-s-payflow-for-38-4m-enters-four-new-markets/"
       }
     },
     {
-      "title": "New York City Tightens Debt Collection Rules Around Consent and Verification",
-      "body": "New York City\u2019s SHIELD Rule sets requirements for debt-collector communications, consent and debt verification. Collection firms and lenders using outside collectors must account for those requirements in borrower outreach and dispute handling, including electronic communications. Reviewing consent records and automated-contact controls is the concrete compliance task\u2014not simply revising collection scripts.",
+      "title": "Germany\u2019s Growing Smartphone Payments Give Merchants More Reason to Expand Acceptance",
+      "body": "The Financial Times reports increasing smartphone-payment use in Germany, a market historically cautious about digital transactions. For merchants and acquirers, that makes mobile acceptance more relevant to everyday checkout rather than just digitally confident customers. Acquirers assessing the opportunity should distinguish wallet usage from its funding rail: greater smartphone adoption alone does not establish a move away from cards.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/legal/2026/nyc-puts-curbs-on-debt-collector-contact-with-borrowers/"
+        "name": "Financial Times",
+        "url": "https://www.ft.com/content/26b6e707-b1c4-4f87-8996-730161467ab1"
       }
     },
     {
-      "title": "Crypto Hack Losses Triple to $10 Billion, With Coverage Differences That Matter",
-      "body": "Reported crypto hack losses tripled to a record $10 billion in 2026, with PYMNTS citing DefiLlama and Chainalysis estimates that cover different categories. For payment firms assessing crypto custody partners, those differences matter: institutional losses and personal-wallet theft describe different exposures. Counterparty reviews should separate those categories and examine custody controls, recoveries and insurance rather than treating the headline total as a uniform risk measure.",
+      "title": "South Korea\u2019s Stalled Crypto Bill Leaves Issuer Eligibility and Implementation Timing Unsettled",
+      "body": "South Korea\u2019s crypto legislation remains stalled over unresolved provisions, with issuer eligibility among the issues to track. The uncertainty leaves prospective issuers and payment firms without a settled basis for planning products under the proposed framework. One analyst interviewed by The Block judged practical operation in 2027 unlikely, but that remains an assessment rather than an official timetable. Committee amendments and delegated rules are the next concrete checkpoints for payments and remittance applications.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/cryptocurrency/2026/crypto-hack-losses-tripled-to-record-10-billion-in-2026/"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/regulation/2027-01-01-south-koreas-landmark-crypto-bill-stuck-in-limbo-456105"
       }
     },
     {
-      "title": "Bank Lending to Nonbanks Grows $344 Billion, Deepening Credit Funding Links",
-      "body": "Bank lending to nonbanks increased by $344 billion, according to figures reported from the Federal Reserve\u2019s December 28 H.8 release. The increase highlights the connection between bank balance sheets and nonbank credit, although the aggregate does not establish how much finances payment-linked lending. Fintech lenders assessing their 2027 funding should examine warehouse-facility concentration and collateral terms rather than assume broader credit growth guarantees access.",
+      "title": "Research Links Billing Friction to $28.1 Billion in Monthly Payment Exposure",
+      "body": "Research covered by PYMNTS links billing and service problems to payment withholding across auto, healthcare and utility bills, projecting $28.1 billion in monthly exposure\u2014not measured losses. For billers, the finding puts dispute handling and bill clarity alongside payment acceptance as collection priorities. Finance and servicing teams can test changes against dispute-resolution time and payment delays by cause, rather than treating every withheld payment as a checkout failure.",
       "source": {
         "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/banking/2026/bank-lending-nonbanks-climbs-344-billion-dollars/"
+        "url": "https://www.pymnts.com/consumer-payments/2026/billing-friction-stalls-28-1-billion-in-monthly-auto-healthcare-and-utility-payments/"
       }
     },
     {
-      "title": "Standard Chartered\u2019s Asian Banking Outage Puts Regional Service Continuity in Focus",
-      "body": "Standard Chartered experienced digital banking interruptions in Hong Kong, Malaysia and Singapore, according to December 28 reporting citing Bloomberg and a bank statement. Disruption across three markets makes regional service availability relevant to customers relying on the bank for digital account access. Corporate treasury teams reviewing continuity arrangements should establish which services were affected and test alternative access routes; restoration and root-cause disclosures are the next substantive updates.",
+      "title": "Crypto Funding Falls 40%, Making Supplier Runway a Sharper Procurement Question",
+      "body": "Crypto venture funding fell 40% in 2026, with fewer deals but larger disclosed rounds, according to The Block. Fourth-quarter funding reached $1.82 billion, down from $4.42 billion in the first quarter, showing that larger individual rounds did not prevent an aggregate contraction. For PSPs buying crypto infrastructure, the procurement implication is specific: examine each supplier\u2019s runway and continuity arrangements rather than treating headline funding rounds as evidence of sector-wide financial strength.",
       "source": {
-        "name": "PYMNTS",
-        "url": "https://www.pymnts.com/news/banking/2026/standard-chartered-suffers-digital-banking-outage-asia/"
+        "name": "The Block",
+        "url": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118"
       }
     }
   ],
-  "perspective": "Florida\u2019s electronic-payment mandate and New York City\u2019s collection rules open 2027 with concrete requirements for payment acceptance and borrower communications.",
+  "perspective": "Distribution and market access connect Creditas\u2019s Payflow acquisition with Germany\u2019s growing smartphone payments and South Korea\u2019s unresolved crypto legislation.",
   "curiosity": {
-    "text": "In 1975, the first international SWIFT message was sent between two banks, replacing error-prone telex instructions with standardized electronic financial messages. SWIFT doesn\u2019t move money or settle payments; it securely carries the instructions banks use to arrange them."
+    "text": "In 1995, Hong Kong launched the Faster Payment System\u2019s predecessor, the Real Time Gross Settlement system, making it one of the first places in Asia to settle interbank payments individually and in real time. Unlike batch netting, each transfer settles immediately in central-bank money, so banks do not have to wait for end-of-day calculations."
   },
-  "whats_hot": []
+  "whats_hot": [
+    {
+      "flag": "\ud83c\udde7\ud83c\uddf7",
+      "type": "M&A",
+      "company": "Creditas",
+      "description": "Completes \u20ac38.4 million Payflow acquisition, adding operations in four markets.",
+      "source_url": "https://news.cision.com/creditas-financial-solutions-ltd/r/creditas-completes-acquisition-of-spanish-earned-wage-access-and-flexible-benefits-company-payflow,c4442409"
+    },
+    {
+      "flag": "\ud83c\uddfa\ud83c\uddf8",
+      "type": "product",
+      "company": "Splitit",
+      "description": "Plans early-2027 expansion of issuer-originated checkout installments through FIS and Mastercard partnerships.",
+      "source_url": "https://www.pymnts.com/bnpl/2026/splitit-ceo-sees-two-distinct-markets-for-installment-payments/"
+    }
+  ]
 }
